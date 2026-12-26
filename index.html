@@ -3,56 +3,68 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>إنتاج Solid</title>
 <meta name="theme-color" content="#111c44"><link rel="manifest" href="manifest.webmanifest">
 <style>
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#e8ecff,#f7f3ff 40%,#eefaf6);min-height:100vh;color:#172554;font:600 17px/1.5 system-ui,sans-serif;padding-bottom:30px}
-header{background:linear-gradient(135deg,var(--c,#4f46e5),#172554);color:#fff;padding:24px 18px;border-radius:0 0 30px 30px;box-shadow:0 8px 24px #17255440}
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;min-height:100vh;color:#283449;font:600 17px/1.5 system-ui,sans-serif;padding-bottom:30px}
+header{background:linear-gradient(135deg,var(--c,#43597a),#283449);color:#fff;padding:24px 18px;border-radius:0 0 30px 30px;box-shadow:0 8px 24px #28344940}
 header h1{margin:0;font-size:25px}header small{opacity:.85}
 main{max-width:580px;margin:auto;padding:14px}
 .card{background:#fff;border-radius:24px;padding:18px;margin-bottom:16px;box-shadow:0 10px 30px #3730a31a}
-label{display:block;margin-top:14px;font-size:15px;font-weight:800;color:var(--c,#4338ca)}
-input,select,button{width:100%;min-height:52px;padding:12px 14px;margin-top:6px;font:inherit;color:#172554;border:2px solid #e0e7ff;border-radius:16px;background:#f8f9ff}
-input:focus,select:focus{outline:0;border-color:var(--c,#4f46e5);background:#fff}
-button{background:linear-gradient(135deg,var(--c,#4f46e5),#312e81);color:#fff;border:0;font-weight:800;margin-top:12px;box-shadow:0 5px 14px #312e8133}
+label{display:block;margin-top:14px;font-size:15px;font-weight:800;color:var(--c,#43597a)}
+input,select,button{width:100%;min-height:52px;padding:12px 14px;margin-top:6px;font:inherit;color:#283449;border:2px solid #e0e7ff;border-radius:16px;background:#f8f9ff}
+input:focus,select:focus{outline:0;border-color:var(--c,#43597a);background:#fff}
+button{background:linear-gradient(135deg,var(--c,#43597a),#34455f);color:#fff;border:0;font-weight:800;margin-top:12px;box-shadow:0 5px 14px #34455f33}
 .row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}
-.seg button{background:#eef2ff;color:#475569;box-shadow:none}.seg button.on{background:var(--c,#4f46e5);color:#fff}
-.dt{position:relative;flex:3}.dt span{display:block;min-height:52px;margin-top:6px;padding:12px;border:2px solid #e0e7ff;border-radius:16px;background:#f8f9ff;text-align:center;direction:ltr;color:#172554}
+.seg button{background:#eef2ff;color:#475569;box-shadow:none}.seg button.on{background:var(--c,#43597a);color:#fff}
+.dt{position:relative;flex:3}.dt span{display:block;min-height:52px;margin-top:6px;padding:12px;border:2px solid #e0e7ff;border-radius:16px;background:#f8f9ff;text-align:center;direction:ltr;color:#283449}
 .dt input{position:absolute;inset:6px 0 0;opacity:0;margin:0}.now{flex:1!important;margin-top:6px}
 .hide{display:none!important}
-.rec{background:#fff;border:2px solid #eef2ff;border-right:8px solid var(--c);border-radius:20px;padding:14px;margin:10px 0;box-shadow:0 5px 16px #17255412}
+.rec{background:#fff;border:2px solid #eef2ff;border-right:8px solid var(--c);border-radius:20px;padding:14px;margin:10px 0;box-shadow:0 5px 16px #28344912}
 .rec b{font-size:19px}.tiles{display:flex;gap:8px;margin-top:10px}.tile{flex:1;border-radius:14px;padding:8px;text-align:center;direction:ltr;font-size:15px}
 .tile small{display:block;font-size:12px;opacity:.75}.s{background:#dcfce7;color:#166534}.e{background:#ffe4e6;color:#9f1239}
 .q{margin-top:8px;background:var(--c);color:#fff;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:20px}
 .badge{font-size:13px;border-radius:30px;padding:3px 12px;background:#fff;color:#166534}.badge.prog{background:#fde68a;color:#92400e}
-.who{margin-top:8px;color:#475569;font-size:15px}.rec button{width:auto;min-height:0;padding:6px 16px;background:#be123c}
-.shift{background:#172554;color:#fff;border-radius:16px;padding:10px 14px;margin-top:20px;text-align:center}
-h3{color:#fff;background:linear-gradient(135deg,var(--c),#172554);border-radius:16px;padding:12px 16px;margin:12px 0 4px;display:flex;justify-content:space-between;gap:8px}
-#msg{position:fixed;bottom:14px;left:14px;right:14px;background:#172554;color:#fff;padding:14px;border-radius:16px;text-align:center;z-index:5}
+.who{margin-top:8px;color:#475569;font-size:15px}.rec button{width:auto;min-height:0;padding:6px 16px;background:#9f4d5a}
+.shift{background:#283449;color:#fff;border-radius:16px;padding:10px 14px;margin-top:20px;text-align:center}
+h3{color:#fff;background:linear-gradient(135deg,var(--c),#283449);border-radius:16px;padding:12px 16px;margin:12px 0 4px;display:flex;justify-content:space-between;gap:8px}
+#msg{position:fixed;bottom:14px;left:14px;right:14px;background:#283449;color:#fff;padding:14px;border-radius:16px;text-align:center;z-index:5}
 #msg:empty{display:none}
 .bub{background:#eef2ff;border-radius:16px;padding:9px 14px;margin:8px 0;white-space:pre-wrap}.bub small{display:block;color:#64748b}
 #chat{max-height:45vh;overflow:auto}
+details{background:#fff;border-radius:18px;border-right:8px solid var(--c);margin:10px 0;box-shadow:0 3px 12px #28344912}
+summary{cursor:pointer;padding:14px;display:flex;justify-content:space-between;gap:8px;align-items:center;list-style:none}
+summary small{display:block;color:#64748b;font-weight:500;font-size:13px}summary strong{color:var(--c);font-size:19px;direction:rtl;white-space:nowrap}
+details .rec{margin:8px}
+.total{background:#eef2f6;border-radius:18px;padding:14px;text-align:center;margin-top:14px}.total strong{display:block;font-size:30px;color:var(--c,#43597a)}.total small{color:#64748b}
+.sug button{background:#fff;color:#283449;border:2px solid #dbe3ee;box-shadow:none;margin-top:5px;min-height:44px;text-align:start}
+.tp{background:#f7f9fc;border:2px solid #e3e8f0;border-radius:18px;padding:10px;margin-top:6px}.tp .row{margin-top:8px}
+.tp button{margin:0}.tp .row>button{background:#e9eef5;color:#475569;box-shadow:none;direction:ltr}.tp .row>button.on{background:var(--c,#43597a);color:#fff}
+.tp select{margin:0;text-align:center;font-size:20px;padding:6px}.pv{direction:ltr;text-align:center;font-size:18px;margin-top:8px;color:var(--c,#43597a)}
+#dlabel{flex:4;text-align:center;direction:ltr;font-size:18px}.arrow{margin:0}
 @media print{header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 8</small></header>
+<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 10</small></header>
 <main>
 <div id="msg"></div>
 <section id="login" class="card hide">
   <label>الكود<input id="code" dir="ltr" autocapitalize="none" autocomplete="username"></label>
-  <label>كلمة المرور<input id="pass" type="password" dir="ltr" autocomplete="current-password"></label>
+  <label>كلمة المرور<input id="pass" type="password" inputmode="numeric" dir="ltr" autocomplete="current-password"></label>
   <button id="go">دخول</button>
 </section>
 <section id="home" class="hide">
   <div id="entry" class="card">
-    <label>Product Name<select id="psel"></select><input id="product" class="hide" placeholder="اكتب اسم المستحضر"></label>
+    <label>Product Name<input id="product" autocomplete="off" placeholder="ابدأ الكتابة…"></label><div id="product-s" class="sug"></div>
+    <label id="mbox">Machine Number<select id="machine"></select></label>
     <label>B.No.<input id="batch" dir="ltr"></label>
     <div class="row seg"><button id="st-done" class="on">✅ منتهية</button><button id="st-prog">⏳ قيد التنفيذ</button></div>
-    <label>🟢 Start</label><div class="row"><div class="dt"><span></span><input id="start" type="datetime-local"></div><button type="button" class="now" data-for="start">الآن</button></div>
-    <div id="ebox"><label>🔴 End</label><div class="row"><div class="dt"><span></span><input id="end" type="datetime-local"></div><button type="button" class="now" data-for="end">الآن</button></div></div>
+    <label>🟢 Start</label><div class="tp" data-for="start"></div><input id="start" type="hidden">
+    <div id="ebox"><label>🔴 End</label><div class="tp" data-for="end"></div></div><input id="end" type="hidden">
     <label id="qbox"><span id="qlabel"></span><input id="qty" type="number" inputmode="decimal" min="0" step="any" dir="ltr"></label>
-    <label>Technician Name<select id="tsel"></select><input id="tech" class="hide" placeholder="اكتب اسم الفني"></label>
+    <label>Technician Name<input id="tech" autocomplete="off" placeholder="ابدأ الكتابة…"></label><div id="tech-s" class="sug"></div>
     <button id="add">📤 إرسال التقرير</button>
     <div id="queue"></div>
+    <div id="total" class="total"></div>
   </div>
   <div class="card">
-    <div class="row"><select id="range"><option value="1">تقرير اليوم</option><option value="7">التقرير الأسبوعي</option></select><div class="dt"><span></span><input id="day" type="date"></div></div>
+    <div class="row"><select id="range"><option value="1">تقرير اليوم</option><option value="7">التقرير الأسبوعي</option></select></div><div class="row"><button class="arrow" id="prev">‹ السابق</button><b id="dlabel"></b><button class="arrow" id="next">التالي ›</button><input id="day" type="hidden"></div>
     <div id="list"></div>
     <div class="row"><button id="share">مشاركة</button><button id="csv">Excel</button><button id="pdf">PDF</button></div>
   </div>
@@ -70,8 +82,8 @@ const keep = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 let timer;
 const say = t => { $('msg').textContent = t || ''; clearTimeout(timer); timer = setTimeout(() => $('msg').textContent = '', 6000); };
 const fail = e => say('خطأ: ' + (e.code === '23505' ? 'هذه التشغيلة مسجلة بالفعل في هذا الشيفت' : e.message));
-const STYLE = {SOLID_PREP:['#7c3aed','كجم'], SOLID_COMPRESSION:['#2563eb','قرص'], SOLID_COATING:['#db2777',null],
-  SOLID_INSPECTION:['#0891b2',null], SOLID_BLISTER:['#ea580c','شريط'], SOLID_COUNTER:['#059669','jar'], SOLID_PACK:['#a16207','علبة']};
+const STYLE = {SOLID_PREP:['#6e6a96','كجم'], SOLID_COMPRESSION:['#4d6e99','قرص'], SOLID_COATING:['#946a81',null],
+  SOLID_INSPECTION:['#0891b2',null], SOLID_BLISTER:['#a57a58','شريط'], SOLID_COUNTER:['#52826f','jar'], SOLID_PACK:['#a16207','علبة']};
 const style = code => STYLE[code] || ['#475569','وحدة'];
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 let db, me, ctx, rows = [], busy = false, channel;
@@ -86,26 +98,64 @@ function shiftAt(t) {
 const when = t => t ? new Date(t).toLocaleString('en-GB', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : '—';
 
 let finished = true;
-const nowLocal = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0,16);
-function paint() {
-  document.querySelectorAll('.dt').forEach(b => { const i = b.querySelector('input'), date = i.type === 'date';
-    b.querySelector('span').textContent = i.value ? new Date(date ? i.value + 'T12:00' : i.value).toLocaleString('en-GB',
-      {weekday:'short', day:'2-digit', month:'short', year:'numeric', ...(date ? {} : {hour:'2-digit', minute:'2-digit', hour12:true})}) : '📅 Select date & time'; });
+const opened = new Set();
+const localStr = t => new Date(t - new Date(t).getTimezoneOffset() * 6e4).toISOString().slice(0,16);
+const pad = n => String(n).padStart(2, '0');
+const MACHINE = {SOLID_COMPRESSION:'Compression', SOLID_COATING:'Coating', SOLID_BLISTER:'Blistering'};
+const machines = sub => MACHINE[sub?.code] ? [...(sub.machines || [])].sort((a, b) => a.name.localeCompare(b.name)).map((m, i) => [m.id, `${MACHINE[sub.code]} ${i + 1}`]) : [];
+const pretty = (v, time) => new Date(v).toLocaleString('en-GB', {weekday:'short', day:'2-digit', month:'short', year:'numeric', ...(time ? {hour:'2-digit', minute:'2-digit', hour12:true} : {})});
+function picker(id) {
+  const box = document.querySelector(`.tp[data-for="${id}"]`), v = $(id).value;
+  const days = [0, 1].map(n => localStr(Date.now() - n * 864e5).slice(0,10));
+  const day = v ? v.slice(0,10) : box.dataset.day || days[0], h = v ? +v.slice(11,13) : null;
+  const select = (items, value) => { const e = el('select'); e.append(...items.map(([a, b]) => new Option(b, a))); e.value = value; return e; };
+  const hour = select([['', 'ساعة'], ...Array.from({length:12}, (_, i) => [i + 1, pad(i + 1)])], v ? h % 12 || 12 : '');
+  const min = select(Array.from({length:60}, (_, i) => [pad(i), pad(i)]), v ? v.slice(14,16) : '00');
+  const half = select([['AM', 'AM'], ['PM', 'PM']], (v ? h : new Date().getHours()) >= 12 ? 'PM' : 'AM');
+  const set = d => {
+    box.dataset.day = d;
+    if (hour.value) {
+      $(id).value = `${d}T${pad(hour.value % 12 + (half.value === 'PM' ? 12 : 0))}:${min.value}`;
+      try { checkTime($(id).value, id === 'start' ? 'البداية' : 'النهاية'); } catch (e) { $(id).value = ''; fail(e); }
+    }
+    picker(id);
+  };
+  hour.onchange = min.onchange = half.onchange = () => set(day);
+  const chips = el('div', '', {className:'row'});
+  chips.append(...days.map((d, i) => el('button', `${i ? 'أمس' : 'اليوم'} ${new Date(d + 'T12:00').toLocaleDateString('en-GB', {day:'2-digit', month:'short'})}`,
+    {type:'button', className:d === day ? 'on' : '', onclick:() => set(d)})));
+  const clock = el('div', '', {className:'row', dir:'ltr'}); clock.append(hour, min, half);
+  const now = el('button', 'الآن', {type:'button', onclick:() => { $(id).value = localStr(Date.now()); picker(id); }});
+  const nowRow = el('div', '', {className:'row'}); nowRow.append(now);
+  box.replaceChildren(chips, clock, el('div', v ? '✔ ' + pretty(v, true) : 'اختر الساعة والدقيقة', {className:'pv'}), nowRow);
 }
-document.querySelectorAll('.dt input').forEach(i => { i.addEventListener('input', paint); i.addEventListener('click', () => { try { i.showPicker(); } catch {} }); });
-document.querySelectorAll('.now').forEach(b => b.onclick = () => { $(b.dataset.for).value = nowLocal(); paint(); });
-function combo(sel, input, values) {
-  const list = [...new Set(values.filter(Boolean))].sort();
-  $(sel).replaceChildren(new Option('اختر من القائمة…', ''), ...list.map(v => new Option(v)), new Option('✍️ كتابة اسم جديد', '__new'));
-  $(sel).onchange = () => { const n = $(sel).value === '__new'; $(input).classList.toggle('hide', !n); $(input).value = n ? '' : $(sel).value; };
-  $(sel).value = list.length ? '' : '__new'; $(sel).onchange();
+function paint() {
+  for (const id of ['start', 'end']) { if (!$(id).value) delete document.querySelector(`.tp[data-for="${id}"]`).dataset.day; picker(id); }
+  if ($('day').value) $('dlabel').textContent = pretty($('day').value + 'T12:00');
+}
+const known = {product:[], tech:[]};
+for (const id of ['product', 'tech']) {
+  const show = () => {
+    const q = $(id).value.trim().toLowerCase();
+    $(id + '-s').replaceChildren(...(q ? known[id].filter(v => v.toLowerCase().startsWith(q) && v.toLowerCase() !== q).slice(0, 6) : [])
+      .map(v => el('button', v, {type:'button', onclick:() => { $(id).value = v; $(id + '-s').replaceChildren(); }})));
+  };
+  $(id).addEventListener('input', show); $(id).addEventListener('focus', show);
 }
 async function lists() {
   if (ctx.role !== 'operator') return;
   let old = [];
   try { old = (await get(db.from('production_records').select('performed_by').order('created_at', {ascending:false}).limit(300))).map(x => x.performed_by); } catch {}
-  combo('psel', 'product', ctx.products.filter(p => p.department_id === ctx.department_id).map(p => p.name));
-  combo('tsel', 'tech', [...old, ...load('tech-' + me.id, [])]);
+  known.product = [...new Set(ctx.products.filter(p => p.department_id === ctx.department_id).map(p => p.name))].sort();
+  known.tech = [...new Set([...old, ...load('tech-' + me.id, [])].filter(Boolean))].sort();
+  const sub = ctx.subs.find(s => s.id === ctx.sub_department_id), m = machines(sub), chosen = $('machine').value;
+  $('machine').replaceChildren(new Option('اختر الماكينة…', ''), ...m.map(([v, t]) => new Option(t, v)));
+  $('machine').value = chosen; $('mbox').classList.toggle('hide', !m.length);
+}
+function checkTime(v, label) {
+  const t = new Date(v).getTime();
+  if (t > Date.now() + 6e4) throw new Error(label + ': لا يمكن اختيار وقت لاحق للوقت الحالي');
+  if (t < Date.now() - 864e5) throw new Error(label + ': لا يمكن أن يكون أقدم من 24 ساعة');
 }
 function status(done) {
   finished = done; $('st-done').classList.toggle('on', done); $('st-prog').classList.toggle('on', !done); $('ebox').classList.toggle('hide', !done);
@@ -118,7 +168,7 @@ async function home(user) {
   try {
     const [r] = await get(db.from('user_roles').select('role,sub_department_id,department_id').eq('user_id', me.id));
     if (!r) throw new Error('هذا الحساب بلا صلاحية');
-    ctx = {...r, subs:await get(db.from('sub_departments').select('id,code,name,department_id,production_stages(id)')),
+    ctx = {...r, subs:await get(db.from('sub_departments').select('id,code,name,department_id,production_stages(id),machines(id,name)')),
       depts:await get(db.from('departments').select('id,name')),
       products:await get(db.from('products').select('id,name,department_id'))};
     keep('c7-' + me.id, ctx);
@@ -129,7 +179,7 @@ async function home(user) {
   $('title').textContent = op ? mine.name : ctx.role === 'department_manager' ? 'مدير القسم' : ctx.role === 'admin' ? 'مدير النظام' : 'مدير الإنتاج';
   $('entry').classList.toggle('hide', !op);
   $('qbox').classList.toggle('hide', !unit);
-  $('qlabel').textContent = `إنتاج الوردية (${unit})`;
+  $('qlabel').textContent = `المنجز من هذه التشغيلة (${unit})`;
   await lists();
   const all = ['admin','production_manager'].includes(ctx.role);
   $('room').replaceChildren(new Option('عام للجميع', ''), ...ctx.depts.filter(d => all || d.id === ctx.department_id).map(d => new Option(d.name, d.id)));
@@ -178,11 +228,13 @@ $('add').onclick = async () => { try {
   const start = $('start').value, end = finished ? $('end').value : '';
   if (!name || !batch || !start || !tech) throw new Error('أكمل المستحضر ورقم التشغيلة ووقت البداية واسم الفني');
   if (finished && !end) throw new Error('أدخل وقت النهاية، أو اختر قيد التنفيذ');
+  if (machines(s).length && !$('machine').value) throw new Error('اختر رقم الماكينة');
+  checkTime(start, 'البداية'); if (end) checkTime(end, 'النهاية');
   if (end && end < start) throw new Error('وقت النهاية قبل البداية');
   if (unit && $('qty').value === '') throw new Error('أدخل الكمية');
   keep('q7', [...queue(), {id:crypto.randomUUID(), uid:me.id, name, batch,
     key:{department_id:s.department_id, sub_department_id:s.id, ...shiftAt(end || Date.now())},
-    rec:{stage_id:s.production_stages[0].id, started_at:new Date(start).toISOString(), ended_at:end ? new Date(end).toISOString() : null,
+    rec:{stage_id:s.production_stages[0].id, machine_id:$('machine').value || null, started_at:new Date(start).toISOString(), ended_at:end ? new Date(end).toISOString() : null,
       is_finished:finished, produced_qty:unit ? +$('qty').value : null, unit, performed_by:tech}}]);
   keep('tech-' + me.id, [...new Set([tech, ...load('tech-' + me.id, [])])]);
   ['product','batch','start','end','qty'].forEach(i => $(i).value = ''); status(true); paint(); await lists();
@@ -198,46 +250,62 @@ async function report() {
   const out = [], shiftName = c => c === 'morning' ? '☀️ الوردية الصباحية' : '🌙 الوردية المسائية';
   const all = rows.flatMap(r => r.production_records.map(x => ({r, x})));
   const sum = l => l.reduce((a, {x}) => a + +(x.produced_qty || 0), 0).toLocaleString('en');
-  const header = (s, l, label) => {
-    const [color, unit] = style(s.code), h = el('h3'); h.style.setProperty('--c', color);
-    h.append(el('span', label), el('span', unit ? `${sum(l)} ${unit}` : `${l.length} تقرير`)); return h;
-  };
-  if ($('range').value > 1 && all.length) {
-    out.push(el('div', '📊 إجمالي الفترة', {className:'shift'}));
-    for (const s of ctx.subs) { const l = all.filter(a => a.r.sub_department_id === s.id); if (l.length) out.push(header(s, l, s.name)); }
-  }
-  const keys = [...new Set(all.map(a => a.r.production_date + '|' + a.r.shift_code))].sort((a, b) =>
-    b.slice(0,10).localeCompare(a.slice(0,10)) || a.slice(11).localeCompare(b.slice(11)));
-  for (const k of keys) {
-    const [date, code] = k.split('|');
-    out.push(el('div', `${shiftName(code)} · ${date}`, {className:'shift'}));
-    for (const s of ctx.subs) {
-      const l = all.filter(a => a.r.sub_department_id === s.id && a.r.production_date === date && a.r.shift_code === code);
-      if (!l.length) continue;
-      const color = style(s.code)[0];
-      out.push(header(s, l, `إجمالي الوردية · ${s.name}`));
-      for (const {r, x} of l) {
+  const card = ({r, x}, color) => {
         const d = el('div', '', {className:'rec'}); d.style.setProperty('--c', color);
         const tile = (cls, label, t) => { const e = el('div', t ? when(t) : '—', {className:'tile ' + cls}); e.prepend(el('small', label)); return e; };
         const tiles = el('div', '', {className:'tiles'}); tiles.append(tile('s', 'START', x.started_at), tile('e', 'END', x.ended_at));
         const q = el('div', '', {className:'q'});
         q.append(el('span', x.produced_qty === null ? 'الحالة' : `${(+x.produced_qty).toLocaleString('en')} ${x.unit}`),
           el('span', x.is_finished ? '✅ منتهية' : '⏳ قيد التنفيذ', {className:x.is_finished ? 'badge' : 'badge prog'}));
-        d.append(el('b', `💊 ${x.batches.products.name}`), el('div', `B.No. ${x.batches.batch_no}`), tiles, q, el('div', `👤 ${x.performed_by || '—'}`, {className:'who'}));
+        d.append(el('b', `💊 ${x.batches.products.name}`), el('div', `B.No. ${x.batches.batch_no}${x.machine_id ? ' · ⚙️ ' + machineName(r.sub_department_id, x.machine_id) : ''}`), tiles, q, el('div', `👤 ${x.performed_by || '—'}`, {className:'who'}));
         if (r.user_id === me.id) d.append(el('button', 'حذف', {onclick:async () => {
           if (!confirm('حذف هذا التقرير؟')) return;
           try { await get(db.from('production_records').delete().eq('id', x.id)); await report(); } catch (e) { fail(e); }
         }}));
-        out.push(d);
+        return d;
+  };
+  const split = (l, unit) => { const done = sum(l.filter(a => a.x.is_finished)), prog = sum(l.filter(a => !a.x.is_finished));
+    return unit ? `منتهية ${done} · قيد التنفيذ ${prog}` : `${l.filter(a => a.x.is_finished).length} منتهية · ${l.filter(a => !a.x.is_finished).length} قيد التنفيذ`; };
+  if (ctx.role === 'operator') {
+    const now = shiftAt(Date.now()), mine = ctx.subs.find(s => s.id === ctx.sub_department_id), unit = style(mine.code)[1];
+    const l = all.filter(a => a.r.production_date === now.production_date && a.r.shift_code === now.shift_code);
+    $('total').replaceChildren(el('small', 'إجمالي ورديتك الحالية (يُحسب تلقائيًا)'),
+      el('strong', unit ? `${sum(l)} ${unit}` : `${l.length} تشغيلة`), el('small', split(l, unit)));
+  }
+  $('total').classList.toggle('hide', ctx.role !== 'operator' || $('day').value !== shiftAt(Date.now()).production_date);
+  if (ctx.role !== 'operator') {
+    for (const s of ctx.subs) {
+      const l = all.filter(a => a.r.sub_department_id === s.id); if (!l.length) continue;
+      const [color, unit] = style(s.code), box = el('details', '', {open:opened.has(s.id)}); box.style.setProperty('--c', color);
+      box.ontoggle = () => box.open ? opened.add(s.id) : opened.delete(s.id);
+      const head = el('summary'), name = el('div', s.name);
+      name.append(el('small', `${l.length} تقرير · ${split(l, unit)}`), el('small', 'اضغط لعرض التقارير ▾'));
+      head.append(name, el('strong', unit ? `${sum(l)} ${unit}` : String(l.length)));
+      box.append(head);
+      for (const k of [...new Set(l.map(a => a.r.production_date + '|' + a.r.shift_code))]) {
+        const [date, code] = k.split('|'), part = l.filter(a => a.r.production_date === date && a.r.shift_code === code);
+        box.append(el('div', `${shiftName(code)} · ${date}${unit ? ' · ' + sum(part) + ' ' + unit : ''}`, {className:'who', style:'padding:0 14px'}), ...part.map(a => card(a, color)));
       }
+      out.push(box);
+    }
+  } else {
+    let last;
+    for (const a of [...all].sort((x, y) => y.r.production_date.localeCompare(x.r.production_date) || x.r.shift_code.localeCompare(y.r.shift_code))) {
+      const k = `${shiftName(a.r.shift_code)} · ${a.r.production_date}`;
+      if (k !== last) out.push(el('div', last = k, {className:'shift'}));
+      out.push(card(a, style(ctx.subs.find(s => s.id === a.r.sub_department_id).code)[0]));
     }
   }
   $('list').replaceChildren(...(out.length ? out : [el('p', 'لا توجد تقارير في هذه الفترة')]));
 }
-$('range').onchange = $('day').onchange = () => report().catch(fail);
-const table = () => [['التاريخ','الشيفت','القسم','Product','B.No.','Start','End','Quantity','Unit','Technician','Status'],
+$('range').onchange = () => report().catch(fail);
+const move = n => { $('day').value = new Date(Date.parse($('day').value) + n * 864e5).toISOString().slice(0,10); paint(); report().catch(fail); };
+$('prev').onclick = () => move(-1);
+$('next').onclick = () => move(1);
+const machineName = (subId, id) => machines(ctx.subs.find(s => s.id === subId)).find(m => m[0] === id)?.[1] || '';
+const table = () => [['التاريخ','الشيفت','القسم','Product','B.No.','Start','End','Quantity','Unit','Technician','Status','Machine'],
   ...rows.flatMap(r => r.production_records.map(x => [r.production_date, r.shift_code, ctx.subs.find(s => s.id === r.sub_department_id)?.name,
-    x.batches.products.name, x.batches.batch_no, when(x.started_at), when(x.ended_at), x.produced_qty, x.unit, x.performed_by, x.is_finished ? 'منتهية' : 'قيد التنفيذ']))];
+    x.batches.products.name, x.batches.batch_no, when(x.started_at), when(x.ended_at), x.produced_qty, x.unit, x.performed_by, x.is_finished ? 'منتهية' : 'قيد التنفيذ', machineName(r.sub_department_id, x.machine_id)]))];
 $('csv').onclick = () => {
   const cell = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
   el('a', '', {download:'solid.csv', href:URL.createObjectURL(new Blob(['\ufeff' + table().map(l => l.map(cell).join(',')).join('\n')], {type:'text/csv'}))}).click();
@@ -274,6 +342,7 @@ function live() {
       report().catch(fail);
     }).subscribe();
 }
+$('code').oninput = () => $('pass').inputMode = $('code').value.includes('@') ? 'text' : 'numeric';
 $('go').onclick = async () => {
   const c = $('code').value.trim().toLowerCase();
   const {data, error} = await db.auth.signInWithPassword({email:c.includes('@') ? c : c + '@pharma.example.com', password:$('pass').value});
