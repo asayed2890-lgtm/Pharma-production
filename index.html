@@ -18,6 +18,8 @@ button.alt{background:#1d4ed8}
 .hide{display:none}
 #msg{color:#b91c1c;min-height:20px;white-space:pre-wrap}
 li{margin:4px 0}
+.rep{border-top:1px solid #cbd5e1;padding:8px 0;white-space:pre-line}
+@media print{header,button,#op,#admin,#day,#msg{display:none!important}}
 </style>
 </head>
 <body>
@@ -42,13 +44,47 @@ li{margin:4px 0}
 
 <section id="home" class="hide">
   <div class="card"><b id="who"></b><div id="shift"></div></div>
-  <div class="card"><b>الأقسام والماكينات</b><ul id="subs"></ul></div>
-  <div class="card" id="admin">
+  <div class="card hide" id="op">
+    <b>تسجيل إنتاج</b>
+    <select id="when"></select>
+    <select id="product"></select>
+    <input id="batch" placeholder="رقم التشغيلة">
+    <select id="machine"></select>
+    <label>البداية<input id="start" type="datetime-local"></label>
+    <label><input id="done" type="checkbox" style="width:auto"> انتهت المرحلة</label>
+    <label>النهاية<input id="end" type="datetime-local"></label>
+    <div id="qty">
+      <input id="total" type="number" min="1" placeholder="إجمالي التشغيلة (إن عُرف)">
+      <input id="produced" type="number" min="0" placeholder="المنجز خلال الشيفت">
+      <input id="accepted" type="number" min="0" placeholder="المقبول">
+      <input id="rejected" type="number" min="0" placeholder="التالف">
+      <select id="unit"><option>أمبولة</option><option>فيال</option><option>قرص</option><option>شريط</option><option>علبة</option><option>نشرة</option></select>
+    </div>
+    <input id="workers" type="number" min="0" placeholder="عدد العاملين">
+    <input id="by" placeholder="من قام بالعمل">
+    <button id="saveRec">حفظ</button>
+    <button id="submit" class="alt">رفع تقرير الشيفت</button>
+    <ul id="queue"></ul>
+  </div>
+  <div class="card">
+    <b>التقارير</b>
+    <input id="day" type="date">
+    <button id="refresh" class="alt">تحديث ومزامنة</button>
+    <div id="kpi"></div>
+    <div id="reports"></div>
+    <button id="csv">تصدير Excel (CSV)</button>
+    <button id="pdf">طباعة / PDF</button>
+  </div>
+  <div class="card hide" id="admin">
     <b>إضافة مستحضر</b>
     <input id="pname" placeholder="اسم المستحضر">
     <select id="pdept"></select>
     <button id="add">إضافة</button>
-    <ul id="products"></ul>
+    <b>دور المستخدم</b>
+    <select id="user"></select>
+    <select id="role"><option value="operator">فني</option><option value="department_manager">مدير قسم</option><option value="production_manager">مدير الإنتاج</option></select>
+    <select id="sub"></select>
+    <button id="setRole">حفظ الدور</button>
   </div>
   <button id="out" class="alt">تسجيل الخروج</button>
 </section>
