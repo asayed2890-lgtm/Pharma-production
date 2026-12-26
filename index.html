@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تقارير الإنتاج</title>
+<meta name="theme-color" content="#0b2a4a">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:#0b2a4a;font:16px system-ui,sans-serif}
+header{background:#0b2a4a;color:#fff;padding:16px;font-weight:700;display:flex;justify-content:space-between}
+main{max-width:520px;margin:auto;padding:14px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px #0002}
+input,select,button{width:100%;padding:13px;margin-top:8px;font:inherit;border-radius:10px;border:1px solid #cbd5e1}
+button{background:#0f766e;color:#fff;border:0;font-weight:700}
+button.alt{background:#1d4ed8}
+.hide{display:none}
+#msg{color:#b91c1c;min-height:20px;white-space:pre-wrap}
+li{margin:4px 0}
+</style>
+</head>
+<body>
+<header><span>تقارير الإنتاج (تجريبي)</span><span id="net"></span></header>
+<main>
+<div id="msg"></div>
+
+<section id="setup" class="card hide">
+  <b>إعداد الاتصال (مرة واحدة)</b>
+  <input id="url" placeholder="Project URL" dir="ltr">
+  <input id="key" placeholder="anon / publishable key" dir="ltr">
+  <button id="save">حفظ</button>
+</section>
+
+<section id="login" class="card hide">
+  <b>تسجيل الدخول</b>
+  <input id="email" type="email" placeholder="البريد" dir="ltr">
+  <input id="pass" type="password" placeholder="كلمة المرور" dir="ltr">
+  <button id="go">دخول</button>
+  <button id="reset" class="alt">تغيير إعداد الاتصال</button>
+</section>
+
+<section id="home" class="hide">
+  <div class="card"><b id="who"></b><div id="shift"></div></div>
+  <div class="card"><b>الأقسام والماكينات</b><ul id="subs"></ul></div>
+  <div class="card" id="admin">
+    <b>إضافة مستحضر</b>
+    <input id="pname" placeholder="اسم المستحضر">
+    <select id="pdept"></select>
+    <button id="add">إضافة</button>
+    <ul id="products"></ul>
+  </div>
+  <button id="out" class="alt">تسجيل الخروج</button>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
