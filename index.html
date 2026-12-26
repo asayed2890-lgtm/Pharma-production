@@ -22,10 +22,21 @@ nav{display:flex;gap:6px}nav button{margin:0 0 10px}
 h3{margin:14px 0 4px;color:#0f766e}.line{border-top:1px solid #e2e8f0;padding:8px 0}.line button{width:auto;padding:4px 12px;background:#b91c1c}
 .rep{border-top:1px solid #cbd5e1;padding:8px 0;white-space:pre-line}
 @media print{header,button,#op,#admin,#day,#msg{display:none!important}}
+
+body{padding-bottom:84px}
+header{background:linear-gradient(135deg,#0b2a4a,#1d4ed8);border-radius:0 0 20px 20px;position:sticky;top:0;z-index:2}
+.card{border-radius:18px;box-shadow:0 4px 16px #0b2a4a18}
+input,select{background:#f8fafc}button:active{transform:scale(.97)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:8px;box-shadow:0 -3px 12px #0002;z-index:3}
+nav button{margin:0!important}nav button.alt{background:#e2e8f0;color:#0b2a4a}
+#msg{position:fixed;left:16px;right:16px;bottom:88px;z-index:4;background:#0f766e;color:#fff;padding:12px;border-radius:12px;min-height:0;text-align:center}
+#msg.err{background:#b91c1c}#msg:empty{display:none}
+#chat{max-height:52vh;overflow:auto}.bub{background:#eef2ff;border-radius:14px;padding:8px 12px;margin:6px 0;margin-left:40px;white-space:pre-wrap}
+.bub.me{background:#ccfbf1;margin-left:0;margin-right:40px}.bub small{display:block;color:#64748b}
 </style>
 </head>
 <body>
-<header><span>إنتاج المصنع (نسخة 4)</span><span id="net"></span></header>
+<header><span><span id="title">إنتاج المصنع</span> (نسخة 5)</span><span id="net"></span></header>
 <main>
 <div id="msg"></div>
 <section id="setup" class="card hide"><b>إعداد الاتصال</b>
@@ -33,14 +44,14 @@ h3{margin:14px 0 4px;color:#0f766e}.line{border-top:1px solid #e2e8f0;padding:8p
 <section id="login" class="card hide"><b>تسجيل الدخول</b>
   <input id="email" type="email" placeholder="البريد" dir="ltr"><input id="pass" type="password" placeholder="كلمة المرور" dir="ltr"><button id="go">دخول</button></section>
 <section id="home" class="hide">
-  <nav><button id="t-entry">تسجيل</button><button id="t-day" class="alt">ملخص اليوم</button><button id="t-admin" class="alt">الإدارة</button></nav>
+  <nav><button id="t-entry">تسجيل</button><button id="t-day" class="alt">ملخص اليوم</button><button id="t-chat" class="alt">الرسائل</button><button id="t-admin" class="alt">الإدارة</button></nav>
   <div id="p-entry" class="card">
     <select id="when"></select><select id="sub"></select><select id="product"></select>
     <input id="batch" placeholder="رقم التشغيلة">
     <select id="machine"></select>
     <select id="done"><option value="">مستمرة</option><option value="1">انتهت</option></select>
-    <div id="qty"><input id="good" type="number" min="0" placeholder="المنجز / المقبول خلال الشيفت">
-      <input id="bad" type="number" min="0" placeholder="التالف">
+    <div id="qty"><input id="good" type="number" inputmode="numeric" min="0" placeholder="المنجز / المقبول خلال الشيفت">
+      <input id="bad" type="number" inputmode="numeric" min="0" placeholder="التالف">
       <input id="total" type="number" min="1" placeholder="إجمالي التشغيلة (اختياري)">
       <select id="unit"><option>علبة</option><option>أمبولة</option><option>فيال</option><option>قرص</option><option>شريط</option><option>نشرة</option></select></div>
     <input id="by" placeholder="من قام بالعمل">
@@ -52,9 +63,11 @@ h3{margin:14px 0 4px;color:#0f766e}.line{border-top:1px solid #e2e8f0;padding:8p
     <div id="list"></div>
     <button id="share">مشاركة الملخص</button><button id="csv">تصدير Excel (CSV)</button>
   </div>
+  <div id="p-chat" class="card hide"><select id="room"></select><div id="chat"></div>
+    <input id="text" maxlength="1000" placeholder="اكتب رسالة"><button id="send">إرسال الرسالة</button></div>
   <div id="p-admin" class="card hide">
     <b>إضافة مستحضر</b><input id="pname" placeholder="اسم المستحضر"><select id="pdept"></select><button id="addp">إضافة</button>
-    <b>دور المستخدم</b><select id="user"></select>
+    <b>دور المستخدم</b><select id="user"></select><input id="uname" placeholder="اسم المستخدم (اختياري)">
     <select id="role"><option value="operator">فني</option><option value="department_manager">مدير قسم</option><option value="production_manager">مدير الإنتاج</option></select>
     <select id="usub"></select><button id="setRole">حفظ الدور</button>
   </div>
@@ -64,14 +77,16 @@ h3{margin:14px 0 4px;color:#0f766e}.line{border-top:1px solid #e2e8f0;padding:8p
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const say = t => $('msg').textContent = t || '';
+let timer;
+const say = t => { const m = $('msg'), err = !!t && !t.startsWith('✓') && !t.startsWith('🔔'); m.textContent = t || ''; m.classList.toggle('err', err);
+  clearTimeout(timer); if (t) timer = setTimeout(() => m.textContent = '', err ? 8000 : 3000); };
 const fail = e => say('خطأ: ' + e.message);
 const el = (tag, text, props) => Object.assign(document.createElement(tag), {textContent:text || ''}, props);
 const options = (id, items) => $(id).replaceChildren(...items.map(([v, t]) => new Option(t, v)));
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const keep = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 const show = id => ['setup','login','home'].forEach(s => $(s).classList.toggle('hide', s !== id));
-const tab = t => ['entry','day','admin'].forEach(x => { $('p-'+x).classList.toggle('hide', x !== t); $('t-'+x).classList.toggle('alt', x !== t); });
+const tab = t => ['entry','day','chat','admin'].forEach(x => { $('p-'+x).classList.toggle('hide', x !== t); $('t-'+x).classList.toggle('alt', x !== t); });
 const net = () => $('net').textContent = navigator.onLine ? 'متصل' : 'دون اتصال';
 addEventListener('offline', net); addEventListener('online', () => { net(); sync(); }); net();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -89,8 +104,8 @@ function shiftAt(t) {
 async function home(user) {
   me = user; say(); show('home');
   try {
-    const [r] = await get(db.from('user_roles').select('role,sub_department_id').eq('user_id', me.id));
-    ctx = {role:r?.role, mine:r?.sub_department_id,
+    const [r] = await get(db.from('user_roles').select('role,sub_department_id,department_id').eq('user_id', me.id));
+    ctx = {role:r?.role, mine:r?.sub_department_id, dept:r?.department_id,
       subs: await get(db.from('sub_departments').select('id,name,department_id,machines(id,name),production_stages(id,calc_method)').order('code')),
       depts: await get(db.from('departments').select('id,name,code')),
       products: await get(db.from('products').select('id,name,department_id').eq('active', true).order('name'))};
@@ -104,6 +119,14 @@ async function home(user) {
   $('day').value = shiftAt(Date.now()).date;
   if (enter) form();
   tab(enter ? 'entry' : 'day');
+  $('t-day').textContent = ctx.role === 'operator' ? 'سجلاتي' : 'ملخص اليوم';
+  const mine = ctx.subs.find(s => s.id === ctx.mine);
+  $('sub').classList.toggle('hide', ctx.role === 'operator');
+  if (ctx.role === 'operator' && mine) $('title').textContent = mine.name;
+  const all = ['admin','production_manager'].includes(ctx.role);
+  options('room', [['', 'عام للجميع'], ...ctx.depts.filter(d => all || d.id === mine?.department_id || (ctx.role === 'department_manager' && d.id === ctx.dept)).map(d => [d.id, d.name])]);
+  if (ctx.role !== 'admin' && $('room').options.length > 1) $('room').selectedIndex = 1;
+  live();
   if (ctx.role === 'admin') admin().catch(fail);
   await sync(); await day();
 }
@@ -117,6 +140,9 @@ function form() {
   $('machine').classList.toggle('hide', !s.machines.length);
   $('qty').classList.toggle('hide', m === 'none');
   $('bad').classList.toggle('hide', m !== 'accepted_rejected');
+  const last = load('last-' + me.id, {});
+  if ([...$('product').options].some(o => o.value === last.product)) $('product').value = last.product;
+  if (last.unit) $('unit').value = last.unit;
   showQueue();
 }
 $('sub').onchange = form;
@@ -167,6 +193,7 @@ $('add').onclick = async () => { try {
       batch_total_qty:none || !$('total').value ? null : +$('total').value,
       produced_qty:none ? null : ar ? good + bad : good, accepted_qty:ar ? good : null, rejected_qty:ar ? bad : null,
       unit:none ? null : $('unit').value, performed_by:$('by').value.trim()}}]);
+  keep('last-' + me.id, {product:p.id, unit:$('unit').value}); navigator.vibrate?.(60);
   ['batch','good','bad','total'].forEach(i => $(i).value = '');
   say(); showQueue(); await sync();
   if (!queue().some(q => q.uid === me.id)) say('✓ تم الإرسال');
@@ -223,11 +250,45 @@ $('addp').onclick = async () => { try {
 $('setRole').onclick = async () => { try {
   const s = ctx.subs.find(x => x.id === $('usub').value);
   if (!$('user').value) throw new Error('أضف المستخدم أولًا من Supabase');
+  if ($('uname').value.trim()) await get(db.from('profiles').update({full_name:$('uname').value.trim()}).eq('id', $('user').value));
   await get(db.from('user_roles').upsert({user_id:$('user').value, role:$('role').value, sub_department_id:s.id, department_id:s.department_id}));
   say('✓ تم حفظ الدور');
 } catch (e) { fail(e); } };
-['entry','day','admin'].forEach(x => $('t-'+x).onclick = () => { tab(x); if (x === 'day') day().catch(fail); });
+['entry','day','chat','admin'].forEach(x => $('t-'+x).onclick = () => { tab(x); if (x === 'day') day().catch(fail);
+  if (x === 'chat') { $('t-chat').textContent = 'الرسائل'; chat().catch(fail); } });
 $('refresh').onclick = $('day').onchange = () => sync().then(day).catch(fail);
+
+async function chat() {
+  const room = $('room').value;
+  let q = db.from('messages').select('*').order('created_at', {ascending:false}).limit(60);
+  q = room ? q.eq('department_id', room) : q.is('department_id', null);
+  $('chat').replaceChildren(...(await get(q)).reverse().map(m => {
+    const b = el('div', m.body, {className:m.user_id === me.id ? 'bub me' : 'bub'});
+    b.append(el('small', `${m.sender} · ${new Date(m.created_at).toLocaleString('ar-EG', {hour:'2-digit', minute:'2-digit', day:'numeric', month:'numeric'})}`));
+    return b;
+  }));
+  $('chat').scrollTop = $('chat').scrollHeight;
+}
+$('room').onchange = () => chat().catch(fail);
+$('send').onclick = async () => { try {
+  const body = $('text').value.trim(); if (!body) return;
+  await get(db.from('messages').insert({id:crypto.randomUUID(), department_id:$('room').value || null, body}));
+  $('text').value = ''; await chat();
+} catch (e) { fail(e); } };
+let channel;
+function live() {
+  if (channel) db.removeChannel(channel);
+  const ping = t => { say('🔔 ' + t); navigator.vibrate?.(200); };
+  channel = db.channel('live')
+    .on('postgres_changes', {event:'INSERT', schema:'public', table:'messages'}, ({new:m}) => {
+      if (m.user_id === me.id) return;
+      ping(`${m.sender}: ${m.body.slice(0, 60)}`);
+      if ($('p-chat').classList.contains('hide')) $('t-chat').textContent = 'الرسائل ●'; else chat().catch(fail);
+    })
+    .on('postgres_changes', {event:'INSERT', schema:'public', table:'production_records'}, () => {
+      if (ctx.role !== 'operator') { ping('سجل إنتاج جديد'); day().catch(fail); }
+    }).subscribe();
+}
 
 async function start() {
   const cfg = load('cfg', null);
@@ -247,7 +308,7 @@ $('go').onclick = async () => {
   if (error) return fail(error);
   home(data.user).catch(fail);
 };
-$('out').onclick = async () => { await db.auth.signOut(); me = null; show('login'); };
+$('out').onclick = async () => { if (channel) db.removeChannel(channel); await db.auth.signOut(); location.reload(); return; show('login'); };
 start().catch(fail);
 </script>
 </body>
