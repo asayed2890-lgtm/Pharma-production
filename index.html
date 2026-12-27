@@ -3,45 +3,47 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>إنتاج Solid</title>
 <meta name="theme-color" content="#111c44"><link rel="manifest" href="manifest.webmanifest">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f7;min-height:100vh;color:#283449;font:600 17px/1.5 system-ui,sans-serif;padding-bottom:30px}
-header{background:linear-gradient(135deg,var(--c,#43597a),#283449);color:#fff;padding:24px 18px;border-radius:0 0 30px 30px;box-shadow:0 8px 24px #28344940}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#e8ecff,#f7f3ff 40%,#eefaf6);min-height:100vh;color:#172554;font:600 17px/1.5 system-ui,sans-serif;padding-bottom:30px}
+header{background:linear-gradient(135deg,var(--c,#4f46e5),#172554);color:#fff;padding:24px 18px;border-radius:0 0 30px 30px;box-shadow:0 8px 24px #17255440}
 header h1{margin:0;font-size:25px}header small{opacity:.85}
 main{max-width:580px;margin:auto;padding:14px}
 .card{background:#fff;border-radius:24px;padding:18px;margin-bottom:16px;box-shadow:0 10px 30px #3730a31a}
-label{display:block;margin-top:14px;font-size:15px;font-weight:800;color:var(--c,#43597a)}
-input,select,button{width:100%;min-height:52px;padding:12px 14px;margin-top:6px;font:inherit;color:#283449;border:2px solid #e0e7ff;border-radius:16px;background:#f8f9ff}
-input:focus,select:focus{outline:0;border-color:var(--c,#43597a);background:#fff}
-button{background:linear-gradient(135deg,var(--c,#43597a),#34455f);color:#fff;border:0;font-weight:800;margin-top:12px;box-shadow:0 5px 14px #34455f33}
+label{display:block;margin-top:14px;font-size:15px;font-weight:800;color:var(--c,#4f46e5)}
+input,select,button{width:100%;min-height:52px;padding:12px 14px;margin-top:6px;font:inherit;color:#172554;border:2px solid #e0e7ff;border-radius:16px;background:#f8f9ff}
+input:focus,select:focus{outline:0;border-color:var(--c,#4f46e5);background:#fff}
+button{background:linear-gradient(135deg,var(--c,#4f46e5),#312e81);color:#fff;border:0;font-weight:800;margin-top:12px;box-shadow:0 5px 14px #312e8133}
 .row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}
-.seg button{background:#eef2ff;color:#475569;box-shadow:none}.seg button.on{background:var(--c,#43597a);color:#fff}
-.dt{position:relative;flex:3}.dt span{display:block;min-height:52px;margin-top:6px;padding:12px;border:2px solid #e0e7ff;border-radius:16px;background:#f8f9ff;text-align:center;direction:ltr;color:#283449}
+.seg button{background:#eef2ff;color:#475569;box-shadow:none}.seg button.on{background:var(--c,#4f46e5);color:#fff}
+.dt{position:relative;flex:3}.dt span{display:block;min-height:52px;margin-top:6px;padding:12px;border:2px solid #e0e7ff;border-radius:16px;background:#f8f9ff;text-align:center;direction:ltr;color:#172554}
 .dt input{position:absolute;inset:6px 0 0;opacity:0;margin:0}.now{flex:1!important;margin-top:6px}
 .hide{display:none!important}
-.rec{background:#fff;border:2px solid #eef2ff;border-right:8px solid var(--c);border-radius:20px;padding:14px;margin:10px 0;box-shadow:0 5px 16px #28344912}
+.rec{background:#fff;border:2px solid #eef2ff;border-right:8px solid var(--c);border-radius:20px;padding:14px;margin:10px 0;box-shadow:0 5px 16px #17255412}
 .rec b{font-size:19px}.tiles{display:flex;gap:8px;margin-top:10px}.tile{flex:1;border-radius:14px;padding:8px;text-align:center;direction:ltr;font-size:15px}
 .tile small{display:block;font-size:12px;opacity:.75}.s{background:#dcfce7;color:#166534}.e{background:#ffe4e6;color:#9f1239}
 .q{margin-top:8px;background:var(--c);color:#fff;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:20px}
 .badge{font-size:13px;border-radius:30px;padding:3px 12px;background:#fff;color:#166534}.badge.prog{background:#fde68a;color:#92400e}
-.who{margin-top:8px;color:#475569;font-size:15px}.rec button{width:auto;min-height:0;padding:6px 16px;background:#9f4d5a}
-.shift{background:#283449;color:#fff;border-radius:16px;padding:10px 14px;margin-top:20px;text-align:center}
-h3{color:#fff;background:linear-gradient(135deg,var(--c),#283449);border-radius:16px;padding:12px 16px;margin:12px 0 4px;display:flex;justify-content:space-between;gap:8px}
-#msg{position:fixed;bottom:14px;left:14px;right:14px;background:#283449;color:#fff;padding:14px;border-radius:16px;text-align:center;z-index:5}
+.who{margin-top:8px;color:#475569;font-size:15px}.rec button{width:auto;min-height:0;padding:6px 16px;background:#be123c}
+.shift{background:#172554;color:#fff;border-radius:16px;padding:10px 14px;margin-top:20px;text-align:center}
+h3{color:#fff;background:linear-gradient(135deg,var(--c),#172554);border-radius:16px;padding:12px 16px;margin:12px 0 4px;display:flex;justify-content:space-between;gap:8px}
+#msg{position:fixed;bottom:14px;left:14px;right:14px;background:#172554;color:#fff;padding:14px;border-radius:16px;text-align:center;z-index:5}
 #msg:empty{display:none}
 .bub{background:#eef2ff;border-radius:16px;padding:9px 14px;margin:8px 0;white-space:pre-wrap}.bub small{display:block;color:#64748b}
 #chat{max-height:45vh;overflow:auto}
-details{background:#fff;border-radius:18px;border-right:8px solid var(--c);margin:10px 0;box-shadow:0 3px 12px #28344912}
+details{background:#fff;border-radius:18px;border-right:8px solid var(--c);margin:10px 0;box-shadow:0 3px 12px #17255412}
 summary{cursor:pointer;padding:14px;display:flex;justify-content:space-between;gap:8px;align-items:center;list-style:none}
 summary small{display:block;color:#64748b;font-weight:500;font-size:13px}summary strong{color:var(--c);font-size:19px;direction:rtl;white-space:nowrap}
 details .rec{margin:8px}
-.total{background:#eef2f6;border-radius:18px;padding:14px;text-align:center;margin-top:14px}.total strong{display:block;font-size:30px;color:var(--c,#43597a)}.total small{color:#64748b}
-.sug button{background:#fff;color:#283449;border:2px solid #dbe3ee;box-shadow:none;margin-top:5px;min-height:44px;text-align:start}
+.total{background:#eef2f6;border-radius:18px;padding:14px;text-align:center;margin-top:14px}.total strong{display:block;font-size:30px;color:var(--c,#4f46e5)}.total small{color:#64748b}
+.sug button{background:#fff;color:#172554;border:2px solid #dbe3ee;box-shadow:none;margin-top:5px;min-height:44px;text-align:start}
 .tp{background:#f7f9fc;border:2px solid #e3e8f0;border-radius:18px;padding:10px;margin-top:6px}.tp .row{margin-top:8px}
-.tp button{margin:0}.tp .row>button{background:#e9eef5;color:#475569;box-shadow:none;direction:ltr}.tp .row>button.on{background:var(--c,#43597a);color:#fff}
-.tp select{margin:0;text-align:center;font-size:20px;padding:6px}.pv{direction:ltr;text-align:center;font-size:18px;margin-top:8px;color:var(--c,#43597a)}
+.tp button{margin:0}.tp .row>button{background:#e9eef5;color:#475569;box-shadow:none;direction:ltr}.tp .row>button.on{background:var(--c,#4f46e5);color:#fff}
+.tp select{margin:0;text-align:center;font-size:20px;padding:6px}.pv{direction:ltr;text-align:center;font-size:18px;margin-top:8px;color:var(--c,#4f46e5)}
 #dlabel{flex:4;text-align:center;direction:ltr;font-size:18px}.arrow{margin:0}
+.dt.big span{display:flex;gap:8px;padding:8px;background:linear-gradient(135deg,#f5f3ff,#eef6ff)}
+.dt.big b{flex:2;background:#fff;border-radius:12px;padding:10px 4px;font-size:17px}.dt.big b+b{flex:1;font-size:22px;color:var(--c,#4f46e5)}
 @media print{header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 10</small></header>
+<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 11</small></header>
 <main>
 <div id="msg"></div>
 <section id="login" class="card hide">
@@ -55,8 +57,8 @@ details .rec{margin:8px}
     <label id="mbox">Machine Number<select id="machine"></select></label>
     <label>B.No.<input id="batch" dir="ltr"></label>
     <div class="row seg"><button id="st-done" class="on">✅ منتهية</button><button id="st-prog">⏳ قيد التنفيذ</button></div>
-    <label>🟢 Start</label><div class="tp" data-for="start"></div><input id="start" type="hidden">
-    <div id="ebox"><label>🔴 End</label><div class="tp" data-for="end"></div></div><input id="end" type="hidden">
+    <label>🟢 Start</label><div class="dt big"><span></span><input id="start" type="datetime-local"></div>
+    <div id="ebox"><label>🔴 End</label><div class="dt big"><span></span><input id="end" type="datetime-local"></div></div>
     <label id="qbox"><span id="qlabel"></span><input id="qty" type="number" inputmode="decimal" min="0" step="any" dir="ltr"></label>
     <label>Technician Name<input id="tech" autocomplete="off" placeholder="ابدأ الكتابة…"></label><div id="tech-s" class="sug"></div>
     <button id="add">📤 إرسال التقرير</button>
@@ -82,8 +84,8 @@ const keep = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 let timer;
 const say = t => { $('msg').textContent = t || ''; clearTimeout(timer); timer = setTimeout(() => $('msg').textContent = '', 6000); };
 const fail = e => say('خطأ: ' + (e.code === '23505' ? 'هذه التشغيلة مسجلة بالفعل في هذا الشيفت' : e.message));
-const STYLE = {SOLID_PREP:['#6e6a96','كجم'], SOLID_COMPRESSION:['#4d6e99','قرص'], SOLID_COATING:['#946a81',null],
-  SOLID_INSPECTION:['#0891b2',null], SOLID_BLISTER:['#a57a58','شريط'], SOLID_COUNTER:['#52826f','jar'], SOLID_PACK:['#a16207','علبة']};
+const STYLE = {SOLID_PREP:['#7c3aed','كجم'], SOLID_COMPRESSION:['#2563eb','قرص'], SOLID_COATING:['#db2777',null],
+  SOLID_INSPECTION:['#0891b2',null], SOLID_BLISTER:['#0891b2','شريط'], SOLID_COUNTER:['#059669','jar'], SOLID_PACK:['#a16207','علبة']};
 const style = code => STYLE[code] || ['#475569','وحدة'];
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 let db, me, ctx, rows = [], busy = false, channel;
@@ -103,35 +105,22 @@ const localStr = t => new Date(t - new Date(t).getTimezoneOffset() * 6e4).toISOS
 const pad = n => String(n).padStart(2, '0');
 const MACHINE = {SOLID_COMPRESSION:'Compression', SOLID_COATING:'Coating', SOLID_BLISTER:'Blistering'};
 const machines = sub => MACHINE[sub?.code] ? [...(sub.machines || [])].sort((a, b) => a.name.localeCompare(b.name)).map((m, i) => [m.id, `${MACHINE[sub.code]} ${i + 1}`]) : [];
-const pretty = (v, time) => new Date(v).toLocaleString('en-GB', {weekday:'short', day:'2-digit', month:'short', year:'numeric', ...(time ? {hour:'2-digit', minute:'2-digit', hour12:true} : {})});
-function picker(id) {
-  const box = document.querySelector(`.tp[data-for="${id}"]`), v = $(id).value;
-  const days = [0, 1].map(n => localStr(Date.now() - n * 864e5).slice(0,10));
-  const day = v ? v.slice(0,10) : box.dataset.day || days[0], h = v ? +v.slice(11,13) : null;
-  const select = (items, value) => { const e = el('select'); e.append(...items.map(([a, b]) => new Option(b, a))); e.value = value; return e; };
-  const hour = select([['', 'ساعة'], ...Array.from({length:12}, (_, i) => [i + 1, pad(i + 1)])], v ? h % 12 || 12 : '');
-  const min = select(Array.from({length:60}, (_, i) => [pad(i), pad(i)]), v ? v.slice(14,16) : '00');
-  const half = select([['AM', 'AM'], ['PM', 'PM']], (v ? h : new Date().getHours()) >= 12 ? 'PM' : 'AM');
-  const set = d => {
-    box.dataset.day = d;
-    if (hour.value) {
-      $(id).value = `${d}T${pad(hour.value % 12 + (half.value === 'PM' ? 12 : 0))}:${min.value}`;
-      try { checkTime($(id).value, id === 'start' ? 'البداية' : 'النهاية'); } catch (e) { $(id).value = ''; fail(e); }
-    }
-    picker(id);
-  };
-  hour.onchange = min.onchange = half.onchange = () => set(day);
-  const chips = el('div', '', {className:'row'});
-  chips.append(...days.map((d, i) => el('button', `${i ? 'أمس' : 'اليوم'} ${new Date(d + 'T12:00').toLocaleDateString('en-GB', {day:'2-digit', month:'short'})}`,
-    {type:'button', className:d === day ? 'on' : '', onclick:() => set(d)})));
-  const clock = el('div', '', {className:'row', dir:'ltr'}); clock.append(hour, min, half);
-  const now = el('button', 'الآن', {type:'button', onclick:() => { $(id).value = localStr(Date.now()); picker(id); }});
-  const nowRow = el('div', '', {className:'row'}); nowRow.append(now);
-  box.replaceChildren(chips, clock, el('div', v ? '✔ ' + pretty(v, true) : 'اختر الساعة والدقيقة', {className:'pv'}), nowRow);
-}
+const pretty = (v, time) => new Date(v).toLocaleString('en-GB', {weekday:'short', day:'2-digit', month:'short', year:'numeric', ...(time ? {hour:'2-digit', minute:'2-digit', hourCycle:'h23'} : {})});
 function paint() {
-  for (const id of ['start', 'end']) { if (!$(id).value) delete document.querySelector(`.tp[data-for="${id}"]`).dataset.day; picker(id); }
+  for (const id of ['start', 'end']) {
+    const v = $(id).value, box = $(id).parentElement.querySelector('span');
+    box.replaceChildren(el('b', v ? '📅 ' + new Date(v).toLocaleDateString('en-GB', {weekday:'short', day:'2-digit', month:'short', year:'numeric'}) : '📅 Date'),
+      el('b', '🕒 ' + (v ? v.slice(11,16) : '00:00')));
+  }
   if ($('day').value) $('dlabel').textContent = pretty($('day').value + 'T12:00');
+}
+for (const id of ['start', 'end']) {
+  $(id).addEventListener('click', () => { $(id).max = localStr(Date.now()); $(id).min = localStr(Date.now() - 2 * 864e5); try { $(id).showPicker(); } catch {} });
+  $(id).addEventListener('input', paint);
+  $(id).addEventListener('change', () => {
+    if ($(id).value) try { checkTime($(id).value, id === 'start' ? 'البداية' : 'النهاية'); } catch (e) { $(id).value = ''; fail(e); }
+    paint();
+  });
 }
 const known = {product:[], tech:[]};
 for (const id of ['product', 'tech']) {
@@ -155,7 +144,7 @@ async function lists() {
 function checkTime(v, label) {
   const t = new Date(v).getTime();
   if (t > Date.now() + 6e4) throw new Error(label + ': لا يمكن اختيار وقت لاحق للوقت الحالي');
-  if (t < Date.now() - 864e5) throw new Error(label + ': لا يمكن أن يكون أقدم من 24 ساعة');
+  if (t < Date.now() - 2 * 864e5) throw new Error(label + ': لا يمكن أن يكون أقدم من 48 ساعة');
 }
 function status(done) {
   finished = done; $('st-done').classList.toggle('on', done); $('st-prog').classList.toggle('on', !done); $('ebox').classList.toggle('hide', !done);
