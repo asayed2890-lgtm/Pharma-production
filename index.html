@@ -53,7 +53,7 @@ td:first-child{background:var(--c);color:#fff;font-weight:800}td span{direction:
 @media print{.tabs,.row{display:none!important}.tw{overflow:visible;border:0}table{font-size:11px}main{max-width:none}#mrep>b{display:block!important}#oprep.hide{display:none}
 header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 14</small> <small id="net"></small></header>
+<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 15</small> <small id="net"></small></header>
 <main>
 <div id="msg"></div>
 <section id="login" class="card hide">
@@ -215,7 +215,7 @@ async function sync() {
   if (busy || !me || !navigator.onLine || !queue().some(q => q.uid === me.id)) return;
   busy = true;
   const {data:{session}} = await db.auth.getSession().catch(() => ({data:{}}));
-  if (!session) { busy = false; return; }
+  if (session?.user.id !== me.id) { busy = false; return; }
   for (const q of queue().filter(q => q.uid === me.id)) {
     try {
       const findP = () => get(db.from('products').select('id').match({name:q.name, department_id:q.key.department_id}));
@@ -236,7 +236,16 @@ async function sync() {
   }
   busy = false; showQueue();
 }
-const resync = () => { if (me && ctx) sync().then(report).catch(() => {}); };
+const resync = async () => {
+  if (!me || !ctx || !navigator.onLine) return;
+  const {data, error} = await db.auth.getSession().catch(e => ({data:{}, error:e}));
+  if (!error && data.session?.user.id !== me.id) {
+    keep('locked', true); localStorage.removeItem('user'); me = null;
+    $('home').classList.add('hide'); $('login').classList.remove('hide');
+    return say('عاد الإنترنت. سجّل الدخول مرة أخرى لرفع تقاريرك.');
+  }
+  sync().then(report).catch(() => {});
+};
 addEventListener('online', resync);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) resync(); });
 setInterval(() => { if (me && queue().some(q => q.uid === me.id)) resync(); }, 30000);
@@ -436,16 +445,39 @@ function live() {
     }).subscribe();
 }
 $('code').oninput = () => $('pass').inputMode = $('code').value.includes('@') ? 'text' : 'numeric';
-$('go').onclick = async () => {
-  const c = $('code').value.trim().toLowerCase();
-  const {data, error} = await db.auth.signInWithPassword({email:c.includes('@') ? c : c + '@pharma.example.com', password:$('pass').value});
-  if (error) return say('الكود أو كلمة المرور غير صحيحة');
-  $('pass').value = ''; home(data.user).catch(fail);
-};
-$('out').onclick = async () => { localStorage.removeItem('user'); await db.auth.signOut().catch(() => {}); location.reload(); };
+async function hash(pass, salt) {
+  const enc = t => new TextEncoder().encode(t);
+  const key = await crypto.subtle.importKey('raw', enc(pass), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:enc(salt), iterations:200000}, key, 256);
+  return btoa(String.fromCharCode(...new Uint8Array(bits)));
+}
+$('go').onclick = async () => { try {
+  const c = $('code').value.trim().toLowerCase(), email = c.includes('@') ? c : c + '@pharma.example.com', pass = $('pass').value;
+  let user, offline = !navigator.onLine;
+  if (!offline) {
+    const {data, error} = await db.auth.signInWithPassword({email, password:pass});
+    if (error) {
+      if (error.name !== 'AuthRetryableFetchError') return say('الكود أو كلمة المرور غير صحيحة');
+      offline = true;
+    } else {
+      user = {id:data.user.id, email:data.user.email};
+      const salt = crypto.randomUUID();
+      keep('off-' + email, {salt, hash:await hash(pass, salt), user});
+    }
+  }
+  if (offline) {
+    const saved = load('off-' + email, null);
+    if (!saved) return say('الدخول دون إنترنت يتطلب دخولًا سابقًا بالإنترنت على هذا الهاتف');
+    if (await hash(pass, saved.salt) !== saved.hash) return say('الكود أو كلمة المرور غير صحيحة');
+    user = saved.user;
+  }
+  localStorage.removeItem('locked'); $('pass').value = ''; await home(user);
+} catch (e) { fail(e); } };
+$('out').onclick = async () => { localStorage.removeItem('user'); keep('locked', true); location.reload(); };
 (async () => {
   if (!window.supabase) return say('اتصل بالإنترنت وأعد الفتح');
   db = supabase.createClient('https://wizfkrlkxgsbqdnbpfdm.supabase.co', 'sb_publishable_JQXjhT-vL0LEZca0y4UkeA_TH6djt-T');
+  if (load('locked', false)) return $('login').classList.remove('hide');
   const saved = load('user', null);
   if (saved && !navigator.onLine) return home(saved);
   const {data:{session}, error} = await db.auth.getSession();
