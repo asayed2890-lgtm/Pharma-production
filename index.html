@@ -41,9 +41,18 @@ details .rec{margin:8px}
 #dlabel{flex:4;text-align:center;direction:ltr;font-size:18px}.arrow{margin:0}
 .dt.big span{display:flex;gap:8px;padding:8px;background:linear-gradient(135deg,#f5f3ff,#eef6ff)}
 .dt.big b{flex:2;background:#fff;border-radius:12px;padding:10px 4px;font-size:17px}.dt.big b+b{flex:1;font-size:22px;color:var(--c,#4f46e5)}
-@media print{header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.tabs button{margin:0;background:#eef2ff;color:#475569;box-shadow:none}.tabs button.on{background:var(--c,#4f46e5);color:#fff}
+.tw{overflow-x:auto;margin-top:10px;border-radius:14px;border:1px solid #e0e7ff}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+th{background:#172554;color:#fff;padding:10px;text-align:center}td{padding:9px 10px;text-align:center;border-bottom:1px solid #fff;background:color-mix(in srgb,var(--c) 11%,#fff)}
+td:first-child{background:var(--c);color:#fff;font-weight:800}td span{direction:ltr;unicode-bidi:isolate}
+.wait{display:inline-block;background:#fde68a;color:#92400e;border-radius:20px;padding:1px 10px}
+@page{size:A4 landscape;margin:10mm}
+@media print{.tabs,.row{display:none!important}.tw{overflow:visible;border:0}table{font-size:11px}main{max-width:none}#mrep>b{display:block!important}#oprep.hide{display:none}
+header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 11</small></header>
+<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 12</small></header>
 <main>
 <div id="msg"></div>
 <section id="login" class="card hide">
@@ -65,10 +74,17 @@ details .rec{margin:8px}
     <div id="queue"></div>
     <div id="total" class="total"></div>
   </div>
-  <div class="card">
+  <div id="oprep" class="card">
     <div class="row"><select id="range"><option value="1">تقرير اليوم</option><option value="7">التقرير الأسبوعي</option></select></div><div class="row"><button class="arrow" id="prev">‹ السابق</button><b id="dlabel"></b><button class="arrow" id="next">التالي ›</button><input id="day" type="hidden"></div>
     <div id="list"></div>
     <div class="row"><button id="share">مشاركة</button><button id="csv">Excel</button><button id="pdf">PDF</button></div>
+  </div>
+  <div id="mrep" class="card hide">
+    <div class="tabs"><button data-v="day" class="on">⏱️ آخر 24 ساعة</button><button data-v="dept">🏭 حسب القسم</button><button data-v="week">📅 الأسبوعي</button><button data-v="prod">📊 الإنتاجية</button></div>
+    <select id="msub" class="hide"></select>
+    <b id="mtitle"></b>
+    <div id="mtable" class="tw"></div>
+    <div class="row"><button id="mshare">مشاركة</button><button id="mcsv">Excel</button><button id="mpdf">PDF</button></div>
   </div>
   <div class="card"><b>الرسائل</b><select id="room"></select><div id="chat"></div>
     <div class="row"><input id="text" maxlength="1000" placeholder="اكتب رسالة"><button id="send">إرسال</button></div></div>
@@ -170,6 +186,8 @@ async function home(user) {
   $('qbox').classList.toggle('hide', !unit);
   $('qlabel').textContent = `المنجز من هذه التشغيلة (${unit})`;
   await lists();
+  $('oprep').classList.toggle('hide', !op); $('mrep').classList.toggle('hide', op);
+  $('msub').replaceChildren(...visibleSubs().filter(x => ctx.role !== 'admin' && ctx.role !== 'production_manager' || x.code.startsWith('SOLID')).map(x => new Option(x.name, x.id)));
   const all = ['admin','production_manager'].includes(ctx.role);
   $('room').replaceChildren(new Option('عام للجميع', ''), ...ctx.depts.filter(d => all || d.id === ctx.department_id).map(d => new Option(d.name, d.id)));
   $('day').value = shiftAt(Date.now()).production_date;
@@ -233,6 +251,7 @@ $('add').onclick = async () => { try {
 } catch (e) { fail(e); } };
 
 async function report() {
+  if (ctx.role !== 'operator') return manager();
   const to = $('day').value, from = new Date(Date.parse(to) - ($('range').value - 1) * 864e5).toISOString().slice(0,10);
   rows = await get(db.from('shift_reports').select('*, production_records(*, batches(batch_no, products(name)))')
     .gte('production_date', from).lte('production_date', to).order('production_date', {ascending:false}));
@@ -304,6 +323,68 @@ $('share').onclick = async () => {
   try { navigator.share ? await navigator.share({text}) : (await navigator.clipboard.writeText(text), say('✓ تم النسخ')); } catch {}
 };
 $('pdf').onclick = () => print();
+
+let view = 'day', current = {cols:[], rows:[]};
+const TITLE = {day:'العمليات خلال آخر 24 ساعة', dept:'تقارير القسم: الأحدث انتهاءً أولًا', week:'التقرير الأسبوعي: آخر 7 أيام', prod:'الإنتاجية لكل وردية: آخر 7 أيام (المنتهية فقط)'};
+const visibleSubs = () => ctx.subs.filter(s => ctx.role !== 'department_manager' || s.department_id === ctx.department_id);
+const duration = (a, b) => { if (!a || !b) return '—'; const m = Math.round((new Date(b) - new Date(a)) / 6e4); return `${Math.floor(m / 60)}h ${pad(m % 60)}m`; };
+async function manager() {
+  const v = view, sub = $('msub').value, since = h => new Date(Date.now() - h * 36e5).toISOString();
+  let q = db.from('production_records').select('*, batches(batch_no, products(name)), shift_reports!inner(production_date, shift_code, sub_department_id)').limit(1000);
+  if (v === 'day') q = q.or(`ended_at.gte.${since(24)},and(is_finished.eq.false,created_at.gte.${since(24)})`);
+  else {
+    q = q.eq('is_finished', true);
+    if (v === 'dept') q = q.eq('shift_reports.sub_department_id', sub); else q = q.gte('ended_at', since(168));
+  }
+  const data = await get(q.order('ended_at', {ascending:false, nullsFirst:true}));
+  if (v !== view || sub !== $('msub').value) return;
+  const order = visibleSubs().map(s => s.id), subOf = x => ctx.subs.find(s => s.id === x.shift_reports.sub_department_id);
+  const list = data.filter(x => order.includes(x.shift_reports.sub_department_id));
+  if (v === 'week') list.sort((a, b) => order.indexOf(a.shift_reports.sub_department_id) - order.indexOf(b.shift_reports.sub_department_id) || b.ended_at.localeCompare(a.ended_at));
+  if (v === 'prod') {
+    const groups = {};
+    for (const x of list) {
+      if (x.produced_qty === null) continue;
+      const r = x.shift_reports, s = subOf(x), machine = machineName(s.id, x.machine_id) || '—';
+      const g = groups[[r.production_date, r.shift_code, s.id, machine, x.unit].join('|')] ||= {s, machine, r, unit:x.unit, total:0};
+      g.total += +x.produced_qty;
+    }
+    current = {cols:['القسم الفرعي','الماكينة','التاريخ','الوردية','إجمالي الوردية'], rows:Object.values(groups)
+      .sort((a, b) => b.r.production_date.localeCompare(a.r.production_date) || a.r.shift_code.localeCompare(b.r.shift_code) || order.indexOf(a.s.id) - order.indexOf(b.s.id) || a.machine.localeCompare(b.machine))
+      .map(g => ({color:style(g.s.code)[0], cells:[g.s.name, g.machine, g.r.production_date, g.r.shift_code === 'morning' ? 'صباحية' : 'مسائية', `${g.total.toLocaleString('en')} ${g.unit}`]}))};
+  } else current = {cols:['القسم','رقم الماكينة','Product Name','B.No','Start','End','إجمالي الوقت','الكمية'], rows:list.map(x => {
+    const s = subOf(x);
+    return {color:style(s.code)[0], cells:[s.name, machineName(s.id, x.machine_id) || '—', x.batches.products.name, x.batches.batch_no, when(x.started_at),
+      x.is_finished ? when(x.ended_at) : 'قيد التنفيذ', duration(x.started_at, x.ended_at), x.produced_qty === null ? '—' : `${(+x.produced_qty).toLocaleString('en')} ${x.unit}`]};
+  })};
+  $('mtitle').textContent = TITLE[v] + ` · ${current.rows.length}`;
+  if (!current.rows.length) return $('mtable').replaceChildren(el('p', 'لا توجد بيانات'));
+  const table = el('table'), head = el('tr'); head.append(...current.cols.map(c => el('th', c))); table.append(head);
+  for (const row of current.rows) {
+    const tr = el('tr'); tr.style.setProperty('--c', row.color);
+    tr.append(...row.cells.map(c => { const td = el('td'); td.append(el('span', c, {className:c === 'قيد التنفيذ' ? 'wait' : ''})); return td; }));
+    table.append(tr);
+  }
+  $('mtable').replaceChildren(table);
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  view = b.dataset.v;
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  $('msub').classList.toggle('hide', view !== 'dept');
+  $('mtable').replaceChildren(el('p', 'جارٍ التحميل…'));
+  manager().catch(fail);
+});
+$('msub').onchange = () => manager().catch(fail);
+const grid = () => [current.cols, ...current.rows.map(r => r.cells)];
+$('mcsv').onclick = () => {
+  const cell = v => { let t = String(v ?? ''); if (/^[=+\-@]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+  el('a', '', {download:`solid-${view}.csv`, href:URL.createObjectURL(new Blob(['\ufeff' + grid().map(l => l.map(cell).join(',')).join('\n')], {type:'text/csv'}))}).click();
+};
+$('mshare').onclick = async () => {
+  const text = TITLE[view] + '\n\n' + current.rows.map(r => '• ' + r.cells.filter(c => c !== '—').join(' | ')).join('\n');
+  try { navigator.share ? await navigator.share({text}) : (await navigator.clipboard.writeText(text), say('✓ تم النسخ')); } catch {}
+};
+$('mpdf').onclick = () => print();
 
 async function chat() {
   let q = db.from('messages').select('*').order('created_at', {ascending:false}).limit(40);
