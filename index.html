@@ -53,7 +53,7 @@ td:first-child{background:var(--c);color:#fff;font-weight:800}td span{direction:
 @media print{.tabs,.row{display:none!important}.tw{overflow:visible;border:0}table{font-size:11px}main{max-width:none}#mrep>b{display:block!important}#oprep.hide{display:none}
 header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 15</small> <small id="net"></small></header>
+<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 16</small> <small id="net"></small></header>
 <main>
 <div id="msg"></div>
 <section id="login" class="card hide">
@@ -63,9 +63,9 @@ header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}
 </section>
 <section id="home" class="hide">
   <div id="entry" class="card">
-    <label>Product Name<input id="product" autocomplete="off" placeholder="ابدأ الكتابة…"></label><div id="product-s" class="sug"></div>
     <label id="mbox">Machine Number<select id="machine"></select></label>
-    <label>B.No.<input id="batch" dir="ltr"></label>
+    <label>Product Name<input id="product" autocomplete="off" placeholder="ابدأ الكتابة…"></label><div id="product-s" class="sug"></div>
+    <label>Batch number<input id="batch" dir="ltr"></label>
     <div class="row seg"><button id="st-done" class="on">✅ منتهية</button><button id="st-prog">⏳ قيد التنفيذ</button></div>
     <label>🟢 Start</label><div class="dt big"><span></span><input id="start" type="datetime-local"></div>
     <div id="ebox"><label>🔴 End</label><div class="dt big"><span></span><input id="end" type="datetime-local"></div></div>
@@ -101,7 +101,7 @@ const keep = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 let timer;
 const say = t => { $('msg').textContent = t || ''; clearTimeout(timer); timer = setTimeout(() => $('msg').textContent = '', 6000); };
 const fail = e => say('خطأ: ' + (e.code === '23505' ? 'هذه التشغيلة مسجلة بالفعل في هذا الشيفت' : e.message));
-const STYLE = {SOLID_PREP:['#7c3aed','كجم'], SOLID_COMPRESSION:['#2563eb','قرص'], SOLID_COATING:['#db2777',null],
+const STYLE = {SOLID_PREP:['#7c3aed',null], SOLID_COMPRESSION:['#2563eb','قرص'], SOLID_COATING:['#db2777',null],
   SOLID_INSPECTION:['#0891b2',null], SOLID_BLISTER:['#0891b2','شريط'], SOLID_COUNTER:['#059669','jar'], SOLID_PACK:['#a16207','علبة']};
 const style = code => STYLE[code] || ['#475569','وحدة'];
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -169,8 +169,16 @@ function checkTime(v, label) {
   if (t > Date.now() + 6e4) throw new Error(label + ': لا يمكن اختيار وقت لاحق للوقت الحالي');
   if (t < Date.now() - 2 * 864e5) throw new Error(label + ': لا يمكن أن يكون أقدم من 48 ساعة');
 }
+function qlabel() {
+  const unit = style(ctx?.subs.find(x => x.id === ctx.sub_department_id)?.code)[1];
+  $('qlabel').textContent = finished ? `كمية التشغيلة (${unit})` : `ما تم إنجازه في هذه الوردية (${unit})`;
+}
+// عند انتهاء تشغيلة سبق تسجيلها قيد التنفيذ، تُحسب للوردية الأخيرة الكمية المتبقية فقط
+const net = (x, all) => !x.is_finished ? +(x.produced_qty || 0) : Math.max(0, +(x.produced_qty || 0) - all
+  .filter(p => !p.is_finished && p.batch_id === x.batch_id && p.stage_id === x.stage_id && p.created_at < x.created_at)
+  .reduce((t, p) => t + +(p.produced_qty || 0), 0));
 function status(done) {
-  finished = done; $('st-done').classList.toggle('on', done); $('st-prog').classList.toggle('on', !done); $('ebox').classList.toggle('hide', !done);
+  finished = done; $('st-done').classList.toggle('on', done); $('st-prog').classList.toggle('on', !done); $('ebox').classList.toggle('hide', !done); qlabel();
 }
 $('st-done').onclick = () => status(true);
 $('st-prog').onclick = () => status(false);
@@ -191,7 +199,7 @@ async function home(user) {
   $('title').textContent = op ? mine.name : ctx.role === 'department_manager' ? 'مدير القسم' : ctx.role === 'admin' ? 'مدير النظام' : 'مدير الإنتاج';
   $('entry').classList.toggle('hide', !op);
   $('qbox').classList.toggle('hide', !unit);
-  $('qlabel').textContent = `المنجز من هذه التشغيلة (${unit})`;
+  qlabel();
   await lists();
   $('oprep').classList.toggle('hide', !op); $('mrep').classList.toggle('hide', op);
   $('msub').replaceChildren(...visibleSubs().filter(x => ctx.role !== 'admin' && ctx.role !== 'production_manager' || x.code.startsWith('SOLID')).map(x => new Option(x.name, x.id)));
@@ -287,7 +295,7 @@ async function report() {
         const q = el('div', '', {className:'q'});
         q.append(el('span', x.produced_qty === null ? 'الحالة' : `${(+x.produced_qty).toLocaleString('en')} ${x.unit}`),
           el('span', x.is_finished ? '✅ منتهية' : '⏳ قيد التنفيذ', {className:x.is_finished ? 'badge' : 'badge prog'}));
-        d.append(el('b', `💊 ${x.batches.products.name}`), el('div', `B.No. ${x.batches.batch_no}${x.machine_id ? ' · ⚙️ ' + machineName(r.sub_department_id, x.machine_id) : ''}`), tiles, q, el('div', `👤 ${x.performed_by || '—'}`, {className:'who'}));
+        d.append(el('b', `💊 ${x.batches.products.name}`), el('div', `Batch number ${x.batches.batch_no}${x.machine_id ? ' · ⚙️ ' + machineName(r.sub_department_id, x.machine_id) : ''}`), tiles, q, el('div', `👤 ${x.performed_by || '—'}`, {className:'who'}));
         if (r.user_id === me.id) d.append(el('button', 'حذف', {onclick:async () => {
           if (!confirm('حذف هذا التقرير؟')) return;
           try { await get(db.from('production_records').delete().eq('id', x.id)); await report(); } catch (e) { fail(e); }
@@ -300,7 +308,7 @@ async function report() {
     const now = shiftAt(Date.now()), mine = ctx.subs.find(s => s.id === ctx.sub_department_id), unit = style(mine.code)[1];
     const l = all.filter(a => a.r.production_date === now.production_date && a.r.shift_code === now.shift_code);
     $('total').replaceChildren(el('small', 'إجمالي ورديتك الحالية (يُحسب تلقائيًا)'),
-      el('strong', unit ? `${sum(l)} ${unit}` : `${l.length} تشغيلة`), el('small', split(l, unit)));
+      el('strong', unit ? `${l.reduce((t, a) => t + net(a.x, load('rep-' + me.id, []).flatMap(r => r.production_records)), 0).toLocaleString('en')} ${unit}` : `${l.filter(a => a.x.is_finished).length} تشغيلة مكتملة`), el('small', split(l, unit)));
   }
   $('total').classList.toggle('hide', ctx.role !== 'operator' || $('day').value !== shiftAt(Date.now()).production_date);
   if (ctx.role !== 'operator') {
@@ -333,7 +341,7 @@ const move = n => { $('day').value = new Date(Date.parse($('day').value) + n * 8
 $('prev').onclick = () => move(-1);
 $('next').onclick = () => move(1);
 const machineName = (subId, id) => machines(ctx.subs.find(s => s.id === subId)).find(m => m[0] === id)?.[1] || '';
-const table = () => [['التاريخ','الشيفت','القسم','Product','B.No.','Start','End','Quantity','Unit','Technician','Status','Machine'],
+const table = () => [['التاريخ','الشيفت','القسم','Product','Batch number','Start','End','Quantity','Unit','Technician','Status','Machine'],
   ...rows.flatMap(r => r.production_records.map(x => [r.production_date, r.shift_code, ctx.subs.find(s => s.id === r.sub_department_id)?.name,
     x.batches.products.name, x.batches.batch_no, when(x.started_at), when(x.ended_at), x.produced_qty, x.unit, x.performed_by, x.is_finished ? 'منتهية' : 'قيد التنفيذ', machineName(r.sub_department_id, x.machine_id)]))];
 $('csv').onclick = () => {
@@ -347,7 +355,7 @@ $('share').onclick = async () => {
 $('pdf').onclick = () => print();
 
 let view = 'day', current = {cols:[], rows:[]};
-const TITLE = {day:'العمليات خلال آخر 24 ساعة', dept:'تقارير القسم (آخر 60 يومًا): الأحدث انتهاءً أولًا', week:'التقرير الأسبوعي: آخر 7 أيام', prod:'الإنتاجية لكل وردية: آخر 7 أيام (المنتهية فقط)'};
+const TITLE = {day:'العمليات خلال آخر 24 ساعة', dept:'تقارير القسم (آخر 60 يومًا): الأحدث انتهاءً أولًا', week:'التقرير الأسبوعي: آخر 7 أيام', prod:'الإنتاجية لكل وردية: آخر 7 أيام (المكتملة وقيد التنفيذ)'};
 const visibleSubs = () => ctx.subs.filter(s => ctx.role !== 'department_manager' || s.department_id === ctx.department_id);
 const duration = (a, b) => { if (!a || !b) return '—'; const m = Math.round((new Date(b) - new Date(a)) / 6e4); return `${Math.floor(m / 60)}h ${pad(m % 60)}m`; };
 async function manager() {
@@ -357,7 +365,7 @@ async function manager() {
     .gte('created_at', since(24 * 60)).order('created_at', {ascending:false}).limit(1000));
   const after = (t, h) => t && Date.parse(t) >= Date.parse(since(h));
   const data = all.filter(x => v === 'day' ? after(x.ended_at, 24) || (!x.is_finished && after(x.created_at, 24))
-      : x.is_finished && (v === 'dept' ? x.shift_reports.sub_department_id === sub : after(x.ended_at, 168)))
+      : v === 'prod' ? after(x.ended_at || x.created_at, 168) : x.is_finished && (v === 'dept' ? x.shift_reports.sub_department_id === sub : after(x.ended_at, 168)))
     .sort((a, b) => (b.ended_at ? Date.parse(b.ended_at) : Infinity) - (a.ended_at ? Date.parse(a.ended_at) : Infinity) || 0);
   if (v !== view || sub !== $('msub').value) return;
   const order = visibleSubs().map(s => s.id), subOf = x => ctx.subs.find(s => s.id === x.shift_reports.sub_department_id);
@@ -366,15 +374,16 @@ async function manager() {
   if (v === 'prod') {
     const groups = {};
     for (const x of list) {
-      if (x.produced_qty === null) continue;
-      const r = x.shift_reports, s = subOf(x), machine = machineName(s.id, x.machine_id) || '—';
-      const g = groups[[r.production_date, r.shift_code, s.id, machine, x.unit].join('|')] ||= {s, machine, r, unit:x.unit, total:0};
-      g.total += +x.produced_qty;
+      const r = x.shift_reports, sb = subOf(x), count = ['SOLID_PREP', 'SOLID_COATING'].includes(sb.code);
+      if (!count && x.produced_qty === null) continue;
+      const machine = machineName(sb.id, x.machine_id) || '—', unit = count ? '' : x.unit;
+      const g = groups[[r.production_date, r.shift_code, sb.id, machine, unit].join('|')] ||= {s:sb, machine, r, unit, count, total:0};
+      g.total += count ? (x.is_finished ? 1 : 0) : net(x, all);
     }
     current = {cols:['القسم الفرعي','الماكينة','التاريخ','الوردية','إجمالي الوردية'], rows:Object.values(groups)
       .sort((a, b) => b.r.production_date.localeCompare(a.r.production_date) || a.r.shift_code.localeCompare(b.r.shift_code) || order.indexOf(a.s.id) - order.indexOf(b.s.id) || a.machine.localeCompare(b.machine))
-      .map(g => ({color:style(g.s.code)[0], cells:[g.s.name, g.machine, g.r.production_date, g.r.shift_code === 'morning' ? 'صباحية' : 'مسائية', `${g.total.toLocaleString('en')} ${g.unit}`]}))};
-  } else current = {cols:['القسم','رقم الماكينة','Product Name','B.No','Start','End','إجمالي الوقت','الكمية'], rows:list.map(x => {
+      .map(g => ({color:style(g.s.code)[0], cells:[g.s.name, g.machine, g.r.production_date, g.r.shift_code === 'morning' ? 'صباحية' : 'مسائية', g.count ? `${g.total} تشغيلة مكتملة` : `${g.total.toLocaleString('en')} ${g.unit}`]}))};
+  } else current = {cols:['القسم','رقم الماكينة','Product Name','Batch number','Start','End','إجمالي الوقت','الكمية'], rows:list.map(x => {
     const s = subOf(x);
     return {color:style(s.code)[0], cells:[s.name, machineName(s.id, x.machine_id) || '—', x.batches.products.name, x.batches.batch_no, when(x.started_at),
       x.is_finished ? when(x.ended_at) : 'قيد التنفيذ', duration(x.started_at, x.ended_at), x.produced_qty === null ? '—' : `${(+x.produced_qty).toLocaleString('en')} ${x.unit}`]};
