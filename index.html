@@ -53,7 +53,7 @@ td:first-child{background:var(--c);color:#fff;font-weight:800}td span{direction:
 @media print{.tabs,.row{display:none!important}.tw{overflow:visible;border:0}table{font-size:11px}main{max-width:none}#mrep>b{display:block!important}#oprep.hide{display:none}
 header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 16</small> <small id="net"></small></header>
+<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 18</small> <small id="net"></small></header>
 <main>
 <div id="msg"></div>
 <section id="login" class="card hide">
@@ -70,7 +70,11 @@ header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}
     <label>🟢 Start</label><div class="dt big"><span></span><input id="start" type="datetime-local"></div>
     <div id="ebox"><label>🔴 End</label><div class="dt big"><span></span><input id="end" type="datetime-local"></div></div>
     <label id="qbox"><span id="qlabel"></span><input id="qty" type="number" inputmode="decimal" min="0" step="any" dir="ltr"></label>
-    <label>Technician Name<input id="tech" autocomplete="off" placeholder="ابدأ الكتابة…"></label><div id="tech-s" class="sug"></div>
+    <label id="ubox">الوحدة<select id="usel"></select></label>
+    <label id="rbox">عدد التوالف<input id="rej" type="number" inputmode="numeric" min="0" step="1" dir="ltr"></label>
+    <label id="wbox"><span id="wlabel"></span><input id="workers" type="number" inputmode="numeric" min="1" step="1" dir="ltr"></label>
+    <label><span id="tlabel">Technician Name</span><input id="tech" autocomplete="off" placeholder="ابدأ الكتابة…"></label><div id="tech-s" class="sug"></div>
+    <button id="more" type="button" class="hide">➕ إضافة فني آخر</button>
     <button id="add">📤 إرسال التقرير</button>
     <div id="queue"></div>
     <div id="total" class="total"></div>
@@ -82,6 +86,7 @@ header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}
   </div>
   <div id="mrep" class="card hide">
     <div class="tabs"><button data-v="day" class="on">⏱️ آخر 24 ساعة</button><button data-v="dept">🏭 حسب القسم</button><button data-v="week">📅 الأسبوعي</button><button data-v="prod">📊 الإنتاجية</button></div>
+    <select id="mdept"></select>
     <select id="msub" class="hide"></select>
     <b id="mtitle"></b>
     <div id="mtable" class="tw"></div>
@@ -102,7 +107,13 @@ let timer;
 const say = t => { $('msg').textContent = t || ''; clearTimeout(timer); timer = setTimeout(() => $('msg').textContent = '', 6000); };
 const fail = e => say('خطأ: ' + (e.code === '23505' ? 'هذه التشغيلة مسجلة بالفعل في هذا الشيفت' : e.message));
 const STYLE = {SOLID_PREP:['#7c3aed',null], SOLID_COMPRESSION:['#2563eb','قرص'], SOLID_COATING:['#db2777',null],
-  SOLID_INSPECTION:['#0891b2',null], SOLID_BLISTER:['#0891b2','شريط'], SOLID_COUNTER:['#059669','jar'], SOLID_PACK:['#a16207','علبة']};
+  SOLID_BLISTER:['#0891b2','شريط'], SOLID_COUNTER:['#059669','jar'], SOLID_PACK:['#a16207','box'],
+  STERILE_PREP:['#be123c','Liter'], STERILE_FILL:['#0f766e','Vial'], STERILE_VISUAL:['#78350f','Vial']};
+const ACTIVE = Object.keys(STYLE), COUNT_ONLY = ['SOLID_PREP', 'SOLID_COATING', 'STERILE_PREP'];
+const UNITS = {SOLID_PACK:['box', 'شريط'], STERILE_FILL:['Vial', 'Ampoule'], STERILE_VISUAL:['Vial', 'Ampoule']};
+const REJECTS = ['STERILE_VISUAL'], WORKERS = {SOLID_PACK:'عدد العاملين', STERILE_VISUAL:'عدد العاملات'};
+const TECH = {SOLID_PACK:'المشرف المسؤول', STERILE_VISUAL:'المشرف المسؤول'};
+const myCode = () => ctx?.subs.find(x => x.id === ctx.sub_department_id)?.code;
 const style = code => STYLE[code] || ['#475569','وحدة'];
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 let db, me, ctx, rows = [], busy = false, channel;
@@ -112,7 +123,8 @@ async function cached(key, query) {
   try { const data = await get(query); try { keep(key, data); } catch {} return data; }
   catch (e) { const old = load(key, null); if (old && !e.code) return old; throw e; }
 }
-async function get(q) { if (!navigator.onLine) throw new Error('لا يوجد اتصال بالإنترنت'); const {data, error} = await q; if (error) throw error; return data; }
+let pending = null, stale = false; // كلمة المرور تبقى في الذاكرة فقط حتى يعود الإنترنت
+async function get(q) { if (stale || !navigator.onLine) throw new Error('لا يوجد اتصال بالإنترنت'); const {data, error} = await q; if (error) throw error; return data; }
 function shiftAt(t) {
   const p = new Intl.DateTimeFormat('en-CA', {timeZone:'Africa/Cairo', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'})
     .formatToParts(new Date(t)).reduce((o,x) => (o[x.type] = x.value, o), {});
@@ -148,18 +160,22 @@ for (const id of ['start', 'end']) {
 const known = {product:[], tech:[]};
 for (const id of ['product', 'tech']) {
   const show = () => {
-    const q = $(id).value.trim().toLowerCase();
+    const parts = id === 'tech' ? $(id).value.split('،') : [$(id).value], head = parts.slice(0, -1), q = parts.at(-1).trim().toLowerCase();
     $(id + '-s').replaceChildren(...(q ? known[id].filter(v => v.toLowerCase().startsWith(q) && v.toLowerCase() !== q).slice(0, 6) : [])
-      .map(v => el('button', v, {type:'button', onclick:() => { $(id).value = v; $(id + '-s').replaceChildren(); }})));
+      .map(v => el('button', v, {type:'button', onclick:() => { $(id).value = [...head.map(t => t.trim()), v].join('، '); $(id + '-s').replaceChildren(); if (id === 'product') setUnit(); }})));
   };
   $(id).addEventListener('input', show); $(id).addEventListener('focus', show);
 }
+$('more').onclick = () => { const v = $('tech').value.trim().replace(/،$/, ''); if (v) { $('tech').value = v + '، '; $('tech').focus(); } };
+function setUnit() { const u = load('unit-' + $('product').value.trim(), null); if (u && [...$('usel').options].some(o => o.value === u)) { $('usel').value = u; qlabel(); } }
+$('product').addEventListener('change', setUnit);
+$('usel').onchange = () => qlabel();
 async function lists() {
   if (ctx.role !== 'operator') return;
   let old = [];
   try { old = (await get(db.from('production_records').select('performed_by').order('created_at', {ascending:false}).limit(300))).map(x => x.performed_by); } catch {}
   known.product = [...new Set(ctx.products.filter(p => p.department_id === ctx.department_id).map(p => p.name))].sort();
-  known.tech = [...new Set([...old, ...load('tech-' + me.id, [])].filter(Boolean))].sort();
+  known.tech = [...new Set([...old, ...load('tech-' + me.id, [])].flatMap(t => String(t || '').split('،')).map(t => t.trim()).filter(Boolean))].sort();
   const sub = ctx.subs.find(s => s.id === ctx.sub_department_id), m = machines(sub), chosen = $('machine').value;
   $('machine').replaceChildren(new Option('اختر الماكينة…', ''), ...m.map(([v, t]) => new Option(t, v)));
   $('machine').value = chosen; $('mbox').classList.toggle('hide', !m.length);
@@ -170,8 +186,8 @@ function checkTime(v, label) {
   if (t < Date.now() - 2 * 864e5) throw new Error(label + ': لا يمكن أن يكون أقدم من 48 ساعة');
 }
 function qlabel() {
-  const unit = style(ctx?.subs.find(x => x.id === ctx.sub_department_id)?.code)[1];
-  $('qlabel').textContent = finished ? `كمية التشغيلة (${unit})` : `ما تم إنجازه في هذه الوردية (${unit})`;
+  const code = myCode(), unit = UNITS[code] ? $('usel').value : style(code)[1];
+  $('qlabel').textContent = !finished ? `ما تم إنجازه في هذه الوردية (${unit})` : code === 'SOLID_PACK' ? `العدد النهائي للتشغيلة (${unit})` : `كمية التشغيلة (${unit})`;
 }
 // عند انتهاء تشغيلة سبق تسجيلها قيد التنفيذ، تُحسب للوردية الأخيرة الكمية المتبقية فقط
 const net = (x, all) => !x.is_finished ? +(x.produced_qty || 0) : Math.max(0, +(x.produced_qty || 0) - all
@@ -189,20 +205,27 @@ async function home(user) {
     const [r] = await get(db.from('user_roles').select('role,sub_department_id,department_id').eq('user_id', me.id));
     if (!r) throw new Error('هذا الحساب بلا صلاحية');
     ctx = {...r, subs:await get(db.from('sub_departments').select('id,code,name,department_id,production_stages(id),machines(id,name)')),
-      depts:await get(db.from('departments').select('id,name')),
+      depts:await get(db.from('departments').select('id,name,code')),
       products:await get(db.from('products').select('id,name,department_id'))};
     keep('c7-' + me.id, ctx);
   } catch (e) { ctx = load('c7-' + me.id); if (!ctx) throw e; }
   const op = ctx.role === 'operator', mine = ctx.subs.find(s => s.id === ctx.sub_department_id);
   const [color, unit] = style(mine?.code);
   if (op) document.body.style.setProperty('--c', color);
-  $('title').textContent = op ? mine.name : ctx.role === 'department_manager' ? 'مدير القسم' : ctx.role === 'admin' ? 'مدير النظام' : 'مدير الإنتاج';
+  $('title').textContent = op ? mine.name : ctx.role === 'department_manager' ? 'مدير قسم ' + (ctx.depts.find(d => d.id === ctx.department_id)?.code === 'STERILE' ? 'Sterile' : 'Solid') : ctx.role === 'admin' ? 'مدير النظام' : 'مدير الإنتاج';
   $('entry').classList.toggle('hide', !op);
   $('qbox').classList.toggle('hide', !unit);
+  const code = mine?.code;
+  $('usel').replaceChildren(...(UNITS[code] || []).map(u => new Option(u))); $('ubox').classList.toggle('hide', !UNITS[code]);
+  $('rbox').classList.toggle('hide', !REJECTS.includes(code)); $('wbox').classList.toggle('hide', !WORKERS[code]); $('wlabel').textContent = WORKERS[code] || '';
+  $('tlabel').textContent = TECH[code] || 'Technician Name'; $('more').classList.toggle('hide', code !== 'STERILE_FILL');
   qlabel();
   await lists();
   $('oprep').classList.toggle('hide', !op); $('mrep').classList.toggle('hide', op);
-  $('msub').replaceChildren(...visibleSubs().filter(x => ctx.role !== 'admin' && ctx.role !== 'production_manager' || x.code.startsWith('SOLID')).map(x => new Option(x.name, x.id)));
+  const chooser = ['admin', 'production_manager'].includes(ctx.role);
+  $('mdept').replaceChildren(...ctx.depts.filter(d => d.code !== 'SHARED').sort((a, b) => a.code.localeCompare(b.code)).map(d => new Option('قسم ' + (d.code === 'SOLID' ? 'Solid' : 'Sterile'), d.id)));
+  $('mdept').value = chooser ? ctx.depts.find(d => d.code === 'SOLID')?.id || ctx.department_id : ctx.department_id;
+  $('mdept').classList.toggle('hide', !chooser); fillSubs();
   const all = ['admin','production_manager'].includes(ctx.role);
   $('room').replaceChildren(new Option('عام للجميع', ''), ...ctx.depts.filter(d => all || d.id === ctx.department_id).map(d => new Option(d.name, d.id)));
   $('day').value = shiftAt(Date.now()).production_date;
@@ -246,34 +269,47 @@ async function sync() {
 }
 const resync = async () => {
   if (!me || !ctx || !navigator.onLine) return;
-  const {data, error} = await db.auth.getSession().catch(e => ({data:{}, error:e}));
-  if (!error && data.session?.user.id !== me.id) {
-    keep('locked', true); localStorage.removeItem('user'); me = null;
-    $('home').classList.add('hide'); $('login').classList.remove('hide');
-    return say('عاد الإنترنت. سجّل الدخول مرة أخرى لرفع تقاريرك.');
+  const res = await db.auth.getSession().catch(e => ({data:{}, error:e}));
+  let session = res.data?.session;
+  if (session?.user.id !== me.id && pending) {
+    const r = await db.auth.signInWithPassword(pending);
+    if (r.error?.name === 'AuthRetryableFetchError') return;
+    pending = null; session = r.data?.session;
+  } else if (res.error) return;
+  if (session?.user.id !== me.id) {
+    stale = true; $('net').textContent = '· 🟠 لرفع تقاريرك: سجّل الخروج ثم ادخل والإنترنت متصل';
+    return;
   }
-  sync().then(report).catch(() => {});
+  stale = false; pending = null; netState(); live();
+  sync().then(report).then(chat).catch(() => {});
 };
 addEventListener('online', resync);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) resync(); });
-setInterval(() => { if (me && queue().some(q => q.uid === me.id)) resync(); }, 30000);
+setInterval(() => { if (me && (pending || queue().some(q => q.uid === me.id))) resync(); }, 30000);
 
 $('add').onclick = async () => { try {
-  const s = ctx.subs.find(x => x.id === ctx.sub_department_id), unit = style(s.code)[1];
-  const name = $('product').value.trim(), batch = $('batch').value.trim().toUpperCase(), tech = $('tech').value.trim();
+  const s = ctx.subs.find(x => x.id === ctx.sub_department_id), code = s.code;
+  const unit = UNITS[code] ? $('usel').value : style(code)[1];
+  const name = $('product').value.trim(), batch = $('batch').value.trim().toUpperCase(), tech = $('tech').value.trim().replace(/،$/, '').trim();
   const start = $('start').value, end = finished ? $('end').value : '';
-  if (!name || !batch || !start || !tech) throw new Error('أكمل المستحضر ورقم التشغيلة ووقت البداية واسم الفني');
+  const whole = id => $(id).value !== '' && Number.isInteger(+$(id).value) && +$(id).value >= 0;
+  if (!name || !batch || !start || !tech) throw new Error('أكمل المستحضر ورقم التشغيلة ووقت البداية واسم ' + (TECH[code] ? 'المشرف' : 'الفني'));
   if (finished && !end) throw new Error('أدخل وقت النهاية، أو اختر قيد التنفيذ');
   if (machines(s).length && !$('machine').value) throw new Error('اختر رقم الماكينة');
   checkTime(start, 'البداية'); if (end) checkTime(end, 'النهاية');
   if (end && end < start) throw new Error('وقت النهاية قبل البداية');
-  if (unit && $('qty').value === '') throw new Error('أدخل الكمية');
+  if (unit && !($('qty').value !== '' && +$('qty').value >= 0)) throw new Error('أدخل الكمية رقمًا');
+  if (UNITS[code] && !whole('qty')) throw new Error('الكمية يجب أن تكون عددًا صحيحًا');
+  if (REJECTS.includes(code) && !whole('rej')) throw new Error('أدخل عدد التوالف (أو 0)');
+  if (WORKERS[code] && !(whole('workers') && +$('workers').value > 0)) throw new Error('أدخل ' + WORKERS[code] + ' رقمًا');
+  if (UNITS[code]) keep('unit-' + name, unit);
   keep('q7', [...queue(), {id:crypto.randomUUID(), uid:me.id, name, batch,
     key:{department_id:s.department_id, sub_department_id:s.id, ...shiftAt(end || Date.now())},
     rec:{stage_id:s.production_stages[0].id, machine_id:$('machine').value || null, started_at:new Date(start).toISOString(), ended_at:end ? new Date(end).toISOString() : null,
-      is_finished:finished, produced_qty:unit ? +$('qty').value : null, unit, performed_by:tech}}]);
+      is_finished:finished, produced_qty:unit ? +$('qty').value : null, unit, performed_by:tech,
+      rejected_qty:REJECTS.includes(code) ? +$('rej').value : null, workers_count:WORKERS[code] ? +$('workers').value : null}}]);
   keep('tech-' + me.id, [...new Set([tech, ...load('tech-' + me.id, [])])]);
-  ['product','batch','start','end','qty'].forEach(i => $(i).value = ''); status(true); paint(); await lists();
+  ['product','batch','start','end','qty','rej','workers'].forEach(i => $(i).value = ''); status(true); paint(); await lists();
   navigator.vibrate?.(80); showQueue(); await sync();
   if (!queue().some(q => q.uid === me.id)) say('✓ تم إرسال التقرير');
   await report();
@@ -295,7 +331,7 @@ async function report() {
         const q = el('div', '', {className:'q'});
         q.append(el('span', x.produced_qty === null ? 'الحالة' : `${(+x.produced_qty).toLocaleString('en')} ${x.unit}`),
           el('span', x.is_finished ? '✅ منتهية' : '⏳ قيد التنفيذ', {className:x.is_finished ? 'badge' : 'badge prog'}));
-        d.append(el('b', `💊 ${x.batches.products.name}`), el('div', `Batch number ${x.batches.batch_no}${x.machine_id ? ' · ⚙️ ' + machineName(r.sub_department_id, x.machine_id) : ''}`), tiles, q, el('div', `👤 ${x.performed_by || '—'}`, {className:'who'}));
+        d.append(el('b', `💊 ${x.batches.products.name}`), el('div', `Batch number ${x.batches.batch_no}${x.machine_id ? ' · ⚙️ ' + machineName(r.sub_department_id, x.machine_id) : ''}`), tiles, q, el('div', `👤 ${x.performed_by || '—'}${x.rejected_qty === null ? '' : ' · توالف: ' + +x.rejected_qty}${x.workers_count === null ? '' : ' · العدد: ' + x.workers_count}`, {className:'who'}));
         if (r.user_id === me.id) d.append(el('button', 'حذف', {onclick:async () => {
           if (!confirm('حذف هذا التقرير؟')) return;
           try { await get(db.from('production_records').delete().eq('id', x.id)); await report(); } catch (e) { fail(e); }
@@ -308,7 +344,9 @@ async function report() {
     const now = shiftAt(Date.now()), mine = ctx.subs.find(s => s.id === ctx.sub_department_id), unit = style(mine.code)[1];
     const l = all.filter(a => a.r.production_date === now.production_date && a.r.shift_code === now.shift_code);
     $('total').replaceChildren(el('small', 'إجمالي ورديتك الحالية (يُحسب تلقائيًا)'),
-      el('strong', unit ? `${l.reduce((t, a) => t + net(a.x, load('rep-' + me.id, []).flatMap(r => r.production_records)), 0).toLocaleString('en')} ${unit}` : `${l.filter(a => a.x.is_finished).length} تشغيلة مكتملة`), el('small', split(l, unit)));
+      el('strong', COUNT_ONLY.includes(mine.code) || !unit ? `${l.filter(a => a.x.is_finished).length} تشغيلة مكتملة`
+        : Object.entries(l.reduce((t, a) => { t[a.x.unit] = (t[a.x.unit] || 0) + net(a.x, load('rep-' + me.id, []).flatMap(r => r.production_records)); return t; }, {}))
+          .map(([u, n]) => `${n.toLocaleString('en')} ${u}`).join(' + ') || '0'), el('small', split(l, unit)));
   }
   $('total').classList.toggle('hide', ctx.role !== 'operator' || $('day').value !== shiftAt(Date.now()).production_date);
   if (ctx.role !== 'operator') {
@@ -356,7 +394,9 @@ $('pdf').onclick = () => print();
 
 let view = 'day', current = {cols:[], rows:[]};
 const TITLE = {day:'العمليات خلال آخر 24 ساعة', dept:'تقارير القسم (آخر 60 يومًا): الأحدث انتهاءً أولًا', week:'التقرير الأسبوعي: آخر 7 أيام', prod:'الإنتاجية لكل وردية: آخر 7 أيام (المكتملة وقيد التنفيذ)'};
-const visibleSubs = () => ctx.subs.filter(s => ctx.role !== 'department_manager' || s.department_id === ctx.department_id);
+const visibleSubs = () => ctx.subs.filter(s => s.department_id === $('mdept').value && ACTIVE.includes(s.code)).sort((a, b) => ACTIVE.indexOf(a.code) - ACTIVE.indexOf(b.code));
+const fillSubs = () => $('msub').replaceChildren(...visibleSubs().map(x => new Option(x.name, x.id)));
+$('mdept').onchange = () => { fillSubs(); manager().catch(fail); };
 const duration = (a, b) => { if (!a || !b) return '—'; const m = Math.round((new Date(b) - new Date(a)) / 6e4); return `${Math.floor(m / 60)}h ${pad(m % 60)}m`; };
 async function manager() {
   const v = view, sub = $('msub').value, since = h => new Date(Date.now() - h * 36e5).toISOString();
@@ -374,7 +414,7 @@ async function manager() {
   if (v === 'prod') {
     const groups = {};
     for (const x of list) {
-      const r = x.shift_reports, sb = subOf(x), count = ['SOLID_PREP', 'SOLID_COATING'].includes(sb.code);
+      const r = x.shift_reports, sb = subOf(x), count = COUNT_ONLY.includes(sb.code);
       if (!count && x.produced_qty === null) continue;
       const machine = machineName(sb.id, x.machine_id) || '—', unit = count ? '' : x.unit;
       const g = groups[[r.production_date, r.shift_code, sb.id, machine, unit].join('|')] ||= {s:sb, machine, r, unit, count, total:0};
@@ -383,10 +423,11 @@ async function manager() {
     current = {cols:['القسم الفرعي','الماكينة','التاريخ','الوردية','إجمالي الوردية'], rows:Object.values(groups)
       .sort((a, b) => b.r.production_date.localeCompare(a.r.production_date) || a.r.shift_code.localeCompare(b.r.shift_code) || order.indexOf(a.s.id) - order.indexOf(b.s.id) || a.machine.localeCompare(b.machine))
       .map(g => ({color:style(g.s.code)[0], cells:[g.s.name, g.machine, g.r.production_date, g.r.shift_code === 'morning' ? 'صباحية' : 'مسائية', g.count ? `${g.total} تشغيلة مكتملة` : `${g.total.toLocaleString('en')} ${g.unit}`]}))};
-  } else current = {cols:['القسم','رقم الماكينة','Product Name','Batch number','Start','End','إجمالي الوقت','الكمية'], rows:list.map(x => {
+  } else current = {cols:['القسم','رقم الماكينة','Product Name','Batch number','Start','End','إجمالي الوقت','الكمية','التوالف','عدد العاملين','الفني / المشرف'], rows:list.map(x => {
     const s = subOf(x);
     return {color:style(s.code)[0], cells:[s.name, machineName(s.id, x.machine_id) || '—', x.batches.products.name, x.batches.batch_no, when(x.started_at),
-      x.is_finished ? when(x.ended_at) : 'قيد التنفيذ', duration(x.started_at, x.ended_at), x.produced_qty === null ? '—' : `${(+x.produced_qty).toLocaleString('en')} ${x.unit}`]};
+      x.is_finished ? when(x.ended_at) : 'قيد التنفيذ', duration(x.started_at, x.ended_at), x.produced_qty === null ? '—' : `${(+x.produced_qty).toLocaleString('en')} ${x.unit}`,
+      x.rejected_qty === null ? '—' : String(+x.rejected_qty), String(x.workers_count ?? '—'), x.performed_by || '—']};
   })};
   $('mtitle').textContent = TITLE[v] + ` · ${current.rows.length}`;
   if (!current.rows.length) return $('mtable').replaceChildren(el('p', 'لا توجد بيانات'));
@@ -409,7 +450,7 @@ $('msub').onchange = () => manager().catch(fail);
 const grid = () => [current.cols, ...current.rows.map(r => r.cells)];
 $('mcsv').onclick = () => {
   const cell = v => { let t = String(v ?? ''); if (/^[=+\-@]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
-  el('a', '', {download:`solid-${view}.csv`, href:URL.createObjectURL(new Blob(['\ufeff' + grid().map(l => l.map(cell).join(',')).join('\n')], {type:'text/csv'}))}).click();
+  el('a', '', {download:`${ctx.depts.find(d => d.id === $('mdept').value)?.code.toLowerCase()}-${view}.csv`, href:URL.createObjectURL(new Blob(['\ufeff' + grid().map(l => l.map(cell).join(',')).join('\n')], {type:'text/csv'}))}).click();
 };
 $('mshare').onclick = async () => {
   const text = TITLE[view] + '\n\n' + current.rows.map(r => '• ' + r.cells.filter(c => c !== '—').join(' | ')).join('\n');
@@ -463,6 +504,7 @@ async function hash(pass, salt) {
 $('go').onclick = async () => { try {
   const c = $('code').value.trim().toLowerCase(), email = c.includes('@') ? c : c + '@pharma.example.com', pass = $('pass').value;
   let user, offline = !navigator.onLine;
+  stale = false; pending = null;
   if (!offline) {
     const {data, error} = await db.auth.signInWithPassword({email, password:pass});
     if (error) {
@@ -478,7 +520,7 @@ $('go').onclick = async () => { try {
     const saved = load('off-' + email, null);
     if (!saved) return say('الدخول دون إنترنت يتطلب دخولًا سابقًا بالإنترنت على هذا الهاتف');
     if (await hash(pass, saved.salt) !== saved.hash) return say('الكود أو كلمة المرور غير صحيحة');
-    user = saved.user;
+    user = saved.user; pending = {email, password:pass};
   }
   localStorage.removeItem('locked'); $('pass').value = ''; await home(user);
 } catch (e) { fail(e); } };
