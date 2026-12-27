@@ -52,7 +52,7 @@ td:first-child{background:var(--c);color:#fff;font-weight:800}td span{direction:
 @media print{.tabs,.row{display:none!important}.tw{overflow:visible;border:0}table{font-size:11px}main{max-width:none}#mrep>b{display:block!important}#oprep.hide{display:none}
 header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 12</small></header>
+<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 13</small> <small id="net"></small></header>
 <main>
 <div id="msg"></div>
 <section id="login" class="card hide">
@@ -105,7 +105,13 @@ const STYLE = {SOLID_PREP:['#7c3aed','كجم'], SOLID_COMPRESSION:['#2563eb','ق
 const style = code => STYLE[code] || ['#475569','وحدة'];
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 let db, me, ctx, rows = [], busy = false, channel;
-async function get(q) { const {data, error} = await q; if (error) throw error; return data; }
+const netState = () => $('net').textContent = navigator.onLine ? '· 🟢 متصل' : '· 🔴 دون اتصال (بيانات محفوظة)';
+addEventListener('online', netState); addEventListener('offline', netState); netState();
+async function cached(key, query) {
+  try { const data = await get(query); try { keep(key, data); } catch {} return data; }
+  catch (e) { const old = load(key, null); if (old && !e.code) return old; throw e; }
+}
+async function get(q) { if (!navigator.onLine) throw new Error('لا يوجد اتصال بالإنترنت'); const {data, error} = await q; if (error) throw error; return data; }
 function shiftAt(t) {
   const p = new Intl.DateTimeFormat('en-CA', {timeZone:'Africa/Cairo', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'})
     .formatToParts(new Date(t)).reduce((o,x) => (o[x.type] = x.value, o), {});
@@ -169,7 +175,7 @@ $('st-done').onclick = () => status(true);
 $('st-prog').onclick = () => status(false);
 
 async function home(user) {
-  me = user; $('login').classList.add('hide'); $('home').classList.remove('hide');
+  me = user; keep('user', {id:user.id, email:user.email}); $('login').classList.add('hide'); $('home').classList.remove('hide');
   try {
     const [r] = await get(db.from('user_roles').select('role,sub_department_id,department_id').eq('user_id', me.id));
     if (!r) throw new Error('هذا الحساب بلا صلاحية');
@@ -192,7 +198,7 @@ async function home(user) {
   $('room').replaceChildren(new Option('عام للجميع', ''), ...ctx.depts.filter(d => all || d.id === ctx.department_id).map(d => new Option(d.name, d.id)));
   $('day').value = shiftAt(Date.now()).production_date;
   paint(); live(); showQueue();
-  await sync(); await report(); await chat();
+  await sync(); await report().catch(fail); await chat().catch(() => {});
 }
 
 const queue = () => load('q7', []);
@@ -205,8 +211,10 @@ function showQueue() {
   }));
 }
 async function sync() {
-  if (busy || !me || !navigator.onLine) return;
+  if (busy || !me || !navigator.onLine || !queue().some(q => q.uid === me.id)) return;
   busy = true;
+  const {data:{session}} = await db.auth.getSession().catch(() => ({data:{}}));
+  if (!session) { busy = false; return; }
   for (const q of queue().filter(q => q.uid === me.id)) {
     try {
       const findP = () => get(db.from('products').select('id').match({name:q.name, department_id:q.key.department_id}));
@@ -227,7 +235,10 @@ async function sync() {
   }
   busy = false; showQueue();
 }
-addEventListener('online', () => sync().then(report).catch(fail));
+const resync = () => { if (me && ctx) sync().then(report).catch(() => {}); };
+addEventListener('online', resync);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) resync(); });
+setInterval(() => { if (me && queue().some(q => q.uid === me.id)) resync(); }, 30000);
 
 $('add').onclick = async () => { try {
   const s = ctx.subs.find(x => x.id === ctx.sub_department_id), unit = style(s.code)[1];
@@ -253,8 +264,9 @@ $('add').onclick = async () => { try {
 async function report() {
   if (ctx.role !== 'operator') return manager();
   const to = $('day').value, from = new Date(Date.parse(to) - ($('range').value - 1) * 864e5).toISOString().slice(0,10);
-  rows = await get(db.from('shift_reports').select('*, production_records(*, batches(batch_no, products(name)))')
-    .gte('production_date', from).lte('production_date', to).order('production_date', {ascending:false}));
+  const month = new Date(Date.now() - 31 * 864e5).toISOString().slice(0,10);
+  rows = (await cached('rep-' + me.id, db.from('shift_reports').select('*, production_records(*, batches(batch_no, products(name)))')
+    .gte('production_date', month).order('production_date', {ascending:false}))).filter(r => r.production_date >= from && r.production_date <= to);
   const out = [], shiftName = c => c === 'morning' ? '☀️ الوردية الصباحية' : '🌙 الوردية المسائية';
   const all = rows.flatMap(r => r.production_records.map(x => ({r, x})));
   const sum = l => l.reduce((a, {x}) => a + +(x.produced_qty || 0), 0).toLocaleString('en');
@@ -325,18 +337,18 @@ $('share').onclick = async () => {
 $('pdf').onclick = () => print();
 
 let view = 'day', current = {cols:[], rows:[]};
-const TITLE = {day:'العمليات خلال آخر 24 ساعة', dept:'تقارير القسم: الأحدث انتهاءً أولًا', week:'التقرير الأسبوعي: آخر 7 أيام', prod:'الإنتاجية لكل وردية: آخر 7 أيام (المنتهية فقط)'};
+const TITLE = {day:'العمليات خلال آخر 24 ساعة', dept:'تقارير القسم (آخر 60 يومًا): الأحدث انتهاءً أولًا', week:'التقرير الأسبوعي: آخر 7 أيام', prod:'الإنتاجية لكل وردية: آخر 7 أيام (المنتهية فقط)'};
 const visibleSubs = () => ctx.subs.filter(s => ctx.role !== 'department_manager' || s.department_id === ctx.department_id);
 const duration = (a, b) => { if (!a || !b) return '—'; const m = Math.round((new Date(b) - new Date(a)) / 6e4); return `${Math.floor(m / 60)}h ${pad(m % 60)}m`; };
 async function manager() {
   const v = view, sub = $('msub').value, since = h => new Date(Date.now() - h * 36e5).toISOString();
-  let q = db.from('production_records').select('*, batches(batch_no, products(name)), shift_reports!inner(production_date, shift_code, sub_department_id)').limit(1000);
-  if (v === 'day') q = q.or(`ended_at.gte.${since(24)},and(is_finished.eq.false,created_at.gte.${since(24)})`);
-  else {
-    q = q.eq('is_finished', true);
-    if (v === 'dept') q = q.eq('shift_reports.sub_department_id', sub); else q = q.gte('ended_at', since(168));
-  }
-  const data = await get(q.order('ended_at', {ascending:false, nullsFirst:true}));
+  const all = await cached('mgr-' + me.id, db.from('production_records')
+    .select('*, batches(batch_no, products(name)), shift_reports!inner(production_date, shift_code, sub_department_id)')
+    .gte('created_at', since(24 * 60)).order('created_at', {ascending:false}).limit(1000));
+  const after = (t, h) => t && Date.parse(t) >= Date.parse(since(h));
+  const data = all.filter(x => v === 'day' ? after(x.ended_at, 24) || (!x.is_finished && after(x.created_at, 24))
+      : x.is_finished && (v === 'dept' ? x.shift_reports.sub_department_id === sub : after(x.ended_at, 168)))
+    .sort((a, b) => (b.ended_at ? Date.parse(b.ended_at) : Infinity) - (a.ended_at ? Date.parse(a.ended_at) : Infinity) || 0);
   if (v !== view || sub !== $('msub').value) return;
   const order = visibleSubs().map(s => s.id), subOf = x => ctx.subs.find(s => s.id === x.shift_reports.sub_department_id);
   const list = data.filter(x => order.includes(x.shift_reports.sub_department_id));
@@ -419,11 +431,15 @@ $('go').onclick = async () => {
   if (error) return say('الكود أو كلمة المرور غير صحيحة');
   $('pass').value = ''; home(data.user).catch(fail);
 };
-$('out').onclick = async () => { await db.auth.signOut(); location.reload(); };
+$('out').onclick = async () => { localStorage.removeItem('user'); await db.auth.signOut().catch(() => {}); location.reload(); };
 (async () => {
   if (!window.supabase) return say('اتصل بالإنترنت وأعد الفتح');
   db = supabase.createClient('https://wizfkrlkxgsbqdnbpfdm.supabase.co', 'sb_publishable_JQXjhT-vL0LEZca0y4UkeA_TH6djt-T');
-  const {data:{session}} = await db.auth.getSession();
-  if (session) await home(session.user); else $('login').classList.remove('hide');
+  const saved = load('user', null);
+  if (saved && !navigator.onLine) return home(saved);
+  const {data:{session}, error} = await db.auth.getSession();
+  if (session) await home(session.user);
+  else if (saved && error) await home(saved);
+  else $('login').classList.remove('hide');
 })().catch(fail);
 </script></body></html>
