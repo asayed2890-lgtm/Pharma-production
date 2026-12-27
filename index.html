@@ -53,7 +53,7 @@ td:first-child{background:var(--c);color:#fff;font-weight:800}td span{direction:
 @media print{.tabs,.row{display:none!important}.tw{overflow:visible;border:0}table{font-size:11px}main{max-width:none}#mrep>b{display:block!important}#oprep.hide{display:none}
 header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 18</small> <small id="net"></small></header>
+<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 19</small> <small id="net"></small></header>
 <main>
 <div id="msg"></div>
 <section id="login" class="card hide">
@@ -304,7 +304,7 @@ $('add').onclick = async () => { try {
   if (WORKERS[code] && !(whole('workers') && +$('workers').value > 0)) throw new Error('أدخل ' + WORKERS[code] + ' رقمًا');
   if (UNITS[code]) keep('unit-' + name, unit);
   keep('q7', [...queue(), {id:crypto.randomUUID(), uid:me.id, name, batch,
-    key:{department_id:s.department_id, sub_department_id:s.id, ...shiftAt(end || Date.now())},
+    key:{department_id:s.department_id, sub_department_id:s.id, ...shiftAt(end || start)},
     rec:{stage_id:s.production_stages[0].id, machine_id:$('machine').value || null, started_at:new Date(start).toISOString(), ended_at:end ? new Date(end).toISOString() : null,
       is_finished:finished, produced_qty:unit ? +$('qty').value : null, unit, performed_by:tech,
       rejected_qty:REJECTS.includes(code) ? +$('rej').value : null, workers_count:WORKERS[code] ? +$('workers').value : null}}]);
@@ -331,7 +331,7 @@ async function report() {
         const q = el('div', '', {className:'q'});
         q.append(el('span', x.produced_qty === null ? 'الحالة' : `${(+x.produced_qty).toLocaleString('en')} ${x.unit}`),
           el('span', x.is_finished ? '✅ منتهية' : '⏳ قيد التنفيذ', {className:x.is_finished ? 'badge' : 'badge prog'}));
-        d.append(el('b', `💊 ${x.batches.products.name}`), el('div', `Batch number ${x.batches.batch_no}${x.machine_id ? ' · ⚙️ ' + machineName(r.sub_department_id, x.machine_id) : ''}`), tiles, q, el('div', `👤 ${x.performed_by || '—'}${x.rejected_qty === null ? '' : ' · توالف: ' + +x.rejected_qty}${x.workers_count === null ? '' : ' · العدد: ' + x.workers_count}`, {className:'who'}));
+        d.append(el('b', `💊 ${x.batches.products.name}`), el('div', `Batch number ${x.batches.batch_no}${x.machine_id ? ' · ⚙️ ' + machineName(r.sub_department_id, x.machine_id) : ''}`), tiles, q, el('div', `👤 ${x.performed_by || '—'}${x.rejected_qty === null ? '' : ' · توالف: ' + +x.rejected_qty}${x.workers_count === null ? '' : ' · عدد العاملين: ' + x.workers_count}`, {className:'who'}));
         if (r.user_id === me.id) d.append(el('button', 'حذف', {onclick:async () => {
           if (!confirm('حذف هذا التقرير؟')) return;
           try { await get(db.from('production_records').delete().eq('id', x.id)); await report(); } catch (e) { fail(e); }
