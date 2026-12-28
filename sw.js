@@ -1,4 +1,4 @@
-const CACHE = 'pharma-v13';
+const CACHE = 'pharma-v24';
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
 self.addEventListener('install', e => {
   self.skipWaiting();
