@@ -53,7 +53,7 @@ td:first-child{background:var(--c);color:#fff;font-weight:800}td span{direction:
 @media print{.tabs,.row{display:none!important}.tw{overflow:visible;border:0}table{font-size:11px}main{max-width:none}#mrep>b{display:block!important}#oprep.hide{display:none}
 header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 20</small> <small id="net"></small></header>
+<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 23</small> <small id="net"></small></header>
 <main>
 <div id="msg"></div>
 <section id="login" class="card hide">
@@ -511,8 +511,10 @@ async function hash(pass, salt) {
   const bits = await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:enc(salt), iterations:200000}, key, 256);
   return btoa(String.fromCharCode(...new Uint8Array(bits)));
 }
+const ALIAS = {stp:'sterile-prep', stf:'filling', stv:'visual', stk:'sterile-pack', stm:'sterile-manager', lab:'labeling', prt:'printing', pam:'pamphlet'};
 $('go').onclick = async () => { try {
-  const c = $('code').value.trim().toLowerCase(), email = c.includes('@') ? c : c + '@pharma.example.com', pass = $('pass').value;
+  const c = $('code').value.trim().toLowerCase(), email = c.includes('@') ? c : (ALIAS[c] || c) + '@pharma.example.com', pass = $('pass').value;
+  if (Object.values(ALIAS).includes(c)) return say('الكود أو كلمة المرور غير صحيحة');
   let user, offline = !navigator.onLine;
   stale = false; pending = null;
   if (!offline) {
