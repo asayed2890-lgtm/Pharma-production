@@ -61,20 +61,25 @@ td:first-child{background:var(--c);color:#fff;font-weight:800}td span{direction:
 [data-err]::after{content:'⚠️ ' attr(data-err);display:block;color:#be123c;font-size:16px;font-weight:800;padding:6px}
 .sug{display:flex;flex-wrap:wrap;gap:6px}.sug button{width:auto!important;padding:6px 14px;border-radius:30px!important;direction:ltr}
 .dt.big{cursor:pointer}.dt.big b{font-size:19px}.dt.big b+b{font-size:25px}
-#sheet{position:fixed;inset:0;background:#0f172acc;z-index:6;display:flex;align-items:flex-end;justify-content:center}
-.panel{background:#fff;width:100%;max-width:560px;max-height:94vh;overflow:auto;border-radius:26px 26px 0 0;padding:14px;text-align:center;font-family:Arial,sans-serif}
-#ptitle{font-size:19px}#pprev{direction:ltr;font-size:30px;font-weight:900;color:var(--c,#4f46e5);margin:6px 0}
-.grid{display:grid;gap:6px;direction:ltr}.g3{grid-template-columns:repeat(3,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
-.panel button{margin:0;padding:6px 2px;min-height:46px;box-shadow:none;font:800 20px Arial,sans-serif}.panel .grid button,.panel .row[dir] button{background:#eef2ff;color:#172554}
-.panel .grid button.on{background:var(--c,#4f46e5);color:#fff}.panel button:disabled{opacity:.22}.panel .g3 button{font-size:15px}.panel .row{margin-top:10px}#pcancel{background:#64748b}
+.dt.big span{padding:4px;min-height:0;gap:6px;justify-content:center}
+.dt.big b,.dt.big b+b{flex:none;font-size:16px;padding:6px 12px;direction:ltr}
+#sheet{position:fixed;inset:0;background:#0f172a99;z-index:6;display:flex;align-items:center;justify-content:center;padding:14px}
+.panel{background:#fff;width:100%;max-width:340px;max-height:94vh;overflow:auto;border-radius:18px;text-align:center;font-family:Arial,sans-serif;padding-bottom:10px}
+#ptitle{background:var(--c,#4f46e5);color:#fff;padding:8px;font-size:15px}#pprev{background:var(--c,#4f46e5);color:#fff;direction:ltr;font-size:24px;font-weight:900;padding-bottom:10px}
+.panel button{margin:0;width:auto;min-height:38px;padding:4px;box-shadow:none;background:transparent;color:#172554;font:700 17px Arial,sans-serif;border-radius:50px}
+.panel button.on{background:var(--c,#4f46e5);color:#fff}.panel button:disabled{opacity:.2}
+.mnav{display:flex;justify-content:space-between;align-items:center;padding:4px 14px}.mnav button{width:44px;font-size:26px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:0 10px}.cal small{color:#64748b;font-size:12px}
+.time{display:flex;justify-content:center;align-items:center;gap:10px;margin:8px;border-top:1px solid #e2e8f0;padding-top:8px}.time>b{font-size:26px}
+.col{height:132px;overflow-y:auto;width:86px;display:flex;flex-direction:column;background:#f1f5f9;border-radius:14px}.col button{flex:none;min-height:42px;font-size:20px;border-radius:10px}
+.panel .row{padding:0 12px}.panel .row button{flex:1;background:#eef2ff}.panel .row #pok{background:var(--c,#4f46e5);color:#fff}
 @media print{.tabs,.row{display:none!important}.tw{overflow:visible;border:0}table{font-size:11px}main{max-width:none}#mrep>b{display:block!important}#oprep.hide{display:none}
 header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 24</small> <small id="net"></small></header>
+<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 25</small> <small id="net"></small></header>
 <main>
 <div id="msg"></div>
 <section id="login" class="card hide">
-  <img src="icon-192.png" alt="">
   <h2>تقارير الإنتاج</h2>
   <label class="req">الكود<input id="code" dir="ltr" autocapitalize="none" autocomplete="username"></label>
   <label class="req">كلمة المرور<span class="pw"><input id="pass" type="password" inputmode="numeric" dir="ltr" autocomplete="current-password"><button type="button" id="eye" aria-label="إظهار كلمة المرور">👁️</button></span></label>
@@ -118,12 +123,11 @@ header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}
 </section>
 </main>
 <div id="sheet" class="hide"><div class="panel">
-  <b id="ptitle"></b><div id="pprev"></div>
-  <div id="pdays" class="grid g3"></div>
-  <small>الساعة</small><div id="phours" class="grid g6"></div>
-  <small>الدقيقة</small><div id="pmins" class="grid g6"></div>
-  <div class="row" dir="ltr"><button type="button" id="pless">−1 دقيقة</button><button type="button" id="pmore">+1 دقيقة</button></div>
-  <div class="row"><button type="button" id="pok">✔ تم</button><button type="button" id="pcancel">إلغاء</button></div>
+  <div id="ptitle"></div><div id="pprev"></div>
+  <div class="mnav" dir="ltr"><button type="button" id="pmprev">‹</button><b id="pmonth"></b><button type="button" id="pmnext">›</button></div>
+  <div id="pcal" class="cal" dir="ltr"></div>
+  <div class="time" dir="ltr"><div id="phours" class="col"></div><b>:</b><div id="pmins" class="col"></div></div>
+  <div class="row"><button type="button" id="pok">تعيين</button><button type="button" id="pcancel">إلغاء</button></div>
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -187,27 +191,33 @@ const allowed = v => { const t = new Date(v).getTime(); return t <= Date.now() +
 const canHour = (day, h) => Array.from({length:60}, (_, m) => m).some(m => allowed(stamp(day, h, m)));
 function openPicker(id) {
   flagBefore(id);
-  const v = $(id).value;
-  pick = v ? {id, day:v.slice(0,10), h:+v.slice(11,13), m:+v.slice(14,16)} : {id, day:localStr(Date.now()).slice(0,10), h:null, m:0};
+  const v = $(id).value || localStr(Date.now());
+  pick = {id, day:v.slice(0,10), h:+v.slice(11,13), m:+v.slice(14,16)};
   $('sheet').classList.remove('hide'); drawPicker();
 }
+const dayOk = d => Array.from({length:24}, (_, h) => h).some(h => canHour(d, h));
+const monthName = (d, o) => new Date(d + 'T12:00').toLocaleDateString('en-GB', o);
 function drawPicker() {
   const {id, day, h, m} = pick;
   const btn = (text, on, ok, click) => el('button', text, {type:'button', className:on ? 'on' : '', disabled:!ok, onclick:() => { click(); drawPicker(); }});
-  const date = (d, o) => new Date(d + 'T12:00').toLocaleDateString('en-GB', o);
   $('ptitle').textContent = id === 'start' ? '🟢 وقت البداية' : '🔴 وقت النهاية';
-  $('pprev').textContent = `${date(day, {weekday:'short', day:'2-digit', month:'short'})}  ${h === null ? '--' : pad(h)}:${pad(m)}`;
-  const days = [0, 1, 2].map(n => localStr(Date.now() - n * 864e5).slice(0,10));
-  $('pdays').replaceChildren(...days.map((d, i) => btn(`${['اليوم', 'أمس', 'أول أمس'][i]} ${date(d, {day:'2-digit', month:'short'})}`, d === day,
-    Array.from({length:24}, (_, x) => x).some(x => canHour(d, x)), () => { pick.day = d; pick.h = null; })));
-  $('phours').replaceChildren(...Array.from({length:24}, (_, x) => btn(pad(x), x === h, canHour(day, x), () => {
-    pick.h = x; while (pick.m > 0 && !allowed(stamp(day, x, pick.m))) pick.m--; })));
-  $('pmins').replaceChildren(...Array.from({length:12}, (_, i) => i * 5).map(x => btn(pad(x), x === m, h === null || allowed(stamp(day, h, x)), () => { pick.m = x; })));
-  $('pok').disabled = h === null || !allowed(stamp(day, h, m));
+  $('pprev').textContent = `${monthName(day, {weekday:'short', day:'2-digit', month:'short'})}  ${pad(h)}:${pad(m)}`;
+  const [y, mo] = day.split('-').map(Number), days = new Date(y, mo, 0).getDate(), first = new Date(y, mo - 1, 1).getDay();
+  $('pmonth').textContent = monthName(day, {month:'long', year:'numeric'});
+  $('pcal').replaceChildren(...['Su','Mo','Tu','We','Th','Fr','Sa'].map(t => el('small', t)), ...Array.from({length:first}, () => el('span')),
+    ...Array.from({length:days}, (_, i) => { const d = `${y}-${pad(mo)}-${pad(i + 1)}`; return btn(String(i + 1), d === day, dayOk(d), () => { pick.day = d; }); }));
+  // الانتقال لشهر آخر متاح فقط عند وجود يوم مسموح فيه
+  const recent = [0, 1, 2].map(n => localStr(Date.now() - n * 864e5).slice(0,10)).filter(dayOk);
+  const prev = recent.find(d => d.slice(0,7) < day.slice(0,7)), next = [...recent].reverse().find(d => d.slice(0,7) > day.slice(0,7));
+  $('pmprev').disabled = !prev; $('pmnext').disabled = !next;
+  $('pmprev').onclick = () => { pick.day = prev; drawPicker(); };
+  $('pmnext').onclick = () => { pick.day = next; drawPicker(); };
+  for (const [box, count, value, ok, set] of [['phours', 24, h, x => canHour(day, x), x => { pick.h = x; }], ['pmins', 60, m, x => allowed(stamp(day, h, x)), x => { pick.m = x; }]]) {
+    $(box).replaceChildren(...Array.from({length:count}, (_, x) => btn(pad(x), x === value, ok(x), () => set(x))));
+    $(box).scrollTop = value * 42 - 45;
+  }
+  $('pok').disabled = !allowed(stamp(day, h, m));
 }
-const step = n => { const m = (pick.m + n + 60) % 60; if (pick.h === null || allowed(stamp(pick.day, pick.h, m))) pick.m = m; drawPicker(); };
-$('pless').onclick = () => step(-1);
-$('pmore').onclick = () => step(1);
 $('pcancel').onclick = () => $('sheet').classList.add('hide');
 $('pok').onclick = () => {
   const v = stamp(pick.day, pick.h, pick.m), id = pick.id;
