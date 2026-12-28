@@ -53,7 +53,7 @@ td:first-child{background:var(--c);color:#fff;font-weight:800}td span{direction:
 @media print{.tabs,.row{display:none!important}.tw{overflow:visible;border:0}table{font-size:11px}main{max-width:none}#mrep>b{display:block!important}#oprep.hide{display:none}
 header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 19</small> <small id="net"></small></header>
+<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 20</small> <small id="net"></small></header>
 <main>
 <div id="msg"></div>
 <section id="login" class="card hide">
@@ -63,6 +63,7 @@ header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}
 </section>
 <section id="home" class="hide">
   <div id="entry" class="card">
+    <label id="sbox">التشغيلة تابعة لقسم<select id="serve"></select></label>
     <label id="mbox">Machine Number<select id="machine"></select></label>
     <label>Product Name<input id="product" autocomplete="off" placeholder="ابدأ الكتابة…"></label><div id="product-s" class="sug"></div>
     <label>Batch number<input id="batch" dir="ltr"></label>
@@ -108,11 +109,14 @@ const say = t => { $('msg').textContent = t || ''; clearTimeout(timer); timer = 
 const fail = e => say('خطأ: ' + (e.code === '23505' ? 'هذه التشغيلة مسجلة بالفعل في هذا الشيفت' : e.message));
 const STYLE = {SOLID_PREP:['#7c3aed',null], SOLID_COMPRESSION:['#2563eb','قرص'], SOLID_COATING:['#db2777',null],
   SOLID_BLISTER:['#0891b2','شريط'], SOLID_COUNTER:['#059669','jar'], SOLID_PACK:['#a16207','box'],
-  STERILE_PREP:['#be123c','Liter'], STERILE_FILL:['#0f766e','Vial'], STERILE_VISUAL:['#78350f','Vial']};
+  STERILE_PREP:['#be123c','Liter'], STERILE_FILL:['#0f766e','Vial'], STERILE_VISUAL:['#78350f','Vial'],
+  STERILE_PACK:['#9d174d','Vial'], SHARED_PRINTING:['#334155','box'], SHARED_LABELING:['#4d7c0f','Vial'], SHARED_PAMPHLET:['#c026d3','نشرة']};
+const PACKS = ['SOLID_PACK', 'STERILE_PACK'];
 const ACTIVE = Object.keys(STYLE), COUNT_ONLY = ['SOLID_PREP', 'SOLID_COATING', 'STERILE_PREP'];
-const UNITS = {SOLID_PACK:['box', 'شريط'], STERILE_FILL:['Vial', 'Ampoule'], STERILE_VISUAL:['Vial', 'Ampoule']};
-const REJECTS = ['STERILE_VISUAL'], WORKERS = {SOLID_PACK:'عدد العاملين', STERILE_VISUAL:'عدد العاملات'};
-const TECH = {SOLID_PACK:'المشرف المسؤول', STERILE_VISUAL:'المشرف المسؤول'};
+const UNITS = {SOLID_PACK:['box', 'شريط'], STERILE_FILL:['Vial', 'Ampoule'], STERILE_VISUAL:['Vial', 'Ampoule'],
+  STERILE_PACK:['Vial', 'Ampoule'], SHARED_LABELING:['Vial', 'jar']};
+const REJECTS = ['STERILE_VISUAL'], WORKERS = {SOLID_PACK:'عدد العاملين', STERILE_PACK:'عدد العاملين', STERILE_VISUAL:'عدد العاملات'};
+const TECH = {SOLID_PACK:'المشرف المسؤول', STERILE_PACK:'المشرف المسؤول', SHARED_PRINTING:'المشرف المسؤول', SHARED_LABELING:'المشرف المسؤول', SHARED_PAMPHLET:'المشرف المسؤول', STERILE_VISUAL:'المشرف المسؤول'};
 const myCode = () => ctx?.subs.find(x => x.id === ctx.sub_department_id)?.code;
 const style = code => STYLE[code] || ['#475569','وحدة'];
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -138,7 +142,7 @@ let finished = true;
 const opened = new Set();
 const localStr = t => new Date(t - new Date(t).getTimezoneOffset() * 6e4).toISOString().slice(0,16);
 const pad = n => String(n).padStart(2, '0');
-const MACHINE = {SOLID_COMPRESSION:'Compression', SOLID_COATING:'Coating', SOLID_BLISTER:'Blistering'};
+const MACHINE = {SOLID_COMPRESSION:'Compression', SOLID_COATING:'Coating', SOLID_BLISTER:'Blistering', SHARED_PRINTING:'Printing'};
 const machines = sub => MACHINE[sub?.code] ? [...(sub.machines || [])].sort((a, b) => a.name.localeCompare(b.name)).map((m, i) => [m.id, `${MACHINE[sub.code]} ${i + 1}`]) : [];
 const pretty = (v, time) => new Date(v).toLocaleString('en-GB', {weekday:'short', day:'2-digit', month:'short', year:'numeric', ...(time ? {hour:'2-digit', minute:'2-digit', hourCycle:'h23'} : {})});
 function paint() {
@@ -170,11 +174,12 @@ $('more').onclick = () => { const v = $('tech').value.trim().replace(/،$/, '');
 function setUnit() { const u = load('unit-' + $('product').value.trim(), null); if (u && [...$('usel').options].some(o => o.value === u)) { $('usel').value = u; qlabel(); } }
 $('product').addEventListener('change', setUnit);
 $('usel').onchange = () => qlabel();
+$('serve').onchange = () => lists();
 async function lists() {
   if (ctx.role !== 'operator') return;
   let old = [];
   try { old = (await get(db.from('production_records').select('performed_by').order('created_at', {ascending:false}).limit(300))).map(x => x.performed_by); } catch {}
-  known.product = [...new Set(ctx.products.filter(p => p.department_id === ctx.department_id).map(p => p.name))].sort();
+  known.product = [...new Set(ctx.products.filter(p => p.department_id === (myCode()?.startsWith('SHARED') ? $('serve').value : ctx.department_id)).map(p => p.name))].sort();
   known.tech = [...new Set([...old, ...load('tech-' + me.id, [])].flatMap(t => String(t || '').split('،')).map(t => t.trim()).filter(Boolean))].sort();
   const sub = ctx.subs.find(s => s.id === ctx.sub_department_id), m = machines(sub), chosen = $('machine').value;
   $('machine').replaceChildren(new Option('اختر الماكينة…', ''), ...m.map(([v, t]) => new Option(t, v)));
@@ -187,7 +192,7 @@ function checkTime(v, label) {
 }
 function qlabel() {
   const code = myCode(), unit = UNITS[code] ? $('usel').value : style(code)[1];
-  $('qlabel').textContent = !finished ? `ما تم إنجازه في هذه الوردية (${unit})` : code === 'SOLID_PACK' ? `العدد النهائي للتشغيلة (${unit})` : `كمية التشغيلة (${unit})`;
+  $('qlabel').textContent = !finished ? `ما تم إنجازه في هذه الوردية (${unit})` : PACKS.includes(code) ? `العدد النهائي للتشغيلة (${unit})` : `كمية التشغيلة (${unit})`;
 }
 // عند انتهاء تشغيلة سبق تسجيلها قيد التنفيذ، تُحسب للوردية الأخيرة الكمية المتبقية فقط
 const net = (x, all) => !x.is_finished ? +(x.produced_qty || 0) : Math.max(0, +(x.produced_qty || 0) - all
@@ -219,6 +224,9 @@ async function home(user) {
   $('usel').replaceChildren(...(UNITS[code] || []).map(u => new Option(u))); $('ubox').classList.toggle('hide', !UNITS[code]);
   $('rbox').classList.toggle('hide', !REJECTS.includes(code)); $('wbox').classList.toggle('hide', !WORKERS[code]); $('wlabel').textContent = WORKERS[code] || '';
   $('tlabel').textContent = TECH[code] || 'Technician Name'; $('more').classList.toggle('hide', code !== 'STERILE_FILL');
+  const shared = !!code?.startsWith('SHARED');
+  $('serve').replaceChildren(new Option('اختر القسم…', ''), ...ctx.depts.filter(d => d.code !== 'SHARED').map(d => new Option(d.code === 'SOLID' ? 'Solid' : 'Sterile', d.id)));
+  $('sbox').classList.toggle('hide', !shared);
   qlabel();
   await lists();
   $('oprep').classList.toggle('hide', !op); $('mrep').classList.toggle('hide', op);
@@ -295,16 +303,18 @@ $('add').onclick = async () => { try {
   const whole = id => $(id).value !== '' && Number.isInteger(+$(id).value) && +$(id).value >= 0;
   if (!name || !batch || !start || !tech) throw new Error('أكمل المستحضر ورقم التشغيلة ووقت البداية واسم ' + (TECH[code] ? 'المشرف' : 'الفني'));
   if (finished && !end) throw new Error('أدخل وقت النهاية، أو اختر قيد التنفيذ');
+  const served = code.startsWith('SHARED') ? $('serve').value : s.department_id;
+  if (!served) throw new Error('اختر القسم الذي تتبعه التشغيلة');
   if (machines(s).length && !$('machine').value) throw new Error('اختر رقم الماكينة');
   checkTime(start, 'البداية'); if (end) checkTime(end, 'النهاية');
   if (end && end < start) throw new Error('وقت النهاية قبل البداية');
   if (unit && !($('qty').value !== '' && +$('qty').value >= 0)) throw new Error('أدخل الكمية رقمًا');
-  if (UNITS[code] && !whole('qty')) throw new Error('الكمية يجب أن تكون عددًا صحيحًا');
+  if ((UNITS[code] || code.startsWith('SHARED')) && !whole('qty')) throw new Error('الكمية يجب أن تكون عددًا صحيحًا');
   if (REJECTS.includes(code) && !whole('rej')) throw new Error('أدخل عدد التوالف (أو 0)');
   if (WORKERS[code] && !(whole('workers') && +$('workers').value > 0)) throw new Error('أدخل ' + WORKERS[code] + ' رقمًا');
   if (UNITS[code]) keep('unit-' + name, unit);
   keep('q7', [...queue(), {id:crypto.randomUUID(), uid:me.id, name, batch,
-    key:{department_id:s.department_id, sub_department_id:s.id, ...shiftAt(end || start)},
+    key:{department_id:served, sub_department_id:s.id, ...shiftAt(end || start)},
     rec:{stage_id:s.production_stages[0].id, machine_id:$('machine').value || null, started_at:new Date(start).toISOString(), ended_at:end ? new Date(end).toISOString() : null,
       is_finished:finished, produced_qty:unit ? +$('qty').value : null, unit, performed_by:tech,
       rejected_qty:REJECTS.includes(code) ? +$('rej').value : null, workers_count:WORKERS[code] ? +$('workers').value : null}}]);
@@ -394,14 +404,14 @@ $('pdf').onclick = () => print();
 
 let view = 'day', current = {cols:[], rows:[]};
 const TITLE = {day:'العمليات خلال آخر 24 ساعة', dept:'تقارير القسم (آخر 60 يومًا): الأحدث انتهاءً أولًا', week:'التقرير الأسبوعي: آخر 7 أيام', prod:'الإنتاجية لكل وردية: آخر 7 أيام (المكتملة وقيد التنفيذ)'};
-const visibleSubs = () => ctx.subs.filter(s => s.department_id === $('mdept').value && ACTIVE.includes(s.code)).sort((a, b) => ACTIVE.indexOf(a.code) - ACTIVE.indexOf(b.code));
+const visibleSubs = () => ctx.subs.filter(s => (s.department_id === $('mdept').value || s.code.startsWith('SHARED')) && ACTIVE.includes(s.code)).sort((a, b) => ACTIVE.indexOf(a.code) - ACTIVE.indexOf(b.code));
 const fillSubs = () => $('msub').replaceChildren(...visibleSubs().map(x => new Option(x.name, x.id)));
 $('mdept').onchange = () => { fillSubs(); manager().catch(fail); };
 const duration = (a, b) => { if (!a || !b) return '—'; const m = Math.round((new Date(b) - new Date(a)) / 6e4); return `${Math.floor(m / 60)}h ${pad(m % 60)}m`; };
 async function manager() {
   const v = view, sub = $('msub').value, since = h => new Date(Date.now() - h * 36e5).toISOString();
-  const all = await cached('mgr-' + me.id, db.from('production_records')
-    .select('*, batches(batch_no, products(name)), shift_reports!inner(production_date, shift_code, sub_department_id)')
+  const all = await cached('mgr2-' + me.id, db.from('production_records')
+    .select('*, batches(batch_no, products(name)), shift_reports!inner(production_date, shift_code, sub_department_id, department_id)')
     .gte('created_at', since(24 * 60)).order('created_at', {ascending:false}).limit(1000));
   const after = (t, h) => t && Date.parse(t) >= Date.parse(since(h));
   const data = all.filter(x => v === 'day' ? after(x.ended_at, 24) || (!x.is_finished && after(x.created_at, 24))
@@ -409,7 +419,7 @@ async function manager() {
     .sort((a, b) => (b.ended_at ? Date.parse(b.ended_at) : Infinity) - (a.ended_at ? Date.parse(a.ended_at) : Infinity) || 0);
   if (v !== view || sub !== $('msub').value) return;
   const order = visibleSubs().map(s => s.id), subOf = x => ctx.subs.find(s => s.id === x.shift_reports.sub_department_id);
-  const list = data.filter(x => order.includes(x.shift_reports.sub_department_id));
+  const list = data.filter(x => order.includes(x.shift_reports.sub_department_id) && x.shift_reports.department_id === $('mdept').value);
   if (v === 'week') list.sort((a, b) => order.indexOf(a.shift_reports.sub_department_id) - order.indexOf(b.shift_reports.sub_department_id) || b.ended_at.localeCompare(a.ended_at));
   if (v === 'prod') {
     const groups = {};
