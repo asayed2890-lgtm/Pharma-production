@@ -62,7 +62,7 @@ td:first-child{background:var(--c);color:#fff;font-weight:800}td span{direction:
 .sug{display:flex;flex-wrap:wrap;gap:6px}.sug button{width:auto!important;padding:6px 14px;border-radius:30px!important;direction:ltr}
 .dt.big{cursor:pointer}.dt.big b{font-size:19px}.dt.big b+b{font-size:25px}
 .dt.big span{padding:4px;min-height:0;gap:6px;justify-content:center}
-.dt.big b,.dt.big b+b{flex:none;font-size:16px;padding:6px 12px;direction:ltr}
+.dt.big b,.dt.big b+b{flex:none;font-size:19px;padding:6px 12px;direction:ltr}
 #sheet{position:fixed;inset:0;background:#0f172a99;z-index:6;display:flex;align-items:center;justify-content:center;padding:14px}
 .panel{background:#fff;width:100%;max-width:340px;max-height:94vh;overflow:auto;border-radius:18px;text-align:center;font-family:Arial,sans-serif;padding-bottom:10px}
 #ptitle{background:var(--c,#4f46e5);color:#fff;padding:8px;font-size:15px}#pprev{background:var(--c,#4f46e5);color:#fff;direction:ltr;font-size:24px;font-weight:900;padding-bottom:10px}
@@ -74,7 +74,7 @@ td:first-child{background:var(--c);color:#fff;font-weight:800}td span{direction:
 .col{height:132px;overflow-y:auto;width:86px;display:flex;flex-direction:column;background:#f1f5f9;border-radius:14px}.col button{flex:none;min-height:42px;font-size:20px;border-radius:10px}
 .panel .row{padding:0 12px}.panel .row button{flex:1;background:#eef2ff}.panel .row #pok{background:var(--c,#4f46e5);color:#fff}
 #login{max-width:420px;margin:0 auto;min-height:70vh}#login label{font-size:17px;text-align:center}#login input{min-height:56px;font-size:21px}#login #go{min-height:56px;font-size:20px}
-body.op #entry{zoom:.9}body.op #queue,body.op #total{zoom:.89}body.op #home>.card:not(#entry):not(#mrep){zoom:.8}
+body.op #entry{zoom:.9}body.op #queue,body.op #total{zoom:1.02}body.op #home>.card:not(#entry):not(#mrep){zoom:.92}
 #oprep>.row:has(#range),#oprep>.row:has(#prev){display:none}
 .panel{max-width:290px}#ptitle{font-size:15px;padding:7px}.pdays{display:flex;gap:6px;padding:8px}
 .panel .pdays button{flex:1;background:#eef2ff;border-radius:10px;font-size:14px;line-height:1.3;white-space:pre-line}.panel .pdays button.on{background:var(--c,#4f46e5);color:#fff}
@@ -83,10 +83,14 @@ body.op #entry{zoom:.9}body.op #queue,body.op #total{zoom:.89}body.op #home>.car
 #pprev{background:none;color:var(--c,#4f46e5);font-size:17px;padding:4px}
 #contbox{background:#fef9c3;border:2px solid #facc15;border-radius:14px;padding:10px;margin-top:10px;font-size:16px}
 .ops td{font-size:13px;padding:8px 6px}.panel+.x{}td button{width:auto;min-height:0;margin:0;padding:2px 8px;background:#be123c;box-shadow:none;font-size:13px}
+.wheel{display:flex;align-items:center;gap:6px}.wheel>b{font-size:26px}
+.panel .wheel input{width:72px;min-height:64px;margin:0;padding:4px;text-align:center;font:900 32px Arial,sans-serif}
+.panel .ptime button{background:#eef2ff;font-size:13px;min-height:30px;padding:2px 10px;margin-inline-start:8px}
+#sumtable td{font-size:13px;padding:8px 6px;white-space:normal}#sumtable th{font-size:13px;padding:8px 4px}
 @media print{.tabs,.row{display:none!important}.tw{overflow:visible;border:0}table{font-size:11px}main{max-width:none}#mrep>b{display:block!important}#oprep.hide{display:none}
 header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 26</small> <small id="net"></small></header>
+<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 27</small> <small id="net"></small></header>
 <main>
 <div id="msg"></div>
 <section id="login" class="card hide">
@@ -106,7 +110,7 @@ header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}
     <div id="ebox"><label class="req">🔴 End</label><div class="dt big" data-pick="end" tabindex="0" role="button"><span></span><input id="end" type="hidden"></div></div>
     <label id="qbox" class="req"><span id="qlabel"></span><input id="qty" type="number" inputmode="decimal" min="0" step="any" dir="ltr"></label>
     <label id="ubox">الوحدة<select id="usel"></select></label>
-    <label id="rbox" class="req">عدد التوالف<input id="rej" type="number" inputmode="numeric" min="0" step="1" dir="ltr"></label>
+    <label id="rbox" class="req">عدد التوالف (إجمالي التشغيلة)<input id="rej" type="number" inputmode="numeric" min="0" step="1" dir="ltr"></label>
     <label id="wbox" class="req"><span id="wlabel"></span><input id="workers" type="number" inputmode="numeric" min="1" step="1" dir="ltr"></label>
     <label class="req" id="techbox"><span id="tlabel">Technician Name</span><input id="tech" autocomplete="off" placeholder="ابدأ الكتابة…"></label><div id="tech-s" class="sug"></div>
     <button id="more" type="button" class="hide">➕ إضافة فني آخر</button>
@@ -127,6 +131,10 @@ header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}
     <div id="mtable" class="tw"></div>
     <div class="row"><button id="mshare">مشاركة</button><button id="mcsv">Excel</button><button id="mpdf">PDF</button></div>
   </div>
+  <div id="sumcard" class="card"><b>📋 ملخص التشغيلات المكتملة</b>
+    <select id="period"><option value="">اختر الملخص…</option><option value="week">ملخص أسبوعي</option><option value="month">ملخص شهري</option><option value="year">ملخص سنوي</option></select>
+    <div id="sumtitle"></div><div id="sumtable" class="tw hide"></div><button id="sumcsv" class="hide">Excel</button>
+  </div>
   <div class="card"><b>الرسائل</b><select id="room"></select><div id="chat"></div>
     <div class="row"><input id="text" maxlength="1000" placeholder="اكتب رسالة"><button id="send">إرسال</button></div></div>
   <button id="out">تسجيل الخروج</button>
@@ -135,8 +143,12 @@ header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}
 <div id="sheet" class="hide"><div class="panel">
   <div id="ptitle"></div>
   <div id="pdays" class="pdays" dir="rtl"></div>
-  <div class="ptime">اختر الوقت</div>
-  <div class="time" dir="ltr"><div id="phours" class="col"></div><b>:</b><div id="pmins" class="col"></div><div id="phalf" class="half"></div></div>
+  <div class="ptime">اختر الوقت <button type="button" id="pkey">⌨️ كتابة الوقت</button></div>
+  <div class="time" dir="ltr">
+    <div id="pwheel" class="wheel"><div id="phours" class="col"></div><b>:</b><div id="pmins" class="col"></div></div>
+    <div id="ptype" class="wheel hide"><input id="ph" inputmode="numeric" maxlength="2" aria-label="الساعة"><b>:</b><input id="pmm" inputmode="numeric" maxlength="2" aria-label="الدقيقة"></div>
+    <div id="phalf" class="half"></div>
+  </div>
   <div id="pprev"></div>
   <div class="row"><button type="button" id="pok">تعيين</button><button type="button" id="pcancel">إلغاء</button></div>
 </div></div>
@@ -223,8 +235,24 @@ function drawPicker() {
   $('phours').scrollTop = ((h % 12 || 12) - 1) * 32 - 32;
   $('pmins').scrollTop = m * 32 - 32;
   $('pprev').textContent = `${monthName(day, {day:'2-digit', month:'short'})} · ${pad(h)}:${pad(m)}`;
+  if (document.activeElement !== $('ph')) $('ph').value = pad(h % 12 || 12);
+  if (document.activeElement !== $('pmm')) $('pmm').value = pad(m);
   $('pok').disabled = !allowed(stamp(day, h, m));
 }
+const digits = v => v.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
+function typed() {
+  const a = digits($('ph').value), b = digits($('pmm').value);
+  if (!a || !b || +a < 1 || +a > 12 || +b > 59) return $('pok').disabled = true;
+  pick.h = +a % 12 + (pick.h >= 12 ? 12 : 0); pick.m = +b; drawPicker();
+}
+for (const id of ['ph', 'pmm']) { $(id).addEventListener('input', typed); $(id).addEventListener('focus', () => $(id).select()); }
+$('ph').addEventListener('input', () => { if (digits($('ph').value).length === 2) $('pmm').focus(); });
+$('pkey').onclick = () => {
+  const typing = $('ptype').classList.contains('hide');
+  $('ptype').classList.toggle('hide', !typing); $('pwheel').classList.toggle('hide', typing);
+  $('pkey').textContent = typing ? '☰ اختيار من القائمة' : '⌨️ كتابة الوقت';
+  drawPicker(); if (typing) $('ph').focus();
+};
 $('pcancel').onclick = () => $('sheet').classList.add('hide');
 $('pok').onclick = () => {
   const v = stamp(pick.day, pick.h, pick.m), id = pick.id;
@@ -329,7 +357,7 @@ function checkContinue() {
 }
 for (const id of ['product', 'batch']) { $(id).addEventListener('input', checkContinue); $(id).addEventListener('change', checkContinue); }
 function status(done) {
-  finished = done; $('st-done').classList.toggle('on', done); $('st-prog').classList.toggle('on', !done); $('ebox').classList.toggle('hide', !done); qlabel();
+  finished = done; $('rbox').classList.toggle('hide', !done || !REJECTS.includes(myCode())); $('st-done').classList.toggle('on', done); $('st-prog').classList.toggle('on', !done); $('ebox').classList.toggle('hide', !done); qlabel();
 }
 $('st-done').onclick = () => status(true);
 $('st-prog').onclick = () => status(false);
@@ -449,14 +477,14 @@ $('add').onclick = async () => { try {
   if (end && end < start) throw new Error('وقت النهاية قبل البداية');
   if (unit && !($('qty').value !== '' && +$('qty').value >= 0)) throw new Error('أدخل الكمية رقمًا');
   if ((UNITS[code] || code.startsWith('SHARED')) && !whole('qty')) throw new Error('الكمية يجب أن تكون عددًا صحيحًا');
-  if (REJECTS.includes(code) && !whole('rej')) throw new Error('أدخل عدد التوالف (أو 0)');
+  if (finished && REJECTS.includes(code) && !whole('rej')) throw new Error('أدخل عدد التوالف (أو 0)');
   if (WORKERS[code] && !(whole('workers') && +$('workers').value > 0)) throw new Error('أدخل ' + WORKERS[code] + ' رقمًا');
   if (UNITS[code]) keep('unit-' + name, unit);
   keep('q7', [...queue(), {id:crypto.randomUUID(), uid:me.id, name, batch,
     key:{department_id:served, sub_department_id:s.id, ...shiftAt(end || (cont ? Date.now() : start))},
     rec:{stage_id:s.production_stages[0].id, machine_id:$('machine').value || null, started_at:new Date(start).toISOString(), ended_at:end ? new Date(end).toISOString() : null,
       is_finished:finished, produced_qty:unit ? +$('qty').value : null, unit, performed_by:tech,
-      rejected_qty:REJECTS.includes(code) ? +$('rej').value : null, workers_count:WORKERS[code] ? +$('workers').value : null}}]);
+      rejected_qty:finished && REJECTS.includes(code) ? +$('rej').value : null, workers_count:WORKERS[code] ? +$('workers').value : null}}]);
   keep('tech-' + me.id, [...new Set([tech, ...load('tech-' + me.id, [])])]);
   ['product','batch','start','end','qty','rej','workers'].forEach(i => $(i).value = ''); cont = null; $('contbox').classList.add('hide'); status(true); paint(); REQUIRED.forEach(([f]) => clearFlag(f)); ['product','batch','tech'].forEach(f => $(f + '-s').replaceChildren()); await lists();
   navigator.vibrate?.(80); showQueue(); await sync();
@@ -580,6 +608,71 @@ $('mshare').onclick = async () => {
   try { navigator.share ? await navigator.share({text}) : (await navigator.clipboard.writeText(text), say('✓ تم النسخ')); } catch {}
 };
 $('mpdf').onclick = () => print();
+
+let summaryRows = [];
+function periodStart(p) {
+  const today = shiftAt(Date.now()).production_date;
+  if (p === 'year') return today.slice(0,4) + '-01-01';
+  if (p === 'month') return today.slice(0,8) + '01';
+  const back = (new Date(today + 'T12:00').getDay() + 1) % 7; // الأسبوع يبدأ السبت
+  return new Date(Date.parse(today) - back * 864e5).toISOString().slice(0,10);
+}
+function summarize(records, operator) {
+  const groups = {};
+  for (const x of records) {
+    const sub = ctx.subs.find(s => s.id === x.shift_reports.sub_department_id), name = x.batches.products.name;
+    const g = groups[sub.id + '|' + name] ||= {sub, name, batches:new Set()};
+    g.batches.add(x.batches.batch_no);
+  }
+  return Object.values(groups).sort((a, b) => ACTIVE.indexOf(a.sub.code) - ACTIVE.indexOf(b.sub.code) || a.name.localeCompare(b.name)).map(g => {
+    const list = [...g.batches].sort((a, b) => a.localeCompare(b, 'en', {numeric:true}));
+    const row = [g.name, String(list.length), list[0], list[list.length - 1]];
+    return {color:style(g.sub.code)[0], cells:operator ? row : [g.sub.name, ...row]};
+  });
+}
+async function summary() {
+  const p = $('period').value;
+  for (const id of ['sumtable', 'sumcsv']) $(id).classList.toggle('hide', !p);
+  if (!p) return $('sumtitle').textContent = '';
+  const start = periodStart(p), key = `sum-${me.id}-${p}`;
+  $('sumtitle').textContent = 'جارٍ التحميل…';
+  let data;
+  try {
+    data = [];
+    for (let from = 0; ; from += 1000) {
+      const page = await get(db.from('production_records')
+        .select('batches(batch_no, products(name)), shift_reports!inner(production_date, sub_department_id, department_id)')
+        .eq('is_finished', true).gte('shift_reports.production_date', start).order('id').range(from, from + 999));
+      data.push(...page);
+      if (page.length < 1000) break;
+    }
+    try { keep(key, {start, data}); } catch {}
+  } catch (e) {
+    const old = load(key, null);
+    if (!old || old.start !== start || e.code) { $('sumtitle').textContent = ''; throw e; }
+    data = old.data;
+  }
+  if (p !== $('period').value) return;
+  const operator = ctx.role === 'operator';
+  if (ctx.role === 'department_manager') data = data.filter(x => x.shift_reports.department_id === ctx.department_id);
+  summaryRows = summarize(data, operator);
+  const cols = [...(operator ? [] : ['القسم']), 'المستحضر', 'كم تشغيلة', 'من تشغيلة', 'حتى تشغيلة'];
+  $('sumtitle').textContent = `من ${start} حتى اليوم`;
+  if (!summaryRows.length) return $('sumtable').replaceChildren(el('p', 'لا توجد تشغيلات مكتملة'));
+  const table = el('table'), head = el('tr'); head.append(...cols.map(c => el('th', c))); table.append(head);
+  for (const row of summaryRows) {
+    const tr = el('tr'); tr.style.setProperty('--c', row.color);
+    tr.append(...row.cells.map(c => { const td = el('td'); td.append(el('span', c)); return td; })); table.append(tr);
+  }
+  summaryRows.cols = cols;
+  $('sumtable').replaceChildren(table);
+}
+$('period').onchange = () => summary().catch(fail);
+$('sumcsv').onclick = () => {
+  const cell = v => { let t = String(v ?? ''); if (/^[=+\-@]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+  const grid = [summaryRows.cols || [], ...summaryRows.map(r => r.cells)];
+  el('a', '', {download:`summary-${$('period').value}.csv`, href:URL.createObjectURL(new Blob(['\ufeff' + grid.map(l => l.map(cell).join(',')).join('\n')], {type:'text/csv'}))}).click();
+};
 
 async function chat() {
   let q = db.from('messages').select('*').order('created_at', {ascending:false}).limit(40);
