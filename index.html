@@ -25,7 +25,7 @@ button{background:linear-gradient(135deg,var(--c,#4f46e5),#312e81);color:#fff;bo
 .who{margin-top:8px;color:#475569;font-size:15px}.rec button{width:auto;min-height:0;padding:6px 16px;background:#be123c}
 .shift{background:#172554;color:#fff;border-radius:16px;padding:10px 14px;margin-top:20px;text-align:center}
 h3{color:#fff;background:linear-gradient(135deg,var(--c),#172554);border-radius:16px;padding:12px 16px;margin:12px 0 4px;display:flex;justify-content:space-between;gap:8px}
-#msg{position:fixed;bottom:14px;left:14px;right:14px;background:#172554;color:#fff;padding:14px;border-radius:16px;text-align:center;z-index:5}
+#msg{position:fixed;bottom:14px;left:14px;right:14px;background:#172554;color:#fff;padding:14px;border-radius:16px;text-align:center;z-index:10}
 #msg:empty{display:none}
 .bub{background:#eef2ff;border-radius:16px;padding:9px 14px;margin:8px 0;white-space:pre-wrap}.bub small{display:block;color:#64748b}
 #chat{max-height:45vh;overflow:auto}
@@ -87,18 +87,26 @@ body.op #entry{zoom:.9}body.op #queue,body.op #total{zoom:1.02}body.op #home>.ca
 .panel .wheel input{width:72px;min-height:64px;margin:0;padding:4px;text-align:center;font:900 32px Arial,sans-serif}
 .panel .ptime button{background:#eef2ff;font-size:13px;min-height:30px;padding:2px 10px;margin-inline-start:8px}
 #sumtable td{font-size:13px;padding:8px 6px;white-space:normal}#sumtable th{font-size:13px;padding:8px 4px}
+#mpentry label{text-align:center}#mpentry input{text-align:center}#mpstate{color:#166534;font-size:15px}
+#mptable th,#mptable td{font-size:13px;padding:7px 5px;white-space:normal;border:1px solid #cbd5e1}#mptable tr.sum td{background:#172554;color:#fff;font-weight:900}
 @media print{.tabs,.row{display:none!important}.tw{overflow:visible;border:0}table{font-size:11px}main{max-width:none}#mrep>b{display:block!important}#oprep.hide{display:none}
 header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 27</small> <small id="net"></small></header>
+<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 28</small> <small id="net"></small></header>
 <main>
 <div id="msg"></div>
 <section id="login" class="card hide">
-  <label class="req">الكود<input id="code" dir="ltr" autocapitalize="none" autocomplete="username"></label>
-  <label class="req">كلمة المرور<span class="pw"><input id="pass" type="password" inputmode="numeric" dir="ltr" autocomplete="current-password"><button type="button" id="eye" aria-label="إظهار كلمة المرور">👁️</button></span></label>
+  <label class="req">الكود<input id="code" enterkeyhint="go" dir="ltr" autocapitalize="none" autocomplete="username"></label>
+  <label class="req">كلمة المرور<span class="pw"><input id="pass" enterkeyhint="go" type="password" inputmode="numeric" dir="ltr" autocomplete="current-password"><button type="button" id="eye" aria-label="إظهار كلمة المرور">👁️</button></span></label>
   <button id="go">دخول</button>
 </section>
 <section id="home" class="hide">
+  <div id="mpentry" class="card hide"><b>👥 عمالة الوردية (مرة واحدة في بدايتها)</b>
+    <div id="mpstate"></div>
+    <div class="row"><label>حضور<input id="mp1" type="number" inputmode="numeric" enterkeyhint="next" min="0"></label><label>غياب<input id="mp2" type="number" inputmode="numeric" enterkeyhint="next" min="0"></label><label>إجازة<input id="mp3" type="number" inputmode="numeric" enterkeyhint="next" min="0"></label></div>
+    <label>العمالة اليومية الحاضرة<input id="mp4" type="number" inputmode="numeric" enterkeyhint="done" min="0"></label>
+    <button id="mpsave">حفظ العمالة</button>
+  </div>
   <div id="entry" class="card">
     <label id="sbox" class="req">التشغيلة تابعة لقسم<select id="serve"></select></label>
     <label id="mbox" class="req">Machine Number<select id="machine"></select></label>
@@ -131,6 +139,11 @@ header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}
     <div id="mtable" class="tw"></div>
     <div class="row"><button id="mshare">مشاركة</button><button id="mcsv">Excel</button><button id="mpdf">PDF</button></div>
   </div>
+  <div id="mpcard" class="card hide"><b>👥 تقرير توزيع العمالة</b>
+    <select id="mpshift"><option value="morning">الوردية الصباحية</option><option value="evening">الوردية المسائية</option></select>
+    <input id="mpdate" type="date">
+    <div id="mptable" class="tw"></div><button id="mpcsv">Excel</button>
+  </div>
   <div id="sumcard" class="card"><b>📋 ملخص التشغيلات المكتملة</b>
     <select id="period"><option value="">اختر الملخص…</option><option value="week">ملخص أسبوعي</option><option value="month">ملخص شهري</option><option value="year">ملخص سنوي</option></select>
     <div id="sumtitle"></div><div id="sumtable" class="tw hide"></div><button id="sumcsv" class="hide">Excel</button>
@@ -143,10 +156,9 @@ header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}
 <div id="sheet" class="hide"><div class="panel">
   <div id="ptitle"></div>
   <div id="pdays" class="pdays" dir="rtl"></div>
-  <div class="ptime">اختر الوقت <button type="button" id="pkey">⌨️ كتابة الوقت</button></div>
+  <div class="ptime">اكتب الوقت</div>
   <div class="time" dir="ltr">
-    <div id="pwheel" class="wheel"><div id="phours" class="col"></div><b>:</b><div id="pmins" class="col"></div></div>
-    <div id="ptype" class="wheel hide"><input id="ph" inputmode="numeric" maxlength="2" aria-label="الساعة"><b>:</b><input id="pmm" inputmode="numeric" maxlength="2" aria-label="الدقيقة"></div>
+    <div class="wheel"><input id="ph" inputmode="numeric" enterkeyhint="next" maxlength="2" aria-label="الساعة"><b>:</b><input id="pmm" inputmode="numeric" enterkeyhint="done" maxlength="2" aria-label="الدقيقة"></div>
     <div id="phalf" class="half"></div>
   </div>
   <div id="pprev"></div>
@@ -217,42 +229,31 @@ function openPicker(id) {
   flagBefore(id);
   const v = $(id).value || localStr(Date.now());
   pick = {id, day:v.slice(0,10), h:+v.slice(11,13), m:+v.slice(14,16)};
-  $('sheet').classList.remove('hide'); drawPicker();
+  $('sheet').classList.remove('hide'); drawPicker(); $('ph').focus(); $('ph').select();
 }
 const dayOk = d => Array.from({length:24}, (_, h) => h).some(h => canHour(d, h));
 const monthName = (d, o) => new Date(d + 'T12:00').toLocaleDateString('en-GB', o);
 function drawPicker() {
   const {id, day, h, m} = pick;
   const btn = (text, on, ok, click) => el('button', text, {type:'button', className:on ? 'on' : '', disabled:!ok, onclick:() => { click(); drawPicker(); }});
-  const setHour = x => { pick.h = x; if (!allowed(stamp(day, x, pick.m))) { const ok = Array.from({length:60}, (_, i) => i).filter(i => allowed(stamp(day, x, i))); if (ok.length) pick.m = ok.at(-1); } };
   $('ptitle').textContent = id === 'start' ? 'اختر تاريخ البداية' : 'اختر تاريخ النهاية';
   const days = [0, 1, 2].map(n => localStr(Date.now() - n * 864e5).slice(0,10));
   $('pdays').replaceChildren(...days.map((d, i) => btn(`${['اليوم', 'أمس', 'أول أمس'][i]}\n${monthName(d, {day:'2-digit', month:'short'})}`, d === day, dayOk(d), () => { pick.day = d; })));
-  const half = h >= 12 ? 12 : 0;
-  $('phours').replaceChildren(...Array.from({length:12}, (_, i) => i + 1).map(x => btn(pad(x), x % 12 === h % 12, canHour(day, x % 12 + half), () => setHour(x % 12 + half))));
-  $('pmins').replaceChildren(...Array.from({length:60}, (_, x) => btn(pad(x), x === m, allowed(stamp(day, h, x)), () => { pick.m = x; })));
-  $('phalf').replaceChildren(...[[0, 'ص'], [12, 'م']].map(([v, t]) => btn(t, v === half, canHour(day, h % 12 + v), () => setHour(h % 12 + v))));
-  $('phours').scrollTop = ((h % 12 || 12) - 1) * 32 - 32;
-  $('pmins').scrollTop = m * 32 - 32;
-  $('pprev').textContent = `${monthName(day, {day:'2-digit', month:'short'})} · ${pad(h)}:${pad(m)}`;
+  $('phalf').replaceChildren(...[[0, 'ص'], [12, 'م']].map(([v, t]) => btn(t, v === (h >= 12 ? 12 : 0), true, () => { pick.h = h % 12 + v; })));
   if (document.activeElement !== $('ph')) $('ph').value = pad(h % 12 || 12);
   if (document.activeElement !== $('pmm')) $('pmm').value = pad(m);
-  $('pok').disabled = !allowed(stamp(day, h, m));
+  const v = stamp(day, h, m), future = new Date(v).getTime() > Date.now() + 6e4;
+  $('pprev').textContent = future ? '⚠️ هذا التوقيت لم يأت بعد' : allowed(v) ? `${monthName(day, {day:'2-digit', month:'short'})} · ${pad(h)}:${pad(m)}` : '⚠️ أقدم من 48 ساعة';
+  $('pok').disabled = false;
 }
 const digits = v => v.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
 function typed() {
   const a = digits($('ph').value), b = digits($('pmm').value);
-  if (!a || !b || +a < 1 || +a > 12 || +b > 59) return $('pok').disabled = true;
+  if (!a || !b || +a < 1 || +a > 12 || +b > 59) { $('pprev').textContent = '⚠️ الساعة من 1 إلى 12 والدقيقة من 00 إلى 59'; return $('pok').disabled = true; }
   pick.h = +a % 12 + (pick.h >= 12 ? 12 : 0); pick.m = +b; drawPicker();
 }
 for (const id of ['ph', 'pmm']) { $(id).addEventListener('input', typed); $(id).addEventListener('focus', () => $(id).select()); }
 $('ph').addEventListener('input', () => { if (digits($('ph').value).length === 2) $('pmm').focus(); });
-$('pkey').onclick = () => {
-  const typing = $('ptype').classList.contains('hide');
-  $('ptype').classList.toggle('hide', !typing); $('pwheel').classList.toggle('hide', typing);
-  $('pkey').textContent = typing ? '☰ اختيار من القائمة' : '⌨️ كتابة الوقت';
-  drawPicker(); if (typing) $('ph').focus();
-};
 $('pcancel').onclick = () => $('sheet').classList.add('hide');
 $('pok').onclick = () => {
   const v = stamp(pick.day, pick.h, pick.m), id = pick.id;
@@ -311,7 +312,7 @@ async function lists() {
 }
 function checkTime(v, label) {
   const t = new Date(v).getTime();
-  if (t > Date.now() + 6e4) throw new Error(label + ': لا يمكن اختيار وقت لاحق للوقت الحالي');
+  if (t > Date.now() + 6e4) throw new Error(label + ': هذا التوقيت لم يأت بعد');
   if (t < Date.now() - 2 * 864e5) throw new Error(label + ': لا يمكن أن يكون أقدم من 48 ساعة');
 }
 function qlabel() {
@@ -388,6 +389,7 @@ async function home(user) {
   $('sbox').classList.toggle('hide', !shared);
   qlabel();
   await lists();
+  mpSetup().catch(() => {});
   $('oprep').classList.toggle('hide', !op); $('mrep').classList.toggle('hide', op);
   const chooser = ['admin', 'production_manager'].includes(ctx.role);
   $('mdept').replaceChildren(...ctx.depts.filter(d => d.code !== 'SHARED').sort((a, b) => a.code.localeCompare(b.code)).map(d => new Option('قسم ' + (d.code === 'SOLID' ? 'Solid' : 'Sterile'), d.id)));
@@ -449,12 +451,12 @@ const resync = async () => {
     stale = true; $('net').textContent = '· 🟠 لرفع تقاريرك: سجّل الخروج ثم ادخل والإنترنت متصل';
     return;
   }
-  stale = false; pending = null; netState(); live();
+  stale = false; pending = null; netState(); live(); syncMP().catch(() => {});
   sync().then(report).then(chat).catch(() => {});
 };
 addEventListener('online', resync);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) resync(); });
-setInterval(() => { if (me && (pending || queue().some(q => q.uid === me.id))) resync(); }, 30000);
+setInterval(() => { if (me && (pending || queue().some(q => q.uid === me.id) || mpQueue().some(q => q.uid === me.id))) resync(); }, 30000);
 
 $('add').onclick = async () => { try {
   checkContinue();
@@ -673,6 +675,89 @@ $('sumcsv').onclick = () => {
   const grid = [summaryRows.cols || [], ...summaryRows.map(r => r.cells)];
   el('a', '', {download:`summary-${$('period').value}.csv`, href:URL.createObjectURL(new Blob(['\ufeff' + grid.map(l => l.map(cell).join(',')).join('\n')], {type:'text/csv'}))}).click();
 };
+
+const mpQueue = () => load('mpq', []);
+const mpMine = now => mpQueue().find(q => q.uid === me.id && q.row.work_date === now.production_date && q.row.shift_code === now.shift_code)?.row;
+async function syncMP() {
+  if (!me || !navigator.onLine || stale) return;
+  for (const q of mpQueue().filter(q => q.uid === me.id)) {
+    const {data:{session}} = await db.auth.getSession().catch(() => ({data:{}}));
+    if (session?.user.id !== me.id) return;
+    const {error} = await db.from('manpower').upsert(q.row);
+    if (!error) keep('mpq', mpQueue().filter(x => !(x.uid === q.uid && JSON.stringify(x.row) === JSON.stringify(q.row))));
+    else if (error.code) say('خطأ في حفظ العمالة: ' + error.message);
+  }
+}
+async function mpSetup() {
+  const op = ctx.role === 'operator';
+  $('mpentry').classList.toggle('hide', !op); $('mpcard').classList.toggle('hide', op);
+  const now = shiftAt(Date.now());
+  if (!op) { $('mpshift').value = now.shift_code; $('mpdate').value = now.production_date; return mpReport(); }
+  await syncMP();
+  const key = `mp-${me.id}-${now.production_date}-${now.shift_code}`;
+  let row = mpMine(now);
+  if (!row) try { [row] = await get(db.from('manpower').select('*').match({sub_department_id:ctx.sub_department_id, work_date:now.production_date, shift_code:now.shift_code})); if (row) keep(key, row); }
+    catch { row = load(key, null); }
+  ['present', 'absent', 'on_leave', 'daily'].forEach((f, i) => $('mp' + (i + 1)).value = row ? row[f] : '');
+  $('mpstate').textContent = row ? (mpMine(now) ? '⏳ محفوظة على الهاتف وبانتظار الإنترنت' : '✓ سُجلت عمالة هذه الوردية (يمكنك تصحيحها)') : 'لم تُسجل عمالة هذه الوردية بعد';
+  $('mpsave').textContent = row ? 'تعديل العمالة' : 'حفظ العمالة';
+}
+$('mpsave').onclick = async () => { try {
+  const v = [1, 2, 3, 4].map(i => $('mp' + i).value);
+  if (v.some(x => x === '' || !Number.isInteger(+x) || +x < 0)) throw new Error('اكتب الأعداد الأربعة أولًا (أو 0)');
+  const now = shiftAt(Date.now()), [present, absent, on_leave, daily] = v.map(Number);
+  const row = {sub_department_id:ctx.sub_department_id, work_date:now.production_date, shift_code:now.shift_code, present, absent, on_leave, daily};
+  keep(`mp-${me.id}-${now.production_date}-${now.shift_code}`, row);
+  keep('mpq', [...mpQueue().filter(q => !(q.uid === me.id && q.row.work_date === row.work_date && q.row.shift_code === row.shift_code)), {uid:me.id, row}]);
+  await mpSetup(); say(mpMine(now) ? 'حُفظت على الهاتف وستُرفع عند توفر الإنترنت' : '✓ تم حفظ العمالة');
+} catch (e) { fail(e); } };
+let mpGrid = [];
+async function mpReport() {
+  const date = $('mpdate').value, shift = $('mpshift').value;
+  if (!date) return;
+  const data = await cached(`mpr-${me.id}-${date}-${shift}`, db.from('manpower').select('*').match({work_date:date, shift_code:shift})).catch(e => { $('mptable').replaceChildren(el('p', 'لا توجد بيانات محفوظة')); throw e; });
+  if (date !== $('mpdate').value || shift !== $('mpshift').value) return;
+  const shared = ctx.depts.find(d => d.code === 'SHARED')?.id;
+  const subs = ctx.subs.filter(s => ACTIVE.includes(s.code) && (ctx.role !== 'department_manager' || s.department_id === ctx.department_id || s.department_id === shared))
+    .sort((a, b) => ACTIVE.indexOf(a.code) - ACTIVE.indexOf(b.code));
+  const fields = ['present', 'absent', 'on_leave', 'daily'], total = [0, 0, 0, 0];
+  const lines = subs.map(s => {
+    const row = data.find(x => x.sub_department_id === s.id);
+    fields.forEach((f, i) => total[i] += row ? row[f] : 0);
+    return {color:style(s.code)[0], cells:[s.code === 'STERILE_FILL' ? 'Washing and Sterile Filling' : s.name, ...fields.map(f => row ? String(row[f]) : '—')]};
+  });
+  mpGrid = [['القسم', 'حضور', 'غياب', 'إجازة', 'العمالة اليومية'], ...lines.map(l => l.cells), ['الإجمالي', ...total.map(String)]];
+  const tr = (cells, tag = 'td') => { const r = el('tr'); r.append(...cells.map(c => el(tag, c))); return r; };
+  const h1 = el('tr'), table = el('table');
+  h1.append(el('th', 'القسم', {rowSpan:2}), el('th', 'الموظفين', {colSpan:3}), el('th', 'عدد العمالة اليومية', {rowSpan:2}));
+  table.append(h1, tr(['حضور', 'غياب', 'إجازة'], 'th'));
+  for (const l of lines) { const r = tr(l.cells); r.style.setProperty('--c', l.color); table.append(r); }
+  const last = tr(['الإجمالي', ...total.map(String)]); last.className = 'sum'; table.append(last);
+  $('mptable').replaceChildren(table);
+}
+$('mpshift').onchange = $('mpdate').onchange = () => mpReport().catch(fail);
+$('mpcsv').onclick = () => {
+  const cell = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  el('a', '', {download:`manpower-${$('mpdate').value}-${$('mpshift').value}.csv`, href:URL.createObjectURL(new Blob(['\ufeff' + mpGrid.map(l => l.map(cell).join(',')).join('\n')], {type:'text/csv'}))}).click();
+};
+
+// ===== زر Enter / تم / ذهاب =====
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.isComposing) return;
+  const id = e.target.id, click = b => { e.preventDefault(); $(b).click(); }, focus = f => { e.preventDefault(); $(f).focus(); };
+  if (id === 'code') return $('pass').value ? click('go') : focus('pass');
+  if (id === 'pass') return click('go');
+  if (id === 'ph') return focus('pmm');
+  if (id === 'pmm') return click('pok');
+  if (id === 'text') return click('send');
+  if (/^mp[1-4]$/.test(id)) { const next = [1, 2, 3, 4].find(i => $('mp' + i).value === ''); return next ? focus('mp' + next) : click('mpsave'); }
+  if (e.target.closest?.('#entry') && e.target.tagName === 'INPUT') {
+    const miss = emptyBefore();
+    if (!miss.length) return click('add');
+    const [f] = miss[0]; e.preventDefault();
+    if (f === 'start' || f === 'end') { e.target.blur(); openPicker(f); } else $(f).focus();
+  }
+});
 
 async function chat() {
   let q = db.from('messages').select('*').order('created_at', {ascending:false}).limit(40);
