@@ -92,7 +92,6 @@ body.op #entry{zoom:.9}body.op #queue,body.op #total{zoom:1.02}body.op #home>.ca
 /* هوية شاشات المديرين */
 :root{--primary:#0755D9;--navy:#082D83;--bg:#EAF2FF;--white:#FFFFFF;--text:#101F59;--border:#D5E0FF;--green:#08B957;--purple:#6528D9;--red:#F3263D;--orange:#FF861A}
 .ic{width:20px;height:20px;vertical-align:-4px;margin-inline-end:6px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--primary,#0755D9)}
-.tabs button.on .ic{color:#fff}
 body.mgr{--c:var(--primary);background:var(--bg);color:var(--text)}
 body.mgr header{background:linear-gradient(135deg,var(--primary),var(--navy));box-shadow:0 4px 14px rgba(16,31,89,.18)}
 body.mgr .card{background:var(--white);border:1px solid var(--border);border-radius:20px;box-shadow:0 3px 12px rgba(16,31,89,.07)}
@@ -104,8 +103,6 @@ body.mgr #mshare{background:var(--purple)}
 body.mgr #mcsv,body.mgr #mpcsv,body.mgr #sumcsv{background:var(--green)}
 body.mgr #mpdf,body.mgr #mppdf,body.mgr #sumpdf{background:var(--red)}
 body.mgr #send,body.mgr #out,body.mgr #mfind{background:var(--primary)}
-body.mgr .tabs button{background:var(--white);color:var(--text);border:1px solid var(--border)}
-body.mgr .tabs button.on{background:var(--primary);color:var(--white);border-color:var(--primary)}
 body.mgr .sug button{background:var(--white);color:var(--text);border:1px solid var(--border)}
 body.mgr .tw{border:1px solid var(--border)}
 body.mgr .bub{background:var(--bg);border:1px solid var(--border);color:var(--text)}body.mgr .bub small{color:var(--text)}
@@ -116,11 +113,6 @@ body.mgr header{min-height:150px;padding:28px 22px 44px;border-radius:0;overflow
 body.mgr header h1{font-size:28px}
 body.mgr main{margin-top:-14px;position:relative;z-index:3}
 body.mgr .card{border-radius:22px;box-shadow:0 8px 22px rgba(16,31,89,.10)}
-body.mgr .tabs{gap:12px}
-body.mgr .tabs button,body.mgr .tabs button.on{display:flex;align-items:center;gap:8px;min-height:66px;padding:8px 10px;margin:0;color:var(--text);font-size:16px;text-align:center;justify-content:flex-start;border-radius:18px;border:1px solid var(--border);background:color-mix(in srgb,var(--t) 9%,#FFFFFF)}
-body.mgr .tabs button.on{border:2px solid var(--t);box-shadow:0 4px 12px rgba(16,31,89,.16)}
-body.mgr .tabs [data-v=day]{--t:var(--purple)}body.mgr .tabs [data-v=dept]{--t:var(--primary)}body.mgr .tabs [data-v=prod]{--t:var(--orange)}body.mgr .tabs [data-v=track]{--t:var(--green)}
-body.mgr .tabs .ic,body.mgr .tabs button.on .ic{flex:none;width:46px;height:46px;padding:9px;margin:0;border-radius:13px;background:var(--t);color:#fff}
 body.mgr select{appearance:none;-webkit-appearance:none;border-radius:18px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23101F59%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20%3E%3Cpath%20d%3D%27m6%209%206%206%206-6%27/%3E%3C/svg%3E") left 14px center/22px no-repeat,var(--white);padding-left:44px}
 body.mgr #mdept{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2040%27%20fill%3D%27none%27%20stroke%3D%27none%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2720%27%20r%3D%2720%27%20fill%3D%27%23D5E0FF%27%20stroke%3D%27none%27/%3E%3Cg%20fill%3D%27%230755D9%27%20stroke%3D%27none%27%3E%3Cpath%20d%3D%27M20%209l11%206-11%206-11-6z%27/%3E%3Cpath%20d%3D%27M9%2020l3-1.600%208%204.400%208-4.400%203%201.600-11%206z%27/%3E%3Cpath%20d%3D%27M9%2025l3-1.600%208%204.400%208-4.400%203%201.600-11%206z%27/%3E%3C/g%3E%3C/svg%3E") right 8px center/42px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23101F59%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20%3E%3Cpath%20d%3D%27m6%209%206%206%206-6%27/%3E%3C/svg%3E") left 14px center/22px no-repeat,var(--white);padding-right:60px;min-height:58px;font-size:19px;box-shadow:0 4px 12px rgba(16,31,89,.08)}
 body.mgr #mtitle:not(:empty){display:inline-block;margin-top:10px;background:var(--bg);border-radius:30px;padding:4px 14px;font-size:15px}
@@ -132,7 +124,6 @@ body.mgr #mshare,body.mgr #mcsv,body.mgr #mpdf,body.mgr #mpcsv,body.mgr #mppdf,b
 body.mgr #mshare{background:linear-gradient(180deg,var(--purple),color-mix(in srgb,var(--purple) 75%,var(--navy)))}
 body.mgr .ic.c-blue,body.mgr .ic.c-green,body.mgr .ic.c-orange{width:54px;height:54px;padding:12px;border-radius:50%;margin-inline-end:12px;vertical-align:middle;color:var(--k);background:color-mix(in srgb,var(--k) 16%,#FFFFFF)}
 body.mgr .c-blue{--k:var(--primary)}body.mgr .c-green{--k:var(--green)}body.mgr .c-orange{--k:var(--orange)}
-body.mgr .tabs button,body.mgr .tabs button.on{font-size:14.5px;white-space:nowrap;gap:6px;padding:8px}body.mgr .tabs .ic{width:40px!important;height:40px!important;padding:8px!important}body.mgr #mrep .row button{font-size:15px;white-space:nowrap;padding:8px 4px}
 body.mgr #send,body.mgr #out{background:linear-gradient(135deg,var(--primary),var(--navy));border-radius:18px;min-height:56px;box-shadow:0 5px 12px rgba(16,31,89,.2)}
 body.mgr #mshare::before{content:'';display:inline-block;width:21px;height:21px;margin-inline-end:8px;vertical-align:-4px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20%3E%3Cpath%20d%3D%27M7%208V3h10v5M7%2017H4v-7a2%202%200%200%201%202-2h12a2%202%200%200%201%202%202v7h-3M7%2014h10v7H7z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20%3E%3Cpath%20d%3D%27M7%208V3h10v5M7%2017H4v-7a2%202%200%200%201%202-2h12a2%202%200%200%201%202%202v7h-3M7%2014h10v7H7z%27/%3E%3C/svg%3E") center/contain no-repeat}
 body.mgr #mcsv::before,body.mgr #mpcsv::before,body.mgr #sumcsv::before{content:'';display:inline-block;width:21px;height:21px;margin-inline-end:8px;vertical-align:-4px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20%3E%3Cpath%20d%3D%27M6%203h9l4%204v14H6zM9%2011l6%206M15%2011l-6%206%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20%3E%3Cpath%20d%3D%27M6%203h9l4%204v14H6zM9%2011l6%206M15%2011l-6%206%27/%3E%3C/svg%3E") center/contain no-repeat}
@@ -157,12 +148,21 @@ body.mgr .fold.closed>:not(b){display:none!important}
 .calbox #calcancel,body.mgr .calbox #calcancel{width:100%;height:42px;margin-top:10px;border-radius:14px;background:#fff;color:#F3263D;border:1px solid #F3263D;font-weight:800}
 .calbox .calhead button:disabled{opacity:.3}
 @media print{#cal{display:none!important}}
+body.mgr .tabs{gap:10px}
+body.mgr .tabs button{margin:0;min-height:56px;background:#EAF2FF;color:#101F59;border:1px solid #D5E0FF;border-radius:16px;font-size:15px;white-space:nowrap;padding:8px}
+body.mgr .tabs button.on{background:#082D83;color:#fff;border-color:#082D83;box-shadow:0 4px 12px rgba(16,31,89,.3)}
+body.mgr #mpcard{--k:#0755D9}body.mgr #sumcard{--k:#08B957}body.mgr .fold:has(.c-orange){--k:#FF861A}
+body.mgr .card.fold{padding:10px;border:1px solid color-mix(in srgb,var(--k) 30%,#fff);border-right:7px solid var(--k)}
+body.mgr .fold>b{display:flex;align-items:center;padding:10px 10px 10px 40px;border-radius:16px;font-size:18px;background:linear-gradient(90deg,color-mix(in srgb,var(--k) 16%,#fff),#fff)}
+body.mgr .fold>b .ic{background:var(--k);color:#fff;box-shadow:0 4px 10px color-mix(in srgb,var(--k) 45%,transparent)}
+body.mgr .fold>b::after{left:16px}
+body.mgr .fold:not(.closed)>b{margin-bottom:8px}
 @media print{body[data-print] #home>*{display:none!important}body[data-print="oprep"] #oprep,body[data-print="mrep"] #mrep,body[data-print="mpcard"] #mpcard,body[data-print="sumcard"] #sumcard{display:block!important;zoom:1!important}
 #mpcard>b,#sumcard>b{display:block!important}
 .tabs,.row{display:none!important}.tw{overflow:visible;border:0}table{font-size:11px}main{max-width:none}#mrep>b{display:block!important}#oprep.hide{display:none}
 header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 36</small> <small id="net"></small></header>
+<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 39</small> <small id="net"></small></header>
 <main>
 <div id="msg"></div>
 <section id="login" class="card hide">
@@ -204,14 +204,14 @@ header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}
     <div class="row"><button id="share">مشاركة</button><button id="csv">Excel</button><button id="pdf">PDF</button></div>
   </div>
   <div id="mrep" class="card hide">
-    <div class="tabs"><button data-v="day" class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="15" height="15" rx="2"/><path d="M7 3v4M14 3v4M3 10h15"/><circle cx="17" cy="17" r="4.5"/><path d="M17 15v2l1.5 1"/></svg>آخر 24 ساعة</button><button data-v="dept"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 12h.1M12 12h.1M15.5 12h.1M8.5 16h.1M12 16h.1M15.5 16h.1"/></svg>حسب القسم</button><button data-v="prod"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-7M12 21V9M19 21V4" stroke-width="3.5"/></svg>الإنتاجية</button><button data-v="track"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4" /></svg>تتبع التشغيلة</button></div>
+    <div class="tabs"><button data-v="day">⏱️ آخر 24 ساعة</button><button data-v="dept">🏭 حسب القسم</button><button data-v="prod">📊 الإنتاجية</button><button data-v="track">🔎 تتبع التشغيلة</button></div>
     <select id="mdept"></select>
     <select id="msub" class="hide"></select>
     <div id="mrange" class="row hide"><label>من<div class="dt" data-cal="mfrom" role="button" tabindex="0"><span></span><input id="mfrom" type="hidden"></div></label><label>إلى<div class="dt" data-cal="mto" role="button" tabindex="0"><span></span><input id="mto" type="hidden"></div></label></div>
     <div id="mtrack" class="hide"><input id="mbatch" dir="ltr" autocomplete="off" enterkeyhint="search" placeholder="Batch number"><div id="mbatch-s" class="sug"></div><button id="mfind">بحث</button></div>
     <b id="mtitle"></b>
     <div id="mtable" class="tw"></div>
-    <div class="row"><button id="mshare">مشاركة</button><button id="mcsv">Excel</button><button id="mpdf">PDF</button></div>
+    <div id="mbtns" class="row"><button id="mshare">مشاركة</button><button id="mcsv">Excel</button><button id="mpdf">PDF</button></div>
   </div>
   <div id="mpcard" class="card hide fold closed"><b><svg class="ic c-blue" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M6 20c0-4 2.6-6 6-6s6 2 6 6M5 8.5a2 2 0 1 0 .1 0M19 8.5a2 2 0 1 0 .1 0M2 17c0-2.5 1.5-4 3.5-4M22 17c0-2.5-1.5-4-3.5-4"/></svg>تقرير توزيع العمالة</b>
     <div class="row mpr"><div class="dt" data-cal="mpdate" role="button" tabindex="0"><span></span><input id="mpdate" type="hidden"></div>
@@ -255,11 +255,11 @@ const fail = e => say('خطأ: ' + (e.code === '23505' ? 'هذه التشغيل�
 const STYLE = {SOLID_PREP:['#7c3aed',null], SOLID_COMPRESSION:['#2563eb','قرص'], SOLID_COATING:['#db2777',null],
   SOLID_BLISTER:['#0891b2','شريط'], SOLID_COUNTER:['#059669','jar'], SOLID_PACK:['#a16207','box'],
   STERILE_PREP:['#be123c','Liter'], STERILE_FILL:['#0f766e','Vial'], STERILE_VISUAL:['#78350f','Vial'],
-  STERILE_PACK:['#9d174d','Vial'], SHARED_PRINTING:['#334155','box'], SHARED_LABELING:['#4d7c0f','Vial'], SHARED_PAMPHLET:['#c026d3','نشرة']};
+  STERILE_PACK:['#9d174d','Vial'], SHARED_PRINTING:['#334155','box'], SHARED_LABELING:['#4d7c0f','Vial'], SHARED_PAMPHLET:['#c026d3','نشرة'], SHARED_WAREHOUSE:['#166534','Vial']};
 const PACKS = ['SOLID_PACK', 'STERILE_PACK'];
 const ACTIVE = Object.keys(STYLE), COUNT_ONLY = ['SOLID_PREP', 'SOLID_COATING', 'STERILE_PREP'];
 const UNITS = {SOLID_PACK:['box', 'شريط'], STERILE_FILL:['Vial', 'Ampoule'], STERILE_VISUAL:['Vial', 'Ampoule'],
-  STERILE_PACK:['Vial', 'Ampoule'], SHARED_LABELING:['Vial', 'jar']};
+  STERILE_PACK:['Vial', 'Ampoule'], SHARED_LABELING:['Vial', 'jar'], SHARED_WAREHOUSE:['Vial', 'Ampoule', 'شريط']};
 const REJECTS = ['STERILE_VISUAL', 'SOLID_BLISTER'], WORKERS = {}; // عدد العاملين في تقرير توزيع العمالة فقط
 const TECH = {SOLID_PACK:'المشرف المسؤول', STERILE_PACK:'المشرف المسؤول', SHARED_PRINTING:'المشرف المسؤول', SHARED_LABELING:'المشرف المسؤول', SHARED_PAMPHLET:'المشرف المسؤول', STERILE_VISUAL:'المشرف المسؤول'};
 const myCode = () => ctx?.subs.find(x => x.id === ctx.sub_department_id)?.code;
@@ -315,7 +315,7 @@ const monthName = (d, o) => new Date(d + 'T12:00').toLocaleDateString('en-GB', o
 function drawPicker() {
   const {id, day, h, m} = pick;
   const btn = (text, on, ok, click) => el('button', text, {type:'button', className:on ? 'on' : '', disabled:!ok, onclick:() => { click(); drawPicker(); }});
-  $('ptitle').textContent = id === 'start' ? 'اختر تاريخ البداية' : 'اختر تاريخ النهاية';
+  $('ptitle').textContent = id === 'start' ? 'اختر تاريخ البداية' : isWH() ? 'اختر تاريخ التسليم' : 'اختر تاريخ النهاية';
   const days = [0, 1, 2].map(n => localStr(Date.now() - n * 864e5).slice(0,10));
   $('pdays').replaceChildren(...days.map((d, i) => btn(`${['اليوم', 'أمس', 'أول أمس'][i]}\n${monthName(d, {day:'2-digit', month:'short'})}`, d === day, dayOk(d), () => { pick.day = d; })));
   $('phalf').replaceChildren(...[[0, 'ص'], [12, 'م']].map(([v, t]) => btn(t, v === (h >= 12 ? 12 : 0), true, () => { pick.h = h % 12 + v; })));
@@ -346,7 +346,7 @@ const REQUIRED = [['serve','اختر القسم التابعة له التشغي
   ['batch','اكتب رقم التشغيلة'], ['start','اختر وقت البداية'], ['end','اختر وقت النهاية'], ['qty','اكتب الكمية'],
   ['rej','اكتب عدد التوالف (أو 0)'], ['workers','اكتب عدد العاملين'], ['tech','اكتب اسم الفني أو المشرف']];
 const boxOf = id => id === 'start' ? $('sfield') : id === 'end' ? $('ebox') : $(id).closest('label');
-const visible = id => { const hidden = {serve:'sbox', machine:'mbox', end:'ebox', qty:'qbox', rej:'rbox', workers:'wbox'}[id]; return !hidden || !$(hidden).classList.contains('hide'); };
+const visible = id => { const hidden = {serve:'sbox', machine:'mbox', start:'sfield', tech:'techbox', end:'ebox', qty:'qbox', rej:'rbox', workers:'wbox'}[id]; return !hidden || !$(hidden).classList.contains('hide'); };
 const emptyBefore = id => REQUIRED.slice(0, id ? REQUIRED.findIndex(r => r[0] === id) : REQUIRED.length).filter(([f]) => visible(f) && !$(f).value.trim());
 const clearFlag = id => boxOf(id)?.removeAttribute('data-err');
 function flag(list) {
@@ -394,9 +394,10 @@ function checkTime(v, label) {
   if (t > Date.now() + 6e4) throw new Error(label + ': هذا التوقيت لم يأت بعد');
   if (t < Date.now() - 2 * 864e5) throw new Error(label + ': لا يمكن أن يكون أقدم من 48 ساعة');
 }
+const isWH = () => myCode() === 'SHARED_WAREHOUSE';
 function qlabel() {
   const code = myCode(), unit = UNITS[code] ? $('usel').value : style(code)[1];
-  $('qlabel').textContent = !finished ? `إجمالي ما تم إنجازه من التشغيلة (${unit})` : PACKS.includes(code) ? `العدد النهائي للتشغيلة (${unit})` : `كمية التشغيلة (${unit})`;
+  $('qlabel').textContent = isWH() ? `عدد التشغيلة (${unit})` : !finished ? `إجمالي ما تم إنجازه من التشغيلة (${unit})` : PACKS.includes(code) ? `العدد النهائي للتشغيلة (${unit})` : `كمية التشغيلة (${unit})`;
 }
 // عند انتهاء تشغيلة سبق تسجيلها قيد التنفيذ، تُحسب للوردية الأخيرة الكمية المتبقية فقط
 const net = (x, all) => Math.max(0, +(x.produced_qty || 0) - Math.max(0, ...all
@@ -423,7 +424,7 @@ function checkContinue() {
   const h = historyOf(), box = $('contbox'), done = h.some(x => x.is_finished);
   if (cont) { $('start').value = ''; cont = null; }
   box.classList.toggle('hide', !h.length);
-  if (done) box.textContent = '⚠️ هذه التشغيلة مسجلة كمنتهية';
+  if (done) box.textContent = isWH() ? '⚠️ تم تسليم هذه التشغيلة من قبل' : '⚠️ هذه التشغيلة مسجلة كمنتهية';
   else if (h.length) {
     const start = h.map(x => x.started_at).filter(Boolean).sort()[0], last = h[h.length - 1];
     cont = {qty:Math.max(0, ...h.map(x => +(x.produced_qty || 0)))};
@@ -434,6 +435,17 @@ function checkContinue() {
     clearFlag('start'); qlabel();
   }
   paint();
+  if (isWH()) autoUnit();
+}
+// وحدة المخازن تؤخذ من آخر مرحلة سابقة لنفس التشغيلة
+async function autoUnit() {
+  const name = $('product').value.trim(), batch = $('batch').value.trim().toUpperCase();
+  $('usel').disabled = false;
+  if (!name || !batch) return;
+  try {
+    const unit = await get(db.rpc('batch_unit', {p_product:name, p_batch:batch}));
+    if (unit && batch === $('batch').value.trim().toUpperCase()) { $('usel').value = unit; $('usel').disabled = true; qlabel(); } // الوحدة مقفلة لتطابق المرحلة السابقة
+  } catch {}
 }
 for (const id of ['product', 'batch']) { $(id).addEventListener('input', checkContinue); $(id).addEventListener('change', checkContinue); }
 function status(done) {
@@ -466,6 +478,15 @@ async function home(user) {
   const shared = !!code?.startsWith('SHARED');
   $('serve').replaceChildren(new Option('اختر القسم…', ''), ...ctx.depts.filter(d => d.code !== 'SHARED').map(d => new Option(d.code === 'SOLID' ? 'Solid' : 'Sterile', d.id)));
   $('sbox').classList.toggle('hide', !shared);
+  const wh = code === 'SHARED_WAREHOUSE';
+  document.querySelector('#entry .seg').classList.toggle('hide', wh);
+  $('sfield').classList.toggle('hide', wh);
+  if (wh) {
+    document.querySelector('#ebox>label').textContent = '📦 تاريخ ووقت التسليم';
+    $('tlabel').textContent = 'المسؤول عن التسليم';
+    REQUIRED.find(r => r[0] === 'end')[1] = 'اختر تاريخ ووقت التسليم';
+    REQUIRED.find(r => r[0] === 'tech')[1] = 'اكتب اسم المسؤول عن التسليم';
+  }
   qlabel();
   await lists();
   mpSetup().catch(() => {});
@@ -539,6 +560,7 @@ setInterval(() => { if (me && (pending || queue().some(q => q.uid === me.id) || 
 
 $('add').onclick = async () => { try {
   checkContinue();
+  if (isWH()) $('start').value = $('end').value;
   const missing = emptyBefore();
   if (missing.length) { flag(missing); return boxOf(missing[0][0]).scrollIntoView({behavior:'smooth', block:'center'}); }
   const s = ctx.subs.find(x => x.id === ctx.sub_department_id), code = s.code;
@@ -552,7 +574,7 @@ $('add').onclick = async () => { try {
   if (!served) throw new Error('اختر القسم الذي تتبعه التشغيلة');
   if (machines(s).length && !$('machine').value) throw new Error('اختر رقم الماكينة');
   const past = historyOf();
-  if (past.some(x => x.is_finished)) throw new Error('هذه التشغيلة مسجلة كمنتهية');
+  if (past.some(x => x.is_finished)) throw new Error(isWH() ? 'تم تسليم هذه التشغيلة من قبل' : 'هذه التشغيلة مسجلة كمنتهية');
   if (cont && unit && +$('qty').value < cont.qty) throw new Error(`اكتب الإجمالي شاملًا ما سبق (${cont.qty} على الأقل)`);
   if (!cont) checkTime(start, 'البداية'); if (end) checkTime(end, 'النهاية');
   if (end && end < start) throw new Error('وقت النهاية قبل البداية');
@@ -567,7 +589,7 @@ $('add').onclick = async () => { try {
       is_finished:finished, produced_qty:unit ? +$('qty').value : null, unit, performed_by:tech,
       rejected_qty:finished && REJECTS.includes(code) ? +$('rej').value : null, workers_count:WORKERS[code] ? +$('workers').value : null}}]);
   keep('tech-' + me.id, [...new Set([tech, ...load('tech-' + me.id, [])])]);
-  ['product','batch','start','end','qty','rej','workers'].forEach(i => $(i).value = ''); cont = null; $('contbox').classList.add('hide'); status(true); paint(); REQUIRED.forEach(([f]) => clearFlag(f)); ['product','batch','tech'].forEach(f => $(f + '-s').replaceChildren()); await lists();
+  ['product','batch','start','end','qty','rej','workers'].forEach(i => $(i).value = ''); cont = null; $('contbox').classList.add('hide'); status(true); $('usel').disabled = false; paint(); REQUIRED.forEach(([f]) => clearFlag(f)); ['product','batch','tech'].forEach(f => $(f + '-s').replaceChildren()); await lists();
   navigator.vibrate?.(80); showQueue(); await sync();
   if (!queue().some(q => q.uid === me.id)) say('✓ تم إرسال التقرير');
   await report();
@@ -627,7 +649,7 @@ $('pdf').onclick = () => printOnly('oprep');
 $('mppdf').onclick = () => printOnly('mpcard');
 $('sumpdf').onclick = () => printOnly('sumcard');
 
-let view = 'day', current = {cols:[], rows:[]};
+let view = '', current = {cols:[], rows:[]};
 const TITLE = {day:'العمليات خلال آخر 24 ساعة', dept:'التشغيلات المكتملة', track:'مراحل التشغيلة', prod:'الإنتاجية لكل وردية: آخر 7 أيام (المكتملة وقيد التنفيذ)'};
 const visibleSubs = () => ctx.subs.filter(s => (s.department_id === $('mdept').value || s.code.startsWith('SHARED')) && ACTIVE.includes(s.code)).sort((a, b) => ACTIVE.indexOf(a.code) - ACTIVE.indexOf(b.code));
 const fillSubs = () => $('msub').replaceChildren(new Option('كل الأقسام', ''), ...visibleSubs().map(x => new Option(x.name, x.id)));
@@ -641,7 +663,28 @@ function rangeDefaults() {
 }
 $('mdept').onchange = () => { fillSubs(); manager().catch(fail); };
 const duration = (a, b) => { if (!a || !b) return '—'; const m = Math.round((new Date(b) - new Date(a)) / 6e4); return `${Math.floor(m / 60)}h ${pad(m % 60)}m`; };
+function showParts() {
+  const off = !view;
+  for (const id of ['mtitle', 'mtable', 'mbtns']) $(id).classList.toggle('hide', off);
+  $('msub').classList.toggle('hide', view !== 'dept'); $('mrange').classList.toggle('hide', view !== 'dept');
+  $('mtrack').classList.toggle('hide', view !== 'track');
+  $('mdept').classList.toggle('hide', off || view === 'track' || !['admin', 'production_manager'].includes(ctx.role));
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x.dataset.v === view));
+}
+// التوالف الفعلية: كمية التعبئة أو الشرائط ناقص المسلَّم للمخازن (بالوحدة نفسها)
+function actualWaste(x, all) {
+  const code = r => ctx.subs.find(s => s.id === r.shift_reports.sub_department_id)?.code;
+  if (code(x) !== 'SHARED_WAREHOUSE') return '—';
+  const src = merged(all.filter(r => r.batch_id === x.batch_id && ['STERILE_FILL', 'SOLID_BLISTER'].includes(code(r))))
+    .find(r => r.is_finished && r.unit === x.unit);
+  if (!src) return '—';
+  const diff = +src.produced_qty - +x.produced_qty;
+  if (diff < 0) return `⚠️ التسليم أكبر بـ ${(-diff).toLocaleString('en')} ${x.unit}`;
+  return `${diff.toLocaleString('en')} ${x.unit}`;
+}
 async function manager() {
+  showParts();
+  if (!view) return;
   const v = view, sub = $('msub').value, since = h => new Date(Date.now() - h * 36e5).toISOString();
   const number = $('mbatch').value.trim().toUpperCase(), from = $('mfrom').value, to = $('mto').value;
   const stale2 = () => v !== view || sub !== $('msub').value || (v === 'track' && number !== $('mbatch').value.trim().toUpperCase()) || (v === 'dept' && (from !== $('mfrom').value || to !== $('mto').value));
@@ -673,11 +716,11 @@ async function manager() {
     current = {cols:['القسم الفرعي','الماكينة','التاريخ','الوردية','إجمالي الوردية'], rows:Object.values(groups)
       .sort((a, b) => b.r.production_date.localeCompare(a.r.production_date) || a.r.shift_code.localeCompare(b.r.shift_code) || order.indexOf(a.s.id) - order.indexOf(b.s.id) || a.machine.localeCompare(b.machine))
       .map(g => ({color:style(g.s.code)[0], cells:[g.s.name, g.machine, g.r.production_date, g.r.shift_code === 'morning' ? 'صباحية' : 'مسائية', g.count ? `${g.total} تشغيلة مكتملة` : `${g.total.toLocaleString('en')} ${g.unit}`]}))};
-  } else current = {cols:['القسم','رقم الماكينة','Product Name','Batch number','Start','End','إجمالي الوقت','الكمية','التوالف','الفني / المشرف'], rows:list.map(x => {
+  } else current = {cols:['القسم','رقم الماكينة','Product Name','Batch number','Start','End','إجمالي الوقت','الكمية','التوالف','التوالف الفعلية','الفني / المشرف'], rows:list.map(x => {
     const s = subOf(x);
     return {color:style(s.code)[0], cells:[s.name, machineName(s.id, x.machine_id) || '—', x.batches.products.name, x.batches.batch_no, when(x.started_at),
       x.is_finished ? when(x.ended_at) : 'قيد التنفيذ', duration(x.started_at, x.ended_at), x.produced_qty === null ? '—' : `${(+x.produced_qty).toLocaleString('en')} ${x.unit}`,
-      x.rejected_qty === null ? '—' : String(+x.rejected_qty), x.performed_by || '—']};
+      x.rejected_qty === null ? '—' : String(+x.rejected_qty), actualWaste(x, all), x.performed_by || '—']};
   })};
   $('mtitle').textContent = TITLE[v] + ` · ${current.rows.length}`;
   if (v === 'dept') $('mtitle').textContent += ` · من ${from} إلى ${to}`;
@@ -695,11 +738,9 @@ async function manager() {
   $('mtable').replaceChildren(table);
 }
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
-  view = b.dataset.v;
-  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
-  $('msub').classList.toggle('hide', view !== 'dept'); $('mrange').classList.toggle('hide', view !== 'dept');
-  $('mtrack').classList.toggle('hide', view !== 'track');
-  $('mdept').classList.toggle('hide', view === 'track' || !['admin', 'production_manager'].includes(ctx.role));
+  view = view === b.dataset.v ? '' : b.dataset.v;
+  showParts();
+  if (!view) return;
   if (view === 'dept') rangeDefaults();
   $('mtable').replaceChildren(el('p', 'جارٍ التحميل…'));
   manager().catch(fail);
@@ -966,7 +1007,7 @@ async function hash(pass, salt) {
   const bits = await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:enc(salt), iterations:200000}, key, 256);
   return btoa(String.fromCharCode(...new Uint8Array(bits)));
 }
-const ALIAS = {stp:'sterile-prep', stf:'filling', stv:'visual', stk:'sterile-pack', stm:'sterile-manager', lab:'labeling', prt:'printing', pam:'pamphlet'};
+const ALIAS = {stp:'sterile-prep', stf:'filling', stv:'visual', stk:'sterile-pack', stm:'sterile-manager', lab:'labeling', prt:'printing', pam:'pamphlet', whs:'warehouse'};
 $('eye').onclick = () => { $('pass').type = $('pass').type === 'password' ? 'text' : 'password'; };
 $('go').onclick = async () => { try {
   const c = $('code').value.trim().toLowerCase(), email = c.includes('@') ? c : (ALIAS[c] || c) + '@pharma.example.com', pass = $('pass').value;
