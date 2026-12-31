@@ -94,7 +94,7 @@ body.op #entry{zoom:.9}body.op #queue,body.op #total{zoom:1.02}body.op #home>.ca
 .tabs,.row{display:none!important}.tw{overflow:visible;border:0}table{font-size:11px}main{max-width:none}#mrep>b{display:block!important}#oprep.hide{display:none}
 header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 31</small> <small id="net"></small></header>
+<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 32</small> <small id="net"></small></header>
 <main>
 <div id="msg"></div>
 <section id="login" class="card hide">
@@ -106,7 +106,8 @@ header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}
   <div id="mpentry" class="card hide"><b>👥 عمالة الوردية (مرة واحدة في بدايتها)</b>
     <div id="mpstate"></div>
     <div class="row"><label>حضور<input id="mp1" type="number" inputmode="numeric" enterkeyhint="next" min="0"></label><label>غياب<input id="mp2" type="number" inputmode="numeric" enterkeyhint="next" min="0"></label><label>إجازة<input id="mp3" type="number" inputmode="numeric" enterkeyhint="next" min="0"></label></div>
-    <label>العمالة اليومية الحاضرة<input id="mp4" type="number" inputmode="numeric" enterkeyhint="done" min="0"></label>
+    <label>العمالة اليومية الحاضرة<input id="mp4" type="number" inputmode="numeric" enterkeyhint="next" min="0"></label>
+    <label>عدد عمالة المكتب<input id="mp5" type="number" inputmode="numeric" enterkeyhint="done" min="0"></label>
     <button id="mpsave">حفظ العمالة</button>
   </div>
   <button id="mpedit" type="button" class="hide">✏️ تصحيح عمالة الوردية</button>
@@ -740,7 +741,7 @@ async function mpSetup() {
   let row = mpMine(now);
   if (!row) try { [row] = await get(db.from('manpower').select('*').match({sub_department_id:ctx.sub_department_id, work_date:now.production_date, shift_code:now.shift_code})); if (row) keep(key, row); }
     catch { row = load(key, null); }
-  ['present', 'absent', 'on_leave', 'daily'].forEach((f, i) => $('mp' + (i + 1)).value = row ? row[f] : '');
+  ['present', 'absent', 'on_leave', 'daily', 'office'].forEach((f, i) => $('mp' + (i + 1)).value = row ? row[f] ?? 0 : '');
   $('mpstate').textContent = row ? (mpMine(now) ? '⏳ محفوظة على الهاتف وبانتظار الإنترنت' : '✓ سُجلت عمالة هذه الوردية (التصحيح خلال نصف ساعة)') : 'لم تُسجل عمالة هذه الوردية بعد';
   $('mpsave').textContent = row ? 'تعديل العمالة' : 'حفظ العمالة';
   mpTimeKey = `mpt-${me.id}-${now.production_date}-${now.shift_code}`;
@@ -750,11 +751,11 @@ async function mpSetup() {
   $('mpedit').classList.toggle('hide', !row || mpOpen || mpExpired());
 }
 $('mpsave').onclick = async () => { try {
-  const v = [1, 2, 3, 4].map(i => $('mp' + i).value);
-  if (v.some(x => x === '' || !Number.isInteger(+x) || +x < 0)) throw new Error('اكتب الأعداد الأربعة أولًا (أو 0)');
-  const now = shiftAt(Date.now()), [present, absent, on_leave, daily] = v.map(Number);
+  const v = [1, 2, 3, 4, 5].map(i => $('mp' + i).value);
+  if (v.some(x => x === '' || !Number.isInteger(+x) || +x < 0)) throw new Error('اكتب الأعداد الخمسة أولًا (أو 0)');
+  const now = shiftAt(Date.now()), [present, absent, on_leave, daily, office] = v.map(Number);
   if (mpExpired()) { mpOpen = false; await mpSetup(); throw new Error('انتهت مهلة تعديل العمالة (نصف ساعة)'); }
-  const row = {sub_department_id:ctx.sub_department_id, work_date:now.production_date, shift_code:now.shift_code, present, absent, on_leave, daily};
+  const row = {sub_department_id:ctx.sub_department_id, work_date:now.production_date, shift_code:now.shift_code, present, absent, on_leave, daily, office};
   keep(`mp-${me.id}-${now.production_date}-${now.shift_code}`, row);
   keep('mpq', [...mpQueue().filter(q => !(q.uid === me.id && q.row.work_date === row.work_date && q.row.shift_code === row.shift_code)), {uid:me.id, row}]);
   mpOpen = false; await mpSetup(); say(mpMine(now) ? 'حُفظت على الهاتف وستُرفع عند توفر الإنترنت' : '✓ تم حفظ العمالة');
@@ -774,16 +775,16 @@ async function mpReport() {
   const shared = ctx.depts.find(d => d.code === 'SHARED')?.id;
   const subs = ctx.subs.filter(s => ACTIVE.includes(s.code) && (ctx.role !== 'department_manager' || s.department_id === ctx.department_id || s.department_id === shared))
     .sort((a, b) => ACTIVE.indexOf(a.code) - ACTIVE.indexOf(b.code));
-  const fields = ['present', 'absent', 'on_leave', 'daily'], total = [0, 0, 0, 0];
+  const fields = ['present', 'absent', 'on_leave', 'daily', 'office'], total = [0, 0, 0, 0, 0];
   const lines = subs.map(s => {
     const row = data.find(x => x.sub_department_id === s.id);
-    fields.forEach((f, i) => total[i] += row ? row[f] : 0);
-    return {color:style(s.code)[0], cells:[s.code === 'STERILE_FILL' ? 'Washing and Sterile Filling' : s.name, ...fields.map(f => row ? String(row[f]) : '—')]};
+    fields.forEach((f, i) => total[i] += row ? row[f] ?? 0 : 0);
+    return {color:style(s.code)[0], cells:[s.code === 'STERILE_FILL' ? 'Washing and Sterile Filling' : s.name, ...fields.map(f => row ? String(row[f] ?? 0) : '—')]};
   });
-  mpGrid = [['القسم', 'حضور', 'غياب', 'إجازة', 'العمالة اليومية'], ...lines.map(l => l.cells), ['الإجمالي', ...total.map(String)]];
+  mpGrid = [['القسم', 'حضور', 'غياب', 'إجازة', 'العمالة اليومية', 'عمالة المكتب'], ...lines.map(l => l.cells), ['الإجمالي', ...total.map(String)]];
   const tr = (cells, tag = 'td') => { const r = el('tr'); r.append(...cells.map(c => el(tag, c))); return r; };
   const h1 = el('tr'), table = el('table');
-  h1.append(el('th', 'القسم', {rowSpan:2}), el('th', 'الموظفين', {colSpan:3}), el('th', 'عدد العمالة اليومية', {rowSpan:2}));
+  h1.append(el('th', 'القسم', {rowSpan:2}), el('th', 'الموظفين', {colSpan:3}), el('th', 'عدد العمالة اليومية', {rowSpan:2}), el('th', 'عدد عمالة المكتب', {rowSpan:2}));
   table.append(h1, tr(['حضور', 'غياب', 'إجازة'], 'th'));
   for (const l of lines) { const r = tr(l.cells); r.style.setProperty('--c', l.color); table.append(r); }
   const last = tr(['الإجمالي', ...total.map(String)]); last.className = 'sum'; table.append(last);
@@ -805,7 +806,7 @@ document.addEventListener('keydown', e => {
   if (id === 'pmm') return click('pok');
   if (id === 'text') return click('send');
   if (id === 'mbatch') return click('mfind');
-  if (/^mp[1-4]$/.test(id)) { const next = [1, 2, 3, 4].find(i => $('mp' + i).value === ''); return next ? focus('mp' + next) : click('mpsave'); }
+  if (/^mp[1-5]$/.test(id)) { const next = [1, 2, 3, 4, 5].find(i => $('mp' + i).value === ''); return next ? focus('mp' + next) : click('mpsave'); }
   if (e.target.closest?.('#entry') && e.target.tagName === 'INPUT') {
     const miss = emptyBefore();
     if (!miss.length) return click('add');
