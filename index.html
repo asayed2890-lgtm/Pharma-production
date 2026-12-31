@@ -108,12 +108,6 @@ body.mgr .tabs button{background:var(--white);color:var(--text);border:1px solid
 body.mgr .tabs button.on{background:var(--primary);color:var(--white);border-color:var(--primary)}
 body.mgr .sug button{background:var(--white);color:var(--text);border:1px solid var(--border)}
 body.mgr .tw{border:1px solid var(--border)}
-body.mgr th{background:var(--navy);color:var(--white)}
-body.mgr td{background:var(--white);color:var(--text);border-bottom:1px solid var(--border)}
-body.mgr td:first-child{background:var(--c);color:var(--white)}
-body.mgr #mptable th,body.mgr #mptable td{border:1px solid var(--border)}
-body.mgr #mptable tr.sum td{background:var(--navy);color:var(--white)}
-body.mgr .wait{background:var(--orange);color:var(--white)}
 body.mgr .bub{background:var(--bg);border:1px solid var(--border);color:var(--text)}body.mgr .bub small{color:var(--text)}
 body.mgr .bub button.del{background:var(--white);color:var(--red);border:1px solid var(--red)}
 body.mgr #msg{background:var(--navy)}
@@ -145,12 +139,30 @@ body.mgr #mcsv::before,body.mgr #mpcsv::before,body.mgr #sumcsv::before{content:
 body.mgr #mpdf::before,body.mgr #mppdf::before,body.mgr #sumpdf::before{content:'';display:inline-block;width:21px;height:21px;margin-inline-end:8px;vertical-align:-4px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20%3E%3Cpath%20d%3D%27M6%203h9l4%204v14H6zM9%2012h7M9%2016h5%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20%3E%3Cpath%20d%3D%27M6%203h9l4%204v14H6zM9%2012h7M9%2016h5%27/%3E%3C/svg%3E") center/contain no-repeat}
 body.mgr #send::before{content:'';display:inline-block;width:21px;height:21px;margin-inline-end:8px;vertical-align:-4px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20%3E%3Cpath%20d%3D%27M21%203%203%2010l7%203%203%207zM10%2013l5-4%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20%3E%3Cpath%20d%3D%27M21%203%203%2010l7%203%203%207zM10%2013l5-4%27/%3E%3C/svg%3E") center/contain no-repeat}
 body.mgr #out::before{content:'';display:inline-block;width:21px;height:21px;margin-inline-end:8px;vertical-align:-4px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20%3E%3Cpath%20d%3D%27M20%2011a8%208%200%200%200-14-4M4%2013a8%208%200%200%200%2014%204M6%203v4h4M18%2021v-4h-4%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20%3E%3Cpath%20d%3D%27M20%2011a8%208%200%200%200-14-4M4%2013a8%208%200%200%200%2014%204M6%203v4h4M18%2021v-4h-4%27/%3E%3C/svg%3E") center/contain no-repeat}
+body.mgr .fold>b{display:block;cursor:pointer;position:relative;padding-left:34px}
+body.mgr .fold>b::after{content:'';position:absolute;left:8px;top:50%;width:10px;height:10px;border:solid var(--text);border-width:0 2.5px 2.5px 0;transform:translateY(-30%) rotate(-135deg)}
+body.mgr .fold.closed>b::after{transform:translateY(-70%) rotate(45deg)}
+body.mgr .fold.closed>:not(b){display:none!important}
+.mpr{align-items:stretch}.mpr>.dt{flex:1}.mpr>select{flex:1.3;min-width:0}
+.dt[data-cal]{cursor:pointer}.dt[data-cal] span{direction:ltr;font-size:16px;white-space:nowrap}
+#cal{position:fixed;inset:0;background:#101F5999;z-index:8;display:flex;align-items:center;justify-content:center;padding:18px}
+.calbox{background:#fff;border-radius:20px;padding:12px;width:100%;max-width:310px;font-family:Arial,sans-serif;color:#101F59}
+.calhead{display:flex;align-items:center;justify-content:space-between;font-size:19px;margin-bottom:8px}
+.calbox button,body.mgr .calbox button{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}
+.calbox .calhead button,body.mgr .calbox .calhead button{width:40px;height:40px;border-radius:12px;background:#EAF2FF;color:#0755D9;font-size:15px}
+#calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}#calgrid small{font-size:11px;font-weight:700}
+.calbox #calgrid button,body.mgr .calbox #calgrid button{height:36px;border-radius:10px;background:#EAF2FF;color:#101F59;font:800 17px Arial,sans-serif}
+.calbox #calgrid button.fri,body.mgr .calbox #calgrid button.fri{color:#F3263D}
+.calbox #calgrid button.on,body.mgr .calbox #calgrid button.on{background:#0755D9;color:#fff}.calbox #calgrid button:disabled{opacity:.3}
+.calbox #calcancel,body.mgr .calbox #calcancel{width:100%;height:42px;margin-top:10px;border-radius:14px;background:#fff;color:#F3263D;border:1px solid #F3263D;font-weight:800}
+.calbox .calhead button:disabled{opacity:.3}
+@media print{#cal{display:none!important}}
 @media print{body[data-print] #home>*{display:none!important}body[data-print="oprep"] #oprep,body[data-print="mrep"] #mrep,body[data-print="mpcard"] #mpcard,body[data-print="sumcard"] #sumcard{display:block!important;zoom:1!important}
 #mpcard>b,#sumcard>b{display:block!important}
 .tabs,.row{display:none!important}.tw{overflow:visible;border:0}table{font-size:11px}main{max-width:none}#mrep>b{display:block!important}#oprep.hide{display:none}
 header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 34</small> <small id="net"></small></header>
+<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 36</small> <small id="net"></small></header>
 <main>
 <div id="msg"></div>
 <section id="login" class="card hide">
@@ -195,27 +207,31 @@ header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}
     <div class="tabs"><button data-v="day" class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="15" height="15" rx="2"/><path d="M7 3v4M14 3v4M3 10h15"/><circle cx="17" cy="17" r="4.5"/><path d="M17 15v2l1.5 1"/></svg>آخر 24 ساعة</button><button data-v="dept"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 12h.1M12 12h.1M15.5 12h.1M8.5 16h.1M12 16h.1M15.5 16h.1"/></svg>حسب القسم</button><button data-v="prod"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-7M12 21V9M19 21V4" stroke-width="3.5"/></svg>الإنتاجية</button><button data-v="track"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4" /></svg>تتبع التشغيلة</button></div>
     <select id="mdept"></select>
     <select id="msub" class="hide"></select>
-    <div id="mrange" class="row hide"><label>من<div class="dt"><span></span><input id="mfrom" type="date"></div></label><label>إلى<div class="dt"><span></span><input id="mto" type="date"></div></label></div>
+    <div id="mrange" class="row hide"><label>من<div class="dt" data-cal="mfrom" role="button" tabindex="0"><span></span><input id="mfrom" type="hidden"></div></label><label>إلى<div class="dt" data-cal="mto" role="button" tabindex="0"><span></span><input id="mto" type="hidden"></div></label></div>
     <div id="mtrack" class="hide"><input id="mbatch" dir="ltr" autocomplete="off" enterkeyhint="search" placeholder="Batch number"><div id="mbatch-s" class="sug"></div><button id="mfind">بحث</button></div>
     <b id="mtitle"></b>
     <div id="mtable" class="tw"></div>
     <div class="row"><button id="mshare">مشاركة</button><button id="mcsv">Excel</button><button id="mpdf">PDF</button></div>
   </div>
-  <div id="mpcard" class="card hide"><b><svg class="ic c-blue" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M6 20c0-4 2.6-6 6-6s6 2 6 6M5 8.5a2 2 0 1 0 .1 0M19 8.5a2 2 0 1 0 .1 0M2 17c0-2.5 1.5-4 3.5-4M22 17c0-2.5-1.5-4-3.5-4"/></svg>تقرير توزيع العمالة</b>
-    <input id="mpdate" type="date">
-    <select id="mpshift"><option value="">اختر الوردية…</option><option value="morning">الوردية الصباحية</option><option value="evening">الوردية المسائية</option></select>
+  <div id="mpcard" class="card hide fold closed"><b><svg class="ic c-blue" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M6 20c0-4 2.6-6 6-6s6 2 6 6M5 8.5a2 2 0 1 0 .1 0M19 8.5a2 2 0 1 0 .1 0M2 17c0-2.5 1.5-4 3.5-4M22 17c0-2.5-1.5-4-3.5-4"/></svg>تقرير توزيع العمالة</b>
+    <div class="row mpr"><div class="dt" data-cal="mpdate" role="button" tabindex="0"><span></span><input id="mpdate" type="hidden"></div>
+    <select id="mpshift"><option value="">اختر الوردية…</option><option value="morning">الوردية الصباحية</option><option value="evening">الوردية المسائية</option></select></div>
     <div id="mptitle"></div><div id="mptable" class="tw hide"></div>
     <div class="row"><button id="mpcsv" class="hide">Excel</button><button id="mppdf" class="hide">PDF</button></div>
   </div>
-  <div id="sumcard" class="card"><b><svg class="ic c-green" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>ملخص التشغيلات المكتملة</b>
+  <div id="sumcard" class="card fold closed"><b><svg class="ic c-green" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>ملخص التشغيلات المكتملة</b>
     <select id="period"><option value="">اختر الملخص…</option><option value="week">ملخص أسبوعي</option><option value="month">ملخص شهري</option><option value="year">ملخص سنوي</option></select>
     <div id="sumtitle"></div><div id="sumtable" class="tw hide"></div><div class="row"><button id="sumcsv" class="hide">Excel</button><button id="sumpdf" class="hide">PDF</button></div>
   </div>
-  <div class="card"><b><svg class="ic c-orange" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>الرسائل</b><select id="room"></select><div id="chat"></div>
+  <div class="card fold closed"><b><svg class="ic c-orange" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>الرسائل</b><select id="room"></select><div id="chat"></div>
     <div class="row"><input id="text" maxlength="1000" placeholder="اكتب رسالة"><button id="send">إرسال</button></div></div>
   <button id="out">تسجيل الخروج</button>
 </section>
 </main>
+<div id="cal" class="hide"><div class="calbox">
+  <div class="calhead"><button type="button" id="calprev">▶</button><b id="calmonth"></b><button type="button" id="calnext">◀</button></div>
+  <div id="calgrid"></div><button type="button" id="calcancel">إلغاء</button>
+</div></div>
 <div id="sheet" class="hide"><div class="panel">
   <div id="ptitle"></div>
   <div id="pdays" class="pdays" dir="rtl"></div>
@@ -247,9 +263,7 @@ const UNITS = {SOLID_PACK:['box', 'شريط'], STERILE_FILL:['Vial', 'Ampoule'],
 const REJECTS = ['STERILE_VISUAL', 'SOLID_BLISTER'], WORKERS = {}; // عدد العاملين في تقرير توزيع العمالة فقط
 const TECH = {SOLID_PACK:'المشرف المسؤول', STERILE_PACK:'المشرف المسؤول', SHARED_PRINTING:'المشرف المسؤول', SHARED_LABELING:'المشرف المسؤول', SHARED_PAMPHLET:'المشرف المسؤول', STERILE_VISUAL:'المشرف المسؤول'};
 const myCode = () => ctx?.subs.find(x => x.id === ctx.sub_department_id)?.code;
-const ACCENTS = ['#0755D9', '#08B957', '#FF861A', '#6528D9'];
-const style = code => { const s = STYLE[code] || ['#475569','وحدة'];
-  return document.body.classList.contains('mgr') ? [ACCENTS[Math.max(0, Object.keys(STYLE).indexOf(code)) % 4], s[1]] : s; };
+const style = code => STYLE[code] || ['#475569','وحدة'];
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 let db, me, ctx, rows = [], busy = false, channel;
 const netState = () => $('net').textContent = navigator.onLine ? '· 🟢 متصل' : '· 🔴 دون اتصال (بيانات محفوظة)';
@@ -622,7 +636,8 @@ let known60 = [];
 function rangeDefaults() {
   const today = shiftAt(Date.now()).production_date, back = n => new Date(Date.parse(today) - n * 864e5).toISOString().slice(0,10);
   if (!$('mto').value) { $('mfrom').value = back(6); $('mto').value = today; }
-  for (const id of ['mfrom', 'mto']) { $(id).min = back(59); $(id).max = today; $(id).parentElement.querySelector('span').textContent = $(id).value ? pretty($(id).value + 'T12:00') : '—'; }
+  for (const id of ['mfrom', 'mto']) { $(id).min = back(59); $(id).max = today; }
+  showDates();
 }
 $('mdept').onchange = () => { fillSubs(); manager().catch(fail); };
 const duration = (a, b) => { if (!a || !b) return '—'; const m = Math.round((new Date(b) - new Date(a)) / 6e4); return `${Math.floor(m / 60)}h ${pad(m % 60)}m`; };
@@ -691,7 +706,7 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
 });
 $('msub').onchange = () => manager().catch(fail);
 $('mfrom').onchange = $('mto').onchange = () => { rangeDefaults(); manager().catch(fail); };
-for (const id of ['mfrom', 'mto']) $(id).addEventListener('click', () => { try { $(id).showPicker(); } catch {} });
+
 const find = () => { $('mbatch-s').replaceChildren(); manager().catch(fail); };
 $('mfind').onclick = find;
 $('mbatch').addEventListener('input', () => {
@@ -824,6 +839,7 @@ setInterval(() => { if (mpExpired()) { mpOpen = false; $('mpedit').classList.add
 setInterval(() => { if (me && ctx?.role === 'operator') { const n = shiftAt(Date.now()); if (n.production_date + n.shift_code !== mpShiftSeen) { mpOpen = false; mpSetup().catch(() => {}); } } }, 60000);
 let mpGrid = [];
 async function mpReport() {
+  showDates();
   const date = $('mpdate').value, shift = $('mpshift').value;
   for (const id of ['mptable', 'mpcsv', 'mppdf']) $(id).classList.toggle('hide', !date || !shift);
   $('mptitle').textContent = date && shift ? `${shift === 'morning' ? 'الوردية الصباحية' : 'الوردية المسائية'} · ${date}` : '';
@@ -871,6 +887,40 @@ document.addEventListener('keydown', e => {
     const [f] = miss[0]; e.preventDefault();
     if (f === 'start' || f === 'end') { e.target.blur(); openPicker(f); } else $(f).focus();
   }
+});
+
+// ===== البطاقات القابلة للطي =====
+document.querySelectorAll('.fold>b').forEach(b => b.onclick = () => b.parentElement.classList.toggle('closed'));
+// ===== التقويم =====
+const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+let calFor = '', calMonth = '';
+function showDates() {
+  for (const box of document.querySelectorAll('[data-cal]')) {
+    const v = $(box.dataset.cal).value;
+    box.querySelector('span').textContent = v ? v.split('-').reverse().join('/') : '—';
+  }
+}
+function drawCal() {
+  const input = $(calFor), [y, m] = calMonth.split('-').map(Number), min = input.min || '', max = input.max || shiftAt(Date.now()).production_date;
+  const days = new Date(y, m, 0).getDate(), lead = (new Date(y, m - 1, 1).getDay() + 1) % 7; // الأسبوع يبدأ السبت
+  $('calmonth').textContent = `${MONTHS[m - 1]} ${y}`;
+  $('calgrid').replaceChildren(...['سبت','أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة'].map(t => el('small', t)), ...Array.from({length:lead}, () => el('span')),
+    ...Array.from({length:days}, (_, i) => {
+      const d = `${calMonth}-${pad(i + 1)}`, fri = new Date(y, m - 1, i + 1).getDay() === 5;
+      return el('button', String(i + 1), {type:'button', className:(d === input.value ? 'on' : fri ? 'fri' : ''), disabled:d > max || (!!min && d < min), onclick:() => {
+        input.value = d; $('cal').classList.add('hide'); showDates(); input.onchange?.();
+      }});
+    }));
+  $('calprev').disabled = !!min && calMonth <= min.slice(0,7);
+  $('calnext').disabled = calMonth >= max.slice(0,7);
+}
+const shiftMonth = n => { const [y, m] = calMonth.split('-').map(Number), d = new Date(y, m - 1 + n, 1); calMonth = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; drawCal(); };
+$('calprev').onclick = () => shiftMonth(-1);
+$('calnext').onclick = () => shiftMonth(1);
+$('calcancel').onclick = () => $('cal').classList.add('hide');
+document.querySelectorAll('[data-cal]').forEach(box => box.onclick = () => {
+  calFor = box.dataset.cal; calMonth = ($(calFor).value || shiftAt(Date.now()).production_date).slice(0,7);
+  $('cal').classList.remove('hide'); drawCal();
 });
 
 async function chat() {
