@@ -94,7 +94,7 @@ body.op #entry{zoom:.9}body.op #queue,body.op #total{zoom:1.02}body.op #home>.ca
 .tabs,.row{display:none!important}.tw{overflow:visible;border:0}table{font-size:11px}main{max-width:none}#mrep>b{display:block!important}#oprep.hide{display:none}
 header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 29</small> <small id="net"></small></header>
+<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 31</small> <small id="net"></small></header>
 <main>
 <div id="msg"></div>
 <section id="login" class="card hide">
@@ -135,16 +135,18 @@ header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}
     <div class="row"><button id="share">مشاركة</button><button id="csv">Excel</button><button id="pdf">PDF</button></div>
   </div>
   <div id="mrep" class="card hide">
-    <div class="tabs"><button data-v="day" class="on">⏱️ آخر 24 ساعة</button><button data-v="dept">🏭 حسب القسم</button><button data-v="week">📅 الأسبوعي</button><button data-v="prod">📊 الإنتاجية</button></div>
+    <div class="tabs"><button data-v="day" class="on">⏱️ آخر 24 ساعة</button><button data-v="dept">🏭 حسب القسم</button><button data-v="prod">📊 الإنتاجية</button><button data-v="track">🔎 تتبع التشغيلة</button></div>
     <select id="mdept"></select>
     <select id="msub" class="hide"></select>
+    <div id="mrange" class="row hide"><label>من<div class="dt"><span></span><input id="mfrom" type="date"></div></label><label>إلى<div class="dt"><span></span><input id="mto" type="date"></div></label></div>
+    <div id="mtrack" class="hide"><input id="mbatch" dir="ltr" autocomplete="off" enterkeyhint="search" placeholder="Batch number"><div id="mbatch-s" class="sug"></div><button id="mfind">بحث</button></div>
     <b id="mtitle"></b>
     <div id="mtable" class="tw"></div>
     <div class="row"><button id="mshare">مشاركة</button><button id="mcsv">Excel</button><button id="mpdf">PDF</button></div>
   </div>
   <div id="mpcard" class="card hide"><b>👥 تقرير توزيع العمالة</b>
-    <select id="mpshift"><option value="">اختر الوردية…</option><option value="morning">الوردية الصباحية</option><option value="evening">الوردية المسائية</option></select>
     <input id="mpdate" type="date">
+    <select id="mpshift"><option value="">اختر الوردية…</option><option value="morning">الوردية الصباحية</option><option value="evening">الوردية المسائية</option></select>
     <div id="mptitle"></div><div id="mptable" class="tw hide"></div>
     <div class="row"><button id="mpcsv" class="hide">Excel</button><button id="mppdf" class="hide">PDF</button></div>
   </div>
@@ -185,7 +187,7 @@ const PACKS = ['SOLID_PACK', 'STERILE_PACK'];
 const ACTIVE = Object.keys(STYLE), COUNT_ONLY = ['SOLID_PREP', 'SOLID_COATING', 'STERILE_PREP'];
 const UNITS = {SOLID_PACK:['box', 'شريط'], STERILE_FILL:['Vial', 'Ampoule'], STERILE_VISUAL:['Vial', 'Ampoule'],
   STERILE_PACK:['Vial', 'Ampoule'], SHARED_LABELING:['Vial', 'jar']};
-const REJECTS = ['STERILE_VISUAL'], WORKERS = {SOLID_PACK:'عدد العاملين', STERILE_PACK:'عدد العاملين', STERILE_VISUAL:'عدد العاملات'};
+const REJECTS = ['STERILE_VISUAL', 'SOLID_BLISTER'], WORKERS = {}; // عدد العاملين في تقرير توزيع العمالة فقط
 const TECH = {SOLID_PACK:'المشرف المسؤول', STERILE_PACK:'المشرف المسؤول', SHARED_PRINTING:'المشرف المسؤول', SHARED_LABELING:'المشرف المسؤول', SHARED_PAMPHLET:'المشرف المسؤول', STERILE_VISUAL:'المشرف المسؤول'};
 const myCode = () => ctx?.subs.find(x => x.id === ctx.sub_department_id)?.code;
 const style = code => STYLE[code] || ['#475569','وحدة'];
@@ -553,24 +555,38 @@ $('mppdf').onclick = () => printOnly('mpcard');
 $('sumpdf').onclick = () => printOnly('sumcard');
 
 let view = 'day', current = {cols:[], rows:[]};
-const TITLE = {day:'العمليات خلال آخر 24 ساعة', dept:'تقارير القسم (آخر 60 يومًا): الأحدث انتهاءً أولًا', week:'التقرير الأسبوعي: آخر 7 أيام', prod:'الإنتاجية لكل وردية: آخر 7 أيام (المكتملة وقيد التنفيذ)'};
+const TITLE = {day:'العمليات خلال آخر 24 ساعة', dept:'التشغيلات المكتملة', track:'مراحل التشغيلة', prod:'الإنتاجية لكل وردية: آخر 7 أيام (المكتملة وقيد التنفيذ)'};
 const visibleSubs = () => ctx.subs.filter(s => (s.department_id === $('mdept').value || s.code.startsWith('SHARED')) && ACTIVE.includes(s.code)).sort((a, b) => ACTIVE.indexOf(a.code) - ACTIVE.indexOf(b.code));
-const fillSubs = () => $('msub').replaceChildren(...visibleSubs().map(x => new Option(x.name, x.id)));
+const fillSubs = () => $('msub').replaceChildren(new Option('كل الأقسام', ''), ...visibleSubs().map(x => new Option(x.name, x.id)));
+const RECORDS = '*, batches!inner(batch_no, products(name)), shift_reports!inner(production_date, shift_code, sub_department_id, department_id)';
+let known60 = [];
+function rangeDefaults() {
+  const today = shiftAt(Date.now()).production_date, back = n => new Date(Date.parse(today) - n * 864e5).toISOString().slice(0,10);
+  if (!$('mto').value) { $('mfrom').value = back(6); $('mto').value = today; }
+  for (const id of ['mfrom', 'mto']) { $(id).min = back(59); $(id).max = today; $(id).parentElement.querySelector('span').textContent = $(id).value ? pretty($(id).value + 'T12:00') : '—'; }
+}
 $('mdept').onchange = () => { fillSubs(); manager().catch(fail); };
 const duration = (a, b) => { if (!a || !b) return '—'; const m = Math.round((new Date(b) - new Date(a)) / 6e4); return `${Math.floor(m / 60)}h ${pad(m % 60)}m`; };
 async function manager() {
   const v = view, sub = $('msub').value, since = h => new Date(Date.now() - h * 36e5).toISOString();
-  const all = await cached('mgr2-' + me.id, db.from('production_records')
-    .select('*, batches(batch_no, products(name)), shift_reports!inner(production_date, shift_code, sub_department_id, department_id)')
-    .gte('created_at', since(24 * 60)).order('created_at', {ascending:false}).limit(1000));
+  const number = $('mbatch').value.trim().toUpperCase(), from = $('mfrom').value, to = $('mto').value;
+  const stale2 = () => v !== view || sub !== $('msub').value || (v === 'track' && number !== $('mbatch').value.trim().toUpperCase()) || (v === 'dept' && (from !== $('mfrom').value || to !== $('mto').value));
+  if (v === 'track' && !number) { current = {cols:[], rows:[]}; $('mtitle').textContent = ''; return $('mtable').replaceChildren(el('p', 'اكتب رقم التشغيلة ثم اضغط بحث')); }
+  const all = v === 'track'
+    ? await cached(`trk-${me.id}-${number}`, db.from('production_records').select(RECORDS).eq('batches.batch_no', number).order('created_at').limit(1000))
+    : await cached('mgr2-' + me.id, db.from('production_records').select(RECORDS).gte('created_at', since(24 * 60)).order('created_at', {ascending:false}).limit(1000));
+  if (stale2()) return;
+  if (v !== 'track') known60 = [...new Set(all.map(x => x.batches.batch_no))];
   const after = (t, h) => t && Date.parse(t) >= Date.parse(since(h));
+  const inRange = x => x.shift_reports.production_date >= from && x.shift_reports.production_date <= to;
   const data = (v === 'prod' ? all : merged(all)).filter(x => v === 'day' ? after(x.ended_at, 24) || (!x.is_finished && after(x.created_at, 24))
-      : v === 'prod' ? after(x.ended_at || x.created_at, 168) : x.is_finished && (v === 'dept' ? x.shift_reports.sub_department_id === sub : after(x.ended_at, 168)))
+      : v === 'prod' ? after(x.ended_at || x.created_at, 168) : v === 'track' ? true : x.is_finished && inRange(x) && (!sub || x.shift_reports.sub_department_id === sub))
     .sort((a, b) => (b.ended_at ? Date.parse(b.ended_at) : Infinity) - (a.ended_at ? Date.parse(a.ended_at) : Infinity) || 0);
-  if (v !== view || sub !== $('msub').value) return;
-  const order = visibleSubs().map(s => s.id), subOf = x => ctx.subs.find(s => s.id === x.shift_reports.sub_department_id);
-  const list = data.filter(x => order.includes(x.shift_reports.sub_department_id) && x.shift_reports.department_id === $('mdept').value);
-  if (v === 'week') list.sort((a, b) => order.indexOf(a.shift_reports.sub_department_id) - order.indexOf(b.shift_reports.sub_department_id) || b.ended_at.localeCompare(a.ended_at));
+  const order = (v === 'track' ? [...ctx.subs].sort((a, b) => ACTIVE.indexOf(a.code) - ACTIVE.indexOf(b.code)) : visibleSubs()).map(s => s.id);
+  const subOf = x => ctx.subs.find(s => s.id === x.shift_reports.sub_department_id);
+  const list = data.filter(x => order.includes(x.shift_reports.sub_department_id) && (v === 'track' || x.shift_reports.department_id === $('mdept').value));
+  if (v === 'dept') list.sort((a, b) => order.indexOf(a.shift_reports.sub_department_id) - order.indexOf(b.shift_reports.sub_department_id) || Date.parse(b.ended_at) - Date.parse(a.ended_at));
+  if (v === 'track') list.sort((a, b) => Date.parse(a.started_at) - Date.parse(b.started_at));
   if (v === 'prod') {
     const groups = {};
     for (const x of list) {
@@ -583,13 +599,18 @@ async function manager() {
     current = {cols:['القسم الفرعي','الماكينة','التاريخ','الوردية','إجمالي الوردية'], rows:Object.values(groups)
       .sort((a, b) => b.r.production_date.localeCompare(a.r.production_date) || a.r.shift_code.localeCompare(b.r.shift_code) || order.indexOf(a.s.id) - order.indexOf(b.s.id) || a.machine.localeCompare(b.machine))
       .map(g => ({color:style(g.s.code)[0], cells:[g.s.name, g.machine, g.r.production_date, g.r.shift_code === 'morning' ? 'صباحية' : 'مسائية', g.count ? `${g.total} تشغيلة مكتملة` : `${g.total.toLocaleString('en')} ${g.unit}`]}))};
-  } else current = {cols:['القسم','رقم الماكينة','Product Name','Batch number','Start','End','إجمالي الوقت','الكمية','التوالف','عدد العاملين','الفني / المشرف'], rows:list.map(x => {
+  } else current = {cols:['القسم','رقم الماكينة','Product Name','Batch number','Start','End','إجمالي الوقت','الكمية','التوالف','الفني / المشرف'], rows:list.map(x => {
     const s = subOf(x);
     return {color:style(s.code)[0], cells:[s.name, machineName(s.id, x.machine_id) || '—', x.batches.products.name, x.batches.batch_no, when(x.started_at),
       x.is_finished ? when(x.ended_at) : 'قيد التنفيذ', duration(x.started_at, x.ended_at), x.produced_qty === null ? '—' : `${(+x.produced_qty).toLocaleString('en')} ${x.unit}`,
-      x.rejected_qty === null ? '—' : String(+x.rejected_qty), String(x.workers_count ?? '—'), x.performed_by || '—']};
+      x.rejected_qty === null ? '—' : String(+x.rejected_qty), x.performed_by || '—']};
   })};
   $('mtitle').textContent = TITLE[v] + ` · ${current.rows.length}`;
+  if (v === 'dept') $('mtitle').textContent += ` · من ${from} إلى ${to}`;
+  if (v === 'track' && list.length) {
+    const last = list[list.length - 1];
+    $('mtitle').textContent = `التشغيلة ${number} · آخر مرحلة: ${subOf(last).name} (${last.is_finished ? 'منتهية' : 'قيد التنفيذ'})`;
+  }
   if (!current.rows.length) return $('mtable').replaceChildren(el('p', 'لا توجد بيانات'));
   const table = el('table'), head = el('tr'); head.append(...current.cols.map(c => el('th', c))); table.append(head);
   for (const row of current.rows) {
@@ -602,11 +623,22 @@ async function manager() {
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
   view = b.dataset.v;
   document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
-  $('msub').classList.toggle('hide', view !== 'dept');
+  $('msub').classList.toggle('hide', view !== 'dept'); $('mrange').classList.toggle('hide', view !== 'dept');
+  $('mtrack').classList.toggle('hide', view !== 'track');
+  $('mdept').classList.toggle('hide', view === 'track' || !['admin', 'production_manager'].includes(ctx.role));
+  if (view === 'dept') rangeDefaults();
   $('mtable').replaceChildren(el('p', 'جارٍ التحميل…'));
   manager().catch(fail);
 });
 $('msub').onchange = () => manager().catch(fail);
+$('mfrom').onchange = $('mto').onchange = () => { rangeDefaults(); manager().catch(fail); };
+for (const id of ['mfrom', 'mto']) $(id).addEventListener('click', () => { try { $(id).showPicker(); } catch {} });
+const find = () => { $('mbatch-s').replaceChildren(); manager().catch(fail); };
+$('mfind').onclick = find;
+$('mbatch').addEventListener('input', () => {
+  const q = $('mbatch').value.trim().toUpperCase();
+  $('mbatch-s').replaceChildren(...(q ? known60.filter(n => n.includes(q) && n !== q).slice(0, 8) : []).map(n => el('button', n, {type:'button', onclick:() => { $('mbatch').value = n; find(); }})));
+});
 const grid = () => [current.cols, ...current.rows.map(r => r.cells)];
 $('mcsv').onclick = () => {
   const cell = v => { let t = String(v ?? ''); if (/^[=+\-@]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
@@ -695,7 +727,8 @@ async function syncMP() {
     else if (error.code) say('خطأ في حفظ العمالة: ' + error.message);
   }
 }
-let mpOpen = false, mpShiftSeen = '';
+let mpOpen = false, mpShiftSeen = '', mpTimeKey = '';
+const mpExpired = () => { const t = load(mpTimeKey, null); return !!t && Date.now() - t > 30 * 6e4; };
 async function mpSetup() {
   const op = ctx.role === 'operator';
   $('mpentry').classList.add('hide'); $('mpedit').classList.add('hide'); $('mpcard').classList.toggle('hide', op);
@@ -708,21 +741,26 @@ async function mpSetup() {
   if (!row) try { [row] = await get(db.from('manpower').select('*').match({sub_department_id:ctx.sub_department_id, work_date:now.production_date, shift_code:now.shift_code})); if (row) keep(key, row); }
     catch { row = load(key, null); }
   ['present', 'absent', 'on_leave', 'daily'].forEach((f, i) => $('mp' + (i + 1)).value = row ? row[f] : '');
-  $('mpstate').textContent = row ? (mpMine(now) ? '⏳ محفوظة على الهاتف وبانتظار الإنترنت' : '✓ سُجلت عمالة هذه الوردية (يمكنك تصحيحها)') : 'لم تُسجل عمالة هذه الوردية بعد';
+  $('mpstate').textContent = row ? (mpMine(now) ? '⏳ محفوظة على الهاتف وبانتظار الإنترنت' : '✓ سُجلت عمالة هذه الوردية (التصحيح خلال نصف ساعة)') : 'لم تُسجل عمالة هذه الوردية بعد';
   $('mpsave').textContent = row ? 'تعديل العمالة' : 'حفظ العمالة';
+  mpTimeKey = `mpt-${me.id}-${now.production_date}-${now.shift_code}`;
+  if (row && !load(mpTimeKey, null)) keep(mpTimeKey, row.updated_at ? Date.parse(row.updated_at) : Date.now());
+  if (mpExpired()) mpOpen = false;
   $('mpentry').classList.toggle('hide', !!row && !mpOpen);
-  $('mpedit').classList.toggle('hide', !row || mpOpen);
+  $('mpedit').classList.toggle('hide', !row || mpOpen || mpExpired());
 }
 $('mpsave').onclick = async () => { try {
   const v = [1, 2, 3, 4].map(i => $('mp' + i).value);
   if (v.some(x => x === '' || !Number.isInteger(+x) || +x < 0)) throw new Error('اكتب الأعداد الأربعة أولًا (أو 0)');
   const now = shiftAt(Date.now()), [present, absent, on_leave, daily] = v.map(Number);
+  if (mpExpired()) { mpOpen = false; await mpSetup(); throw new Error('انتهت مهلة تعديل العمالة (نصف ساعة)'); }
   const row = {sub_department_id:ctx.sub_department_id, work_date:now.production_date, shift_code:now.shift_code, present, absent, on_leave, daily};
   keep(`mp-${me.id}-${now.production_date}-${now.shift_code}`, row);
   keep('mpq', [...mpQueue().filter(q => !(q.uid === me.id && q.row.work_date === row.work_date && q.row.shift_code === row.shift_code)), {uid:me.id, row}]);
   mpOpen = false; await mpSetup(); say(mpMine(now) ? 'حُفظت على الهاتف وستُرفع عند توفر الإنترنت' : '✓ تم حفظ العمالة');
 } catch (e) { fail(e); } };
 $('mpedit').onclick = () => { mpOpen = true; mpSetup().catch(fail); };
+setInterval(() => { if (mpExpired()) { mpOpen = false; $('mpedit').classList.add('hide'); if ($('mpstate').textContent.startsWith('✓') || $('mpstate').textContent.startsWith('⏳')) $('mpentry').classList.add('hide'); } }, 30000);
 // بداية وردية جديدة والتطبيق مفتوح: تظهر خانة العمالة من جديد
 setInterval(() => { if (me && ctx?.role === 'operator') { const n = shiftAt(Date.now()); if (n.production_date + n.shift_code !== mpShiftSeen) { mpOpen = false; mpSetup().catch(() => {}); } } }, 60000);
 let mpGrid = [];
@@ -766,6 +804,7 @@ document.addEventListener('keydown', e => {
   if (id === 'ph') return focus('pmm');
   if (id === 'pmm') return click('pok');
   if (id === 'text') return click('send');
+  if (id === 'mbatch') return click('mfind');
   if (/^mp[1-4]$/.test(id)) { const next = [1, 2, 3, 4].find(i => $('mp' + i).value === ''); return next ? focus('mp' + next) : click('mpsave'); }
   if (e.target.closest?.('#entry') && e.target.tagName === 'INPUT') {
     const miss = emptyBefore();
