@@ -157,12 +157,15 @@ body.mgr .fold>b{display:flex;align-items:center;padding:10px 10px 10px 40px;bor
 body.mgr .fold>b .ic{background:var(--k);color:#fff;box-shadow:0 4px 10px color-mix(in srgb,var(--k) 45%,transparent)}
 body.mgr .fold>b::after{left:16px}
 body.mgr .fold:not(.closed)>b{margin-bottom:8px}
+.nbadge{display:inline-block;background:#F3263D;color:#fff;border-radius:20px;min-width:24px;padding:0 7px;font-size:14px;text-align:center;margin-inline-start:6px}.nbadge:empty{display:none}
+.bub button.inf,body.mgr .bub button.inf{width:auto;min-height:0;margin:4px 0 0 6px;padding:2px 10px;font-size:13px;background:#fff;color:#0755D9;border:1px solid #D5E0FF;box-shadow:none}
+.bub .info{font-size:13px;font-weight:600;margin-top:4px}
 @media print{body[data-print] #home>*{display:none!important}body[data-print="oprep"] #oprep,body[data-print="mrep"] #mrep,body[data-print="mpcard"] #mpcard,body[data-print="sumcard"] #sumcard{display:block!important;zoom:1!important}
 #mpcard>b,#sumcard>b{display:block!important}
 .tabs,.row{display:none!important}.tw{overflow:visible;border:0}table{font-size:11px}main{max-width:none}#mrep>b{display:block!important}#oprep.hide{display:none}
 header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 40</small> <small id="net"></small></header>
+<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 41</small> <small id="net"></small></header>
 <main>
 <div id="msg"></div>
 <section id="login" class="card hide">
@@ -214,7 +217,7 @@ header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}
     <div id="mtable" class="tw"></div>
     <div id="mbtns" class="row"><button id="mshare">مشاركة</button><button id="mcsv">Excel</button><button id="mpdf">PDF</button></div>
   </div>
-  <div id="mpcard" class="card hide fold closed"><b><svg class="ic c-blue" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M6 20c0-4 2.6-6 6-6s6 2 6 6M5 8.5a2 2 0 1 0 .1 0M19 8.5a2 2 0 1 0 .1 0M2 17c0-2.5 1.5-4 3.5-4M22 17c0-2.5-1.5-4-3.5-4"/></svg>تقرير توزيع العمالة</b>
+  <div id="mpcard" class="card hide fold closed"><b><svg class="ic c-blue" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M6 20c0-4 2.6-6 6-6s6 2 6 6M5 8.5a2 2 0 1 0 .1 0M19 8.5a2 2 0 1 0 .1 0M2 17c0-2.5 1.5-4 3.5-4M22 17c0-2.5-1.5-4-3.5-4"/></svg>تقرير توزيع العاملين بالإنتاج</b>
     <div class="row mpr"><div class="dt" data-cal="mpdate" role="button" tabindex="0"><span></span><input id="mpdate" type="hidden"></div>
     <select id="mpshift"><option value="">اختر الوردية…</option><option value="morning">الوردية الصباحية</option><option value="evening">الوردية المسائية</option></select></div>
     <div id="mptitle"></div><div id="mptable" class="tw hide"></div>
@@ -224,7 +227,7 @@ header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}
     <select id="period"><option value="">اختر الملخص…</option><option value="week">ملخص أسبوعي</option><option value="month">ملخص شهري</option><option value="year">ملخص سنوي</option></select>
     <div id="sumtitle"></div><div id="sumtable" class="tw hide"></div><div class="row"><button id="sumcsv" class="hide">Excel</button><button id="sumpdf" class="hide">PDF</button></div>
   </div>
-  <div class="card fold closed"><b><svg class="ic c-orange" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>الرسائل</b><select id="room"></select><div id="chat"></div>
+  <div class="card fold closed"><b><svg class="ic c-orange" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>الرسائل <span id="badge" class="nbadge"></span></b><select id="room"></select><div id="chat"></div>
     <div class="row"><input id="text" maxlength="1000" placeholder="اكتب رسالة"><button id="send">إرسال</button></div></div>
   <button id="out">تسجيل الخروج</button>
 </section>
@@ -261,7 +264,7 @@ const PACKS = ['SOLID_PACK', 'STERILE_PACK'];
 const ACTIVE = Object.keys(STYLE), COUNT_ONLY = ['SOLID_PREP', 'SOLID_COATING', 'STERILE_PREP'];
 const UNITS = {SOLID_PACK:['box', 'شريط'], STERILE_FILL:['Vial', 'Ampoule'], STERILE_VISUAL:['Vial', 'Ampoule'],
   STERILE_PACK:['Vial', 'Ampoule'], SHARED_LABELING:['Vial', 'jar'], SHARED_WAREHOUSE:['Vial', 'Ampoule', 'شريط', 'jar']};
-const REJECTS = ['STERILE_VISUAL', 'SOLID_BLISTER'], WORKERS = {}; // عدد العاملين في تقرير توزيع العمالة فقط
+const REJECTS = ['STERILE_VISUAL', 'SOLID_BLISTER'], WORKERS = {}; // عدد العاملين في تقرير توزيع العاملين بالإنتاج فقط
 const TECH = {SOLID_PACK:'المشرف المسؤول', STERILE_PACK:'المشرف المسؤول', SHARED_PRINTING:'المشرف المسؤول', SHARED_LABELING:'المشرف المسؤول', SHARED_PAMPHLET:'المشرف المسؤول', STERILE_VISUAL:'المشرف المسؤول'};
 const myCode = () => ctx?.subs.find(x => x.id === ctx.sub_department_id)?.code;
 const style = code => STYLE[code] || ['#475569','وحدة'];
@@ -497,7 +500,11 @@ async function home(user) {
   $('mdept').value = chooser ? ctx.depts.find(d => d.code === 'SOLID')?.id || ctx.department_id : ctx.department_id;
   $('mdept').classList.toggle('hide', !chooser); fillSubs();
   const all = ['admin','production_manager'].includes(ctx.role);
-  $('room').replaceChildren(new Option('عام للجميع', ''), ...ctx.depts.filter(d => all || d.id === ctx.department_id).map(d => new Option(d.name, d.id)));
+  $('room').replaceChildren(new Option('عام للجميع', ''), ...['STERILE', 'SOLID'].map(c => ctx.depts.find(d => d.code === c))
+    .filter(d => d && (all || d.id === ctx.department_id || deptCode(ctx.department_id) === 'SHARED'))
+    .map(d => { const o = new Option(d.code === 'SOLID' ? 'Solid' : 'Sterile', d.id); return o; }));
+  [...$('room').options].forEach(o => o.dataset.name = o.textContent);
+  refreshInbox().catch(() => {});
   $('day').value = shiftAt(Date.now()).production_date;
   paint(); live(); showQueue();
   await sync(); await report().catch(fail); await chat().catch(() => {});
@@ -530,9 +537,7 @@ async function sync() {
       if (!(await get(db.from('production_records').select('id').eq('id', q.id))).length) {
         const batch_id = await get(db.rpc('ensure_batch', {p_id:crypto.randomUUID(), p_product:p.id, p_no:q.batch,
           p_date:q.key.production_date, p_qty:null, p_unit:q.rec.unit || 'وحدة'}));
-        const open = (await get(db.from('production_records').select('id,is_finished').match({report_id:r.id, batch_id, stage_id:q.rec.stage_id}))).find(x => !x.is_finished);
-        if (open) await get(db.from('production_records').update(q.rec).eq('id', open.id));
-        else await get(db.from('production_records').insert({...q.rec, id:q.id, report_id:r.id, batch_id}));
+        await get(db.from('production_records').insert({...q.rec, id:q.id, report_id:r.id, batch_id}));
       }
       drop(q.id);
     } catch (e) { if (e.code) keep('q7', queue().map(x => x.id === q.id ? {...x, error:e.code === '23505' ? 'مسجلة بالفعل في هذا الشيفت' : e.message} : x)); }
@@ -619,12 +624,16 @@ async function report() {
     const tr = el('tr'); tr.style.setProperty('--c', color);
     const cell = (t, cls) => { const td = el('td'); td.append(el('span', t, {className:cls || ''})); return td; };
     const del = el('td');
-    if (x.shift.user_id === me.id) del.append(el('button', '✖', {onclick:async () => {
+    if (x.shift.user_id === me.id && editable(x.created_at)) del.append(Object.assign(el('button', '✖', {onclick:async () => {
       if (!confirm('حذف آخر تسجيل لهذه التشغيلة؟')) return;
-      try { await get(db.from('production_records').delete().eq('id', x.id)); await report(); } catch (e) { fail(e); }
-    }}));
+      try {
+        if (!(await get(db.from('production_records').delete().eq('id', x.id).select('id'))).length) throw new Error('انتهت مهلة الحذف (10 دقائق)');
+        await report();
+      } catch (e) { fail(e); }
+    }}), {}));
+    if (del.lastChild?.dataset) del.lastChild.dataset.until = Date.parse(x.created_at) + LOCK;
     tr.append(cell(x.batches.products.name), cell(x.batches.batch_no), cell(when(x.started_at)), cell(x.ended_at ? when(x.ended_at) : '—'),
-      cell((x.box_qty == null ? '' : `${x.box_qty} box · `) + (x.produced_qty === null ? '—' : `${(+x.produced_qty).toLocaleString('en')} ${x.unit}`)), cell(x.is_finished ? '✅ منتهية' : 'قيد التنفيذ', x.is_finished ? '' : 'wait'), del);
+      cell(qtyText(x)), cell(x.is_finished ? '✅ منتهية' : 'قيد التنفيذ', x.is_finished ? '' : 'wait'), del);
     table.append(tr);
   }
   const box = el('div', '', {className:'tw'}); box.append(table);
@@ -635,6 +644,10 @@ const move = n => { $('day').value = new Date(Date.parse($('day').value) + n * 8
 $('prev').onclick = () => move(-1);
 $('next').onclick = () => move(1);
 const machineName = (subId, id) => machines(ctx.subs.find(s => s.id === subId)).find(m => m[0] === id)?.[1] || '';
+const qtyText = x => x.produced_qty === null ? '—' : `${(+x.produced_qty).toLocaleString('en')} ${x.unit}` + (x.box_qty == null ? '' : ` (${(+x.box_qty).toLocaleString('en')} box)`);
+const LOCK = 10 * 6e4, editable = t => Date.now() - Date.parse(t) < LOCK;
+// إخفاء أزرار الحذف بعد انتهاء المهلة
+setInterval(() => document.querySelectorAll('[data-until]').forEach(b => { if (Date.now() > +b.dataset.until) b.remove(); }), 15000);
 const table = () => [['Product','Batch number','Start','End','Quantity','Unit','Status','Technician','Machine','Box'],
   ...ops.map(x => [x.batches.products.name, x.batches.batch_no, when(x.started_at), when(x.ended_at), x.produced_qty, x.unit,
     x.is_finished ? 'منتهية' : 'قيد التنفيذ', x.performed_by, machineName(x.shift.sub_department_id, x.machine_id), x.box_qty ?? ''])];
@@ -653,7 +666,12 @@ $('sumpdf').onclick = () => printOnly('sumcard');
 
 let view = '', current = {cols:[], rows:[]};
 const TITLE = {day:'العمليات خلال آخر 24 ساعة', dept:'التشغيلات المكتملة', track:'مراحل التشغيلة', prod:'الإنتاجية لكل وردية: آخر 7 أيام (المكتملة وقيد التنفيذ)'};
-const visibleSubs = () => ctx.subs.filter(s => (s.department_id === $('mdept').value || s.code.startsWith('SHARED')) && ACTIVE.includes(s.code)).sort((a, b) => ACTIVE.indexOf(a.code) - ACTIVE.indexOf(b.code));
+const ORDER = {SOLID:['SOLID_PREP','SOLID_COMPRESSION','SOLID_COATING','SOLID_BLISTER','SOLID_COUNTER','SHARED_PRINTING','SHARED_PAMPHLET','SHARED_LABELING','SOLID_PACK','SHARED_WAREHOUSE'],
+  STERILE:['STERILE_PREP','STERILE_FILL','STERILE_VISUAL','SHARED_PRINTING','SHARED_PAMPHLET','SHARED_LABELING','STERILE_PACK','SHARED_WAREHOUSE']};
+const ALL_ORDER = ['SOLID_PREP','SOLID_COMPRESSION','SOLID_COATING','SOLID_BLISTER','SOLID_COUNTER','STERILE_PREP','STERILE_FILL','STERILE_VISUAL','SHARED_PRINTING','SHARED_PAMPHLET','SHARED_LABELING','SOLID_PACK','STERILE_PACK','SHARED_WAREHOUSE'];
+const deptCode = id => ctx.depts.find(d => d.id === id)?.code;
+const rank = (code, dept) => { const i = (ORDER[dept] || ALL_ORDER).indexOf(code); return (dept === 'STERILE' ? 100 : 0) + (i < 0 ? 99 : i); };
+const visibleSubs = () => ctx.subs.filter(s => (s.department_id === $('mdept').value || s.code.startsWith('SHARED')) && ACTIVE.includes(s.code)).sort((a, b) => rank(a.code, deptCode($('mdept').value)) - rank(b.code, deptCode($('mdept').value)));
 const fillSubs = () => $('msub').replaceChildren(new Option('كل الأقسام', ''), ...visibleSubs().map(x => new Option(x.name, x.id)));
 const RECORDS = '*, batches!inner(batch_no, products(name)), shift_reports!inner(production_date, shift_code, sub_department_id, department_id)';
 let known60 = [];
@@ -701,7 +719,7 @@ async function manager() {
   const data = (v === 'prod' ? all : merged(all)).filter(x => v === 'day' ? after(x.ended_at, 24) || (!x.is_finished && after(x.created_at, 24))
       : v === 'prod' ? after(x.ended_at || x.created_at, 168) : v === 'track' ? true : x.is_finished && inRange(x) && (!sub || x.shift_reports.sub_department_id === sub))
     .sort((a, b) => (b.ended_at ? Date.parse(b.ended_at) : Infinity) - (a.ended_at ? Date.parse(a.ended_at) : Infinity) || 0);
-  const order = (v === 'track' ? [...ctx.subs].sort((a, b) => ACTIVE.indexOf(a.code) - ACTIVE.indexOf(b.code)) : visibleSubs()).map(s => s.id);
+  const order = (v === 'track' ? [...ctx.subs].sort((a, b) => ALL_ORDER.indexOf(a.code) - ALL_ORDER.indexOf(b.code)) : visibleSubs()).map(s => s.id);
   const subOf = x => ctx.subs.find(s => s.id === x.shift_reports.sub_department_id);
   const list = data.filter(x => order.includes(x.shift_reports.sub_department_id) && (v === 'track' || x.shift_reports.department_id === $('mdept').value));
   if (v === 'dept') list.sort((a, b) => order.indexOf(a.shift_reports.sub_department_id) - order.indexOf(b.shift_reports.sub_department_id) || Date.parse(b.ended_at) - Date.parse(a.ended_at));
@@ -718,11 +736,11 @@ async function manager() {
     current = {cols:['القسم الفرعي','الماكينة','التاريخ','الوردية','إجمالي الوردية'], rows:Object.values(groups)
       .sort((a, b) => b.r.production_date.localeCompare(a.r.production_date) || a.r.shift_code.localeCompare(b.r.shift_code) || order.indexOf(a.s.id) - order.indexOf(b.s.id) || a.machine.localeCompare(b.machine))
       .map(g => ({color:style(g.s.code)[0], cells:[g.s.name, g.machine, g.r.production_date, g.r.shift_code === 'morning' ? 'صباحية' : 'مسائية', g.count ? `${g.total} تشغيلة مكتملة` : `${g.total.toLocaleString('en')} ${g.unit}`]}))};
-  } else current = {cols:['القسم','رقم الماكينة','Product Name','Batch number','Start','End','إجمالي الوقت','العدد بالـ box','الكمية','التوالف','التوالف الفعلية','الفني / المشرف'], rows:list.map(x => {
+  } else current = {cols:['القسم','رقم الماكينة','Product Name','Batch number','Start','End','إجمالي الوقت','الكمية','التوالف','الفني / المشرف'], rows:list.map(x => {
     const s = subOf(x);
     return {color:style(s.code)[0], cells:[s.name, machineName(s.id, x.machine_id) || '—', x.batches.products.name, x.batches.batch_no, when(x.started_at),
-      x.is_finished ? when(x.ended_at) : 'قيد التنفيذ', duration(x.started_at, x.ended_at), String(x.box_qty ?? '—'), x.produced_qty === null ? '—' : `${(+x.produced_qty).toLocaleString('en')} ${x.unit}`,
-      x.rejected_qty === null ? '—' : String(+x.rejected_qty), actualWaste(x, all), x.performed_by || '—']};
+      x.is_finished ? when(x.ended_at) : 'قيد التنفيذ', duration(x.started_at, x.ended_at), qtyText(x),
+      actualWaste(x, all) !== '—' ? actualWaste(x, all) : x.rejected_qty === null ? '—' : String(+x.rejected_qty), x.performed_by || '—']};
   })};
   $('mtitle').textContent = TITLE[v] + ` · ${current.rows.length}`;
   if (v === 'dept') $('mtitle').textContent += ` · من ${from} إلى ${to}`;
@@ -779,10 +797,10 @@ function summarize(records, operator) {
   const groups = {};
   for (const x of records) {
     const sub = ctx.subs.find(s => s.id === x.shift_reports.sub_department_id), name = x.batches.products.name;
-    const g = groups[sub.id + '|' + name] ||= {sub, name, batches:new Set()};
+    const g = groups[sub.id + '|' + name] ||= {sub, name, dept:deptCode(x.shift_reports.department_id), batches:new Set()};
     g.batches.add(x.batches.batch_no);
   }
-  return Object.values(groups).sort((a, b) => ACTIVE.indexOf(a.sub.code) - ACTIVE.indexOf(b.sub.code) || a.name.localeCompare(b.name)).map(g => {
+  return Object.values(groups).sort((a, b) => rank(a.sub.code, a.dept) - rank(b.sub.code, b.dept) || a.name.localeCompare(b.name)).map(g => {
     const list = [...g.batches].sort((a, b) => a.localeCompare(b, 'en', {numeric:true}));
     const row = [g.name, String(list.length), list[0], list[list.length - 1]];
     return {color:style(g.sub.code)[0], cells:operator ? row : [g.sub.name, ...row]};
@@ -845,7 +863,7 @@ async function syncMP() {
   }
 }
 let mpOpen = false, mpShiftSeen = '', mpTimeKey = '';
-const mpExpired = () => { const t = load(mpTimeKey, null); return !!t && Date.now() - t > 30 * 6e4; };
+const mpExpired = () => { const t = load(mpTimeKey, null); return !!t && Date.now() - t > 10 * 6e4; };
 async function mpSetup() {
   const op = ctx.role === 'operator';
   $('mpentry').classList.add('hide'); $('mpedit').classList.add('hide'); $('mpcard').classList.toggle('hide', op);
@@ -858,7 +876,7 @@ async function mpSetup() {
   if (!row) try { [row] = await get(db.from('manpower').select('*').match({sub_department_id:ctx.sub_department_id, work_date:now.production_date, shift_code:now.shift_code})); if (row) keep(key, row); }
     catch { row = load(key, null); }
   ['present', 'absent', 'on_leave', 'daily', 'office'].forEach((f, i) => $('mp' + (i + 1)).value = row ? row[f] ?? 0 : '');
-  $('mpstate').textContent = row ? (mpMine(now) ? '⏳ محفوظة على الهاتف وبانتظار الإنترنت' : '✓ سُجلت عمالة هذه الوردية (التصحيح خلال نصف ساعة)') : 'لم تُسجل عمالة هذه الوردية بعد';
+  $('mpstate').textContent = row ? (mpMine(now) ? '⏳ محفوظة على الهاتف وبانتظار الإنترنت' : '✓ سُجلت عمالة هذه الوردية (التصحيح خلال 10 دقائق)') : 'لم تُسجل عمالة هذه الوردية بعد';
   $('mpsave').textContent = row ? 'تعديل العمالة' : 'حفظ العمالة';
   mpTimeKey = `mpt-${me.id}-${now.production_date}-${now.shift_code}`;
   if (row && !load(mpTimeKey, null)) keep(mpTimeKey, row.updated_at ? Date.parse(row.updated_at) : Date.now());
@@ -870,7 +888,7 @@ $('mpsave').onclick = async () => { try {
   const v = [1, 2, 3, 4, 5].map(i => $('mp' + i).value);
   if (v.some(x => x === '' || !Number.isInteger(+x) || +x < 0)) throw new Error('اكتب الأعداد الخمسة أولًا (أو 0)');
   const now = shiftAt(Date.now()), [present, absent, on_leave, daily, office] = v.map(Number);
-  if (mpExpired()) { mpOpen = false; await mpSetup(); throw new Error('انتهت مهلة تعديل العمالة (نصف ساعة)'); }
+  if (mpExpired()) { mpOpen = false; await mpSetup(); throw new Error('انتهت مهلة تعديل العمالة (10 دقائق)'); }
   const row = {sub_department_id:ctx.sub_department_id, work_date:now.production_date, shift_code:now.shift_code, present, absent, on_leave, daily, office};
   keep(`mp-${me.id}-${now.production_date}-${now.shift_code}`, row);
   keep('mpq', [...mpQueue().filter(q => !(q.uid === me.id && q.row.work_date === row.work_date && q.row.shift_code === row.shift_code)), {uid:me.id, row}]);
@@ -891,7 +909,7 @@ async function mpReport() {
   if (date !== $('mpdate').value || shift !== $('mpshift').value) return;
   const shared = ctx.depts.find(d => d.code === 'SHARED')?.id;
   const subs = ctx.subs.filter(s => ACTIVE.includes(s.code) && (ctx.role !== 'department_manager' || s.department_id === ctx.department_id || s.department_id === shared))
-    .sort((a, b) => ACTIVE.indexOf(a.code) - ACTIVE.indexOf(b.code));
+    .sort((a, b) => { const d = ctx.role === 'department_manager' ? deptCode(ctx.department_id) : null; return d ? rank(a.code, d) - rank(b.code, d) : ALL_ORDER.indexOf(a.code) - ALL_ORDER.indexOf(b.code); });
   const fields = ['present', 'absent', 'on_leave', 'daily', 'office'], total = [0, 0, 0, 0, 0];
   const lines = subs.map(s => {
     const row = data.find(x => x.sub_department_id === s.id);
@@ -966,23 +984,74 @@ document.querySelectorAll('[data-cal]').forEach(box => box.onclick = () => {
   $('cal').classList.remove('hide'); drawCal();
 });
 
+async function refreshInbox() {
+  if (!me || !navigator.onLine || stale) return;
+  const msgs = await get(db.from('messages').select('id,user_id,department_id').order('created_at', {ascending:false}).limit(100));
+  const mine = await get(db.from('message_receipts').select('message_id,read_at').eq('user_id', me.id).order('delivered_at', {ascending:false}).limit(500));
+  const others = msgs.filter(m => m.user_id !== me.id), got = new Set(mine.map(r => r.message_id)), read = new Set(mine.filter(r => r.read_at).map(r => r.message_id));
+  const fresh = others.filter(m => !got.has(m.id)).map(m => ({message_id:m.id}));
+  if (fresh.length) await get(db.from('message_receipts').upsert(fresh, {onConflict:'message_id,user_id', ignoreDuplicates:true}));
+  const count = {};
+  for (const m of others) if (!read.has(m.id)) count[m.department_id || ''] = (count[m.department_id || ''] || 0) + 1;
+  let total = 0;
+  for (const o of $('room').options) { const n = count[o.value] || 0; total += n; o.textContent = o.dataset.name + (n ? ` (${n} جديدة)` : ''); }
+  $('badge').textContent = total ? String(total) : '';
+}
+let inboxTimer;
+async function markRead(id) {
+  try {
+    await get(db.from('message_receipts').upsert([{message_id:id}], {onConflict:'message_id,user_id', ignoreDuplicates:true}));
+    await get(db.from('message_receipts').update({read_at:new Date().toISOString()}).eq('message_id', id).eq('user_id', me.id).is('read_at', null));
+    clearTimeout(inboxTimer); inboxTimer = setTimeout(() => refreshInbox().catch(() => {}), 500);
+  } catch {}
+}
+// تُحسب «قرأها» فقط عندما تظهر الرسالة على الشاشة
+const seen = window.IntersectionObserver ? new IntersectionObserver(list => list.forEach(e => {
+  if (e.isIntersecting && !document.hidden) { seen.unobserve(e.target); markRead(e.target.dataset.id); }
+}), {threshold:0.6}) : null;
+async function showInfo(id, box) {
+  if (box.childElementCount) return box.replaceChildren();
+  try {
+    const list = await get(db.from('message_receipts').select('user_name,delivered_at,read_at').eq('message_id', id).order('delivered_at'));
+    box.replaceChildren(...(list.length ? list.map(r => el('div', r.read_at ? `👁️ ${r.user_name}: قرأها ${when(r.read_at)}` : `✓ ${r.user_name}: وصلته ${when(r.delivered_at)} ولم يقرأها`)) : [el('div', 'لم تصل لأحد بعد')]));
+  } catch (e) { fail(e); }
+}
 async function chat() {
   let q = db.from('messages').select('*').order('created_at', {ascending:false}).limit(40);
   q = $('room').value ? q.eq('department_id', $('room').value) : q.is('department_id', null);
-  $('chat').replaceChildren(...(await get(q)).reverse().map(m => {
-    const b = el('div', m.body, {className:'bub'}); b.append(el('small', `${m.sender} · ${when(m.created_at)}`));
-    if (m.user_id === me.id || ctx.role === 'admin') b.append(el('button', '🗑️ حذف', {className:'del', onclick:async () => {
-      if (!confirm('حذف هذه الرسالة للجميع؟')) return;
-      try {
-        const gone = await get(db.from('messages').delete().eq('id', m.id).select('id'));
-        if (!gone.length) throw new Error('لا تملك صلاحية حذف هذه الرسالة');
-        await chat();
-      } catch (e) { fail(e); }
-    }}));
+  const list = (await get(q)).reverse();
+  $('chat').replaceChildren(...list.map(m => {
+    const b = el('div', m.body, {className:'bub'}), info = el('div', '', {className:'info'});
+    b.append(el('small', `${m.sender} · ${when(m.created_at)}`), el('button', 'ℹ️ معلومات', {type:'button', className:'inf', onclick:() => showInfo(m.id, info)}));
+    if ((m.user_id === me.id || ctx.role === 'admin') && editable(m.created_at)) {
+      const del = el('button', '🗑️ حذف', {className:'del', onclick:async () => {
+        if (!confirm('حذف هذه الرسالة للجميع؟')) return;
+        try {
+          const gone = await get(db.from('messages').delete().eq('id', m.id).select('id'));
+          if (!gone.length) throw new Error('انتهت مهلة الحذف (10 دقائق)');
+          await chat();
+        } catch (e) { fail(e); }
+      }});
+      del.dataset.until = Date.parse(m.created_at) + LOCK; b.append(del);
+    }
+    b.append(info);
+    if (m.user_id !== me.id && seen) { b.dataset.id = m.id; seen.observe(b); }
     return b;
   }));
   $('chat').scrollTop = $('chat').scrollHeight;
 }
+// تنبيه بالصوت وإشعار الهاتف (والتطبيق مفتوح أو في الخلفية)
+let audio;
+document.addEventListener('click', () => {
+  try { audio ||= new AudioContext(); } catch {}
+  if (window.Notification && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
+}, {once:true});
+function alertMessage(m) {
+  try { const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = 880; g.gain.value = 0.15; o.connect(g); g.connect(audio.destination); o.start(); o.stop(audio.currentTime + 0.25); } catch {}
+  if (window.Notification && Notification.permission === 'granted') navigator.serviceWorker?.ready.then(r => r.showNotification('رسالة من ' + m.sender, {body:m.body.slice(0, 100), icon:'icon-192.png', tag:m.id})).catch(() => {});
+}
+setInterval(() => refreshInbox().catch(() => {}), 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && me) { chat().catch(() => {}); refreshInbox().catch(() => {}); } });
 $('room').onchange = () => chat().catch(fail);
 $('send').onclick = async () => { try {
   const body = $('text').value.trim(); if (!body) return;
@@ -993,8 +1062,8 @@ function live() {
   if (channel) db.removeChannel(channel);
   channel = db.channel('live')
     .on('postgres_changes', {event:'INSERT', schema:'public', table:'messages'}, ({new:m}) => {
-      if (m.user_id !== me.id) { say('🔔 ' + m.sender + ': ' + m.body.slice(0, 60)); navigator.vibrate?.(200); }
-      chat().catch(fail);
+      if (m.user_id !== me.id) { say('🔔 ' + m.sender + ': ' + m.body.slice(0, 60)); navigator.vibrate?.(200); alertMessage(m); }
+      chat().catch(fail); refreshInbox().catch(() => {});
     })
     .on('postgres_changes', {event:'DELETE', schema:'public', table:'messages'}, () => chat().catch(() => {}))
     .on('postgres_changes', {event:'INSERT', schema:'public', table:'production_records'}, () => {
