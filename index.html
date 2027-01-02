@@ -160,12 +160,48 @@ body.mgr .fold:not(.closed)>b{margin-bottom:8px}
 .nbadge{display:inline-block;background:#F3263D;color:#fff;border-radius:20px;min-width:24px;padding:0 7px;font-size:14px;text-align:center;margin-inline-start:6px}.nbadge:empty{display:none}
 .bub button.inf,body.mgr .bub button.inf{width:auto;min-height:0;margin:4px 0 0 6px;padding:2px 10px;font-size:13px;background:#fff;color:#0755D9;border:1px solid #D5E0FF;box-shadow:none}
 .bub .info{font-size:13px;font-weight:600;margin-top:4px}
+#ui{display:flex;gap:6px;align-items:center;justify-content:flex-start;margin-bottom:8px;position:relative;z-index:4}
+#ui button,body.mgr #ui button{width:auto;min-height:0;margin:0;padding:5px 11px;font-size:14px;border-radius:30px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.3);box-shadow:none}
+#ui b{font-size:13px;min-width:44px;text-align:center;color:#fff}
+/* صفحة المشغل */
+body.op{background:color-mix(in srgb,var(--c) 7%,#f6f7ff)}
+body.op header{background:radial-gradient(circle at 12% 110%,rgba(255,255,255,.22) 0 70px,transparent 71px),radial-gradient(circle at 30% -20%,rgba(255,255,255,.14) 0 90px,transparent 91px),linear-gradient(135deg,var(--c),#172554);padding-bottom:26px}
+body.op .card{border:1px solid color-mix(in srgb,var(--c) 20%,#fff);box-shadow:0 8px 22px color-mix(in srgb,var(--c) 12%,transparent)}
+body.op #entry,body.op #mpentry{border-top:7px solid var(--c)}
+body.op #entry input,body.op #entry select{border-color:color-mix(in srgb,var(--c) 28%,#fff)}
+body.op .total{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,#fff),#fff);border:1px solid color-mix(in srgb,var(--c) 25%,#fff)}
+body.op .card.fold{padding:10px;border-right:7px solid var(--c)}
+body.op .fold>b{display:flex;align-items:center;cursor:pointer;position:relative;padding:10px 10px 10px 40px;border-radius:16px;font-size:18px;color:#172554;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 18%,#fff),#fff)}
+body.op .fold>b .ic{width:46px;height:46px;padding:10px;margin:0 0 0 10px;border-radius:50%;background:var(--c);color:#fff}
+body.op .fold>b::after{content:'';position:absolute;left:16px;top:50%;width:10px;height:10px;border:solid #172554;border-width:0 2.5px 2.5px 0;transform:translateY(-30%) rotate(-135deg)}
+body.op .fold.closed>b::after{transform:translateY(-70%) rotate(45deg)}
+body.op .fold.closed>:not(b){display:none!important}
+body.op .fold:not(.closed)>b{margin-bottom:8px}
+body.op th{background:var(--c)}
+/* الوضع الليلي */
+body.dark{background:#0b1120!important;color:#e2e8f0!important}
+body.dark.mgr header{background:linear-gradient(135deg,#0a1f5c,#0b3a8f)!important}
+body.dark :is(.card,details,.rec,.panel,.calbox){background:#1e293b!important;color:#e2e8f0!important;border-top-color:#334155;border-bottom-color:#334155;border-left-color:#334155}
+body.dark :is(input,select,.dt span,.col){background-color:#0f172a!important;color:#e2e8f0!important;border-color:#334155!important}
+body.dark :is(.card,.panel,.calbox) :is(label,b,small,p,strong):not(.wait):not(.badge){color:#e2e8f0!important}
+body.dark :is(.total,.bub,.tw>p,#mtitle,.dt b){background-color:#0f172a!important;background-image:none;color:#e2e8f0!important;border-color:#334155!important}
+body.dark .fold>b{background:#0f172a!important;color:#e2e8f0!important}body.dark .fold>b::after{border-color:#e2e8f0!important}
+body.dark :is(.tabs button:not(.on),.sug button,.bub button,#mpedit,#eye,.half button:not(.on),.panel .grid button:not(.on),#calgrid button:not(.on),.calhead button,#calcancel){background:#0f172a!important;color:#e2e8f0!important;border-color:#334155!important}
+body.dark .tabs button.on{background:#2563eb!important;color:#fff!important}
+body.dark td{background:color-mix(in srgb,var(--c,#334155) 20%,#1e293b)!important;color:#e2e8f0!important;border-color:#334155!important}
+body.dark td:first-child{background:var(--c,#334155)!important;color:#fff!important}
+body.dark #mptable tr.sum td{background:#0f172a!important}
+body.dark .tw{border-color:#334155!important}
+body.dark .dt span{background-image:none!important}body.dark .seg button:not(.on){background:#0f172a!important;color:#e2e8f0!important}body.dark #mpstate{color:#86efac}
+body.dark #contbox{background:#422006;color:#fde68a}
+body.dark td .wait{color:#92400e}
+@media print{#ui{display:none}}
 @media print{body[data-print] #home>*{display:none!important}body[data-print="oprep"] #oprep,body[data-print="mrep"] #mrep,body[data-print="mpcard"] #mpcard,body[data-print="sumcard"] #sumcard{display:block!important;zoom:1!important}
 #mpcard>b,#sumcard>b{display:block!important}
 .tabs,.row{display:none!important}.tw{overflow:visible;border:0}table{font-size:11px}main{max-width:none}#mrep>b{display:block!important}#oprep.hide{display:none}
 header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 41</small> <small id="net"></small></header>
+<header><div id="ui" dir="ltr"><button type="button" id="zminus" aria-label="تصغير الخط">A−</button><b id="zval"></b><button type="button" id="zplus" aria-label="تكبير الخط">A+</button><button type="button" id="dark" aria-label="الوضع الليلي">🌙</button></div><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 42</small> <small id="net"></small></header>
 <main>
 <div id="msg"></div>
 <section id="login" class="card hide">
@@ -174,14 +210,14 @@ header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}
   <button id="go">دخول</button>
 </section>
 <section id="home" class="hide">
-  <div id="mpentry" class="card hide"><b>👥 عمالة الوردية (مرة واحدة في بدايتها)</b>
+  <div id="mpentry" class="card hide"><b>👥 عدد العاملين بالوردية (مرة واحدة في بدايتها)</b>
     <div id="mpstate"></div>
     <div class="row"><label>حضور<input id="mp1" type="number" inputmode="numeric" enterkeyhint="next" min="0"></label><label>غياب<input id="mp2" type="number" inputmode="numeric" enterkeyhint="next" min="0"></label><label>إجازة<input id="mp3" type="number" inputmode="numeric" enterkeyhint="next" min="0"></label></div>
     <label>العمالة اليومية الحاضرة<input id="mp4" type="number" inputmode="numeric" enterkeyhint="next" min="0"></label>
     <label>عدد عمالة المكتب<input id="mp5" type="number" inputmode="numeric" enterkeyhint="done" min="0"></label>
-    <button id="mpsave">حفظ العمالة</button>
+    <button id="mpsave">إرسال عدد العاملين</button>
   </div>
-  <button id="mpedit" type="button" class="hide">✏️ تصحيح عمالة الوردية</button>
+  <button id="mpedit" type="button" class="hide">✏️ تصحيح عدد العاملين</button>
   <div id="entry" class="card">
     <label id="sbox" class="req">التشغيلة تابعة لقسم<select id="serve"></select></label>
     <label id="mbox" class="req">Machine Number<select id="machine"></select></label>
@@ -202,7 +238,7 @@ header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}
     <div id="queue"></div>
     <div id="total" class="total"></div>
   </div>
-  <div id="oprep" class="card">
+  <div id="oprep" class="card fold closed"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>التشغيلات السابقة</b>
     <div class="row"><select id="range"><option value="1">تقرير اليوم</option><option value="7">التقرير الأسبوعي</option></select></div><div class="row"><button class="arrow" id="prev">‹ السابق</button><b id="dlabel"></b><button class="arrow" id="next">التالي ›</button><input id="day" type="hidden"></div>
     <div id="list"></div>
     <div class="row"><button id="share">مشاركة</button><button id="csv">Excel</button><button id="pdf">PDF</button></div>
@@ -605,9 +641,19 @@ $('add').onclick = async () => { try {
 let ops = [];
 async function report() {
   if (ctx.role !== 'operator') return manager();
-  const month = new Date(Date.now() - 31 * 864e5).toISOString().slice(0,10);
-  rows = await cached('rep-' + me.id, db.from('shift_reports').select('*, production_records(*, batches(batch_no, products(name)))')
-    .gte('production_date', month).order('production_date', {ascending:false}));
+  const today = shiftAt(Date.now()).production_date, year = today.slice(0,4), jan = year + '-01-01';
+  const back = new Date(Date.parse(today) - 60 * 864e5).toISOString().slice(0,10), start = back < jan ? back : jan;
+  try { // كل سجلات السنة على دفعات (60 يومًا على الأقل لاستكمال التشغيلات المعلقة)
+    const out = [];
+    for (let from = 0; ; from += 1000) {
+      const page = await get(db.from('shift_reports').select('*, production_records(*, batches(batch_no, products(name)))')
+        .gte('production_date', start).order('production_date', {ascending:false}).order('id').range(from, from + 999));
+      out.push(...page);
+      if (page.length < 1000) break;
+    }
+    rows = out;
+    try { keep('rep-' + me.id, rows); } catch {}
+  } catch (e) { const old = load('rep-' + me.id, null); if (!old || e.code) throw e; rows = old; }
   const all = rows.flatMap(r => r.production_records.map(x => ({...x, shift:r})));
   const now = shiftAt(Date.now()), mine = ctx.subs.find(s => s.id === ctx.sub_department_id), [color, unit] = style(mine.code);
   const current = all.filter(x => x.shift.production_date === now.production_date && x.shift.shift_code === now.shift_code);
@@ -616,28 +662,36 @@ async function report() {
     el('strong', COUNT_ONLY.includes(mine.code) || !unit ? `${current.filter(x => x.is_finished).length} تشغيلة مكتملة`
       : Object.entries(current.reduce((t, x) => { t[x.unit] = (t[x.unit] || 0) + net(x, all); return t; }, {})).map(([u, n]) => `${n.toLocaleString('en')} ${u}`).join(' + ') || '0'));
   const time = x => x.ended_at || x.created_at;
-  ops = merged(all).sort((a, b) => time(a) < time(b) ? 1 : -1).slice(0, 30);
-  if (!ops.length) return $('list').replaceChildren(el('p', 'لا توجد عمليات بعد'));
+  ops = merged(all).filter(x => x.shift.production_date >= jan || !x.is_finished).sort((a, b) => time(a) < time(b) ? 1 : -1);
+  if (!ops.length) return $('list').replaceChildren(el('p', 'لا توجد تشغيلات بعد'));
+  const withMachine = machines(mine).length > 0, withRejects = REJECTS.includes(mine.code) || ops.some(x => x.rejected_qty != null);
+  const who = mine.code === 'SHARED_WAREHOUSE' ? 'المسؤول عن التسليم' : TECH[mine.code] ? 'المشرف' : 'الفني';
   const table = el('table', '', {className:'ops'}), head = el('tr');
-  head.append(...['Product', 'Batch', 'Start', 'End', 'الكمية', 'الحالة', ''].map(c => el('th', c))); table.append(head);
+  head.append(...['Product', 'Batch', ...(withMachine ? ['Machine'] : []), 'Start', 'End', 'عدد الساعات', 'الكمية', ...(withRejects ? ['التوالف'] : []), who, 'الحالة', ''].map(c => el('th', c)));
+  table.append(head);
   for (const x of ops) {
     const tr = el('tr'); tr.style.setProperty('--c', color);
     const cell = (t, cls) => { const td = el('td'); td.append(el('span', t, {className:cls || ''})); return td; };
     const del = el('td');
-    if (x.shift.user_id === me.id && editable(x.created_at)) del.append(Object.assign(el('button', '✖', {onclick:async () => {
-      if (!confirm('حذف آخر تسجيل لهذه التشغيلة؟')) return;
-      try {
-        if (!(await get(db.from('production_records').delete().eq('id', x.id).select('id'))).length) throw new Error('انتهت مهلة الحذف (10 دقائق)');
-        await report();
-      } catch (e) { fail(e); }
-    }}), {}));
-    if (del.lastChild?.dataset) del.lastChild.dataset.until = Date.parse(x.created_at) + LOCK;
-    tr.append(cell(x.batches.products.name), cell(x.batches.batch_no), cell(when(x.started_at)), cell(x.ended_at ? when(x.ended_at) : '—'),
-      cell(qtyText(x)), cell(x.is_finished ? '✅ منتهية' : 'قيد التنفيذ', x.is_finished ? '' : 'wait'), del);
+    if (x.shift.user_id === me.id && editable(x.created_at)) {
+      const b = el('button', '✖', {onclick:async () => {
+        if (!confirm('حذف آخر تسجيل لهذه التشغيلة؟')) return;
+        try {
+          if (!(await get(db.from('production_records').delete().eq('id', x.id).select('id'))).length) throw new Error('انتهت مهلة الحذف (10 دقائق)');
+          await report();
+        } catch (e) { fail(e); }
+      }});
+      if (b.dataset) b.dataset.until = Date.parse(x.created_at) + LOCK;
+      del.append(b);
+    }
+    tr.append(cell(x.batches.products.name), cell(x.batches.batch_no), ...(withMachine ? [cell(machineName(mine.id, x.machine_id) || '—')] : []),
+      cell(when(x.started_at)), cell(x.ended_at ? when(x.ended_at) : '—'), cell(duration(x.started_at, x.ended_at)), cell(qtyText(x)),
+      ...(withRejects ? [cell(x.rejected_qty == null ? '—' : String(+x.rejected_qty))] : []), cell(x.performed_by || '—'),
+      cell(x.is_finished ? '✅ منتهية' : 'قيد التنفيذ', x.is_finished ? '' : 'wait'), del);
     table.append(tr);
   }
   const box = el('div', '', {className:'tw'}); box.append(table);
-  $('list').replaceChildren(el('b', `آخر ${ops.length} عملية (الأحدث أولًا)`), box);
+  $('list').replaceChildren(el('b', `${ops.length} تشغيلة منذ بداية ${year} (الأحدث أولًا)`), box);
 }
 $('range').onchange = () => report().catch(fail);
 const move = n => { $('day').value = new Date(Date.parse($('day').value) + n * 864e5).toISOString().slice(0,10); paint(); report().catch(fail); };
@@ -648,9 +702,9 @@ const qtyText = x => x.produced_qty === null ? '—' : `${(+x.produced_qty).toLo
 const LOCK = 10 * 6e4, editable = t => Date.now() - Date.parse(t) < LOCK;
 // إخفاء أزرار الحذف بعد انتهاء المهلة
 setInterval(() => document.querySelectorAll('[data-until]').forEach(b => { if (Date.now() > +b.dataset.until) b.remove(); }), 15000);
-const table = () => [['Product','Batch number','Start','End','Quantity','Unit','Status','Technician','Machine','Box'],
+const table = () => [['Product','Batch number','Start','End','Quantity','Unit','Status','Technician','Machine','Box','Hours','Rejects'],
   ...ops.map(x => [x.batches.products.name, x.batches.batch_no, when(x.started_at), when(x.ended_at), x.produced_qty, x.unit,
-    x.is_finished ? 'منتهية' : 'قيد التنفيذ', x.performed_by, machineName(x.shift.sub_department_id, x.machine_id), x.box_qty ?? ''])];
+    x.is_finished ? 'منتهية' : 'قيد التنفيذ', x.performed_by, machineName(x.shift.sub_department_id, x.machine_id), x.box_qty ?? '', duration(x.started_at, x.ended_at), x.rejected_qty ?? ''])];
 $('csv').onclick = () => {
   const cell = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
   el('a', '', {download:'solid.csv', href:URL.createObjectURL(new Blob(['\ufeff' + table().map(l => l.map(cell).join(',')).join('\n')], {type:'text/csv'}))}).click();
@@ -859,7 +913,7 @@ async function syncMP() {
     if (session?.user.id !== me.id) return;
     const {error} = await db.from('manpower').upsert(q.row);
     if (!error) keep('mpq', mpQueue().filter(x => !(x.uid === q.uid && JSON.stringify(x.row) === JSON.stringify(q.row))));
-    else if (error.code) say('خطأ في حفظ العمالة: ' + error.message);
+    else if (error.code) say('خطأ في إرسال عدد العاملين: ' + error.message);
   }
 }
 let mpOpen = false, mpShiftSeen = '', mpTimeKey = '';
@@ -876,8 +930,8 @@ async function mpSetup() {
   if (!row) try { [row] = await get(db.from('manpower').select('*').match({sub_department_id:ctx.sub_department_id, work_date:now.production_date, shift_code:now.shift_code})); if (row) keep(key, row); }
     catch { row = load(key, null); }
   ['present', 'absent', 'on_leave', 'daily', 'office'].forEach((f, i) => $('mp' + (i + 1)).value = row ? row[f] ?? 0 : '');
-  $('mpstate').textContent = row ? (mpMine(now) ? '⏳ محفوظة على الهاتف وبانتظار الإنترنت' : '✓ سُجلت عمالة هذه الوردية (التصحيح خلال 10 دقائق)') : 'لم تُسجل عمالة هذه الوردية بعد';
-  $('mpsave').textContent = row ? 'تعديل العمالة' : 'حفظ العمالة';
+  $('mpstate').textContent = row ? (mpMine(now) ? '⏳ محفوظة على الهاتف وبانتظار الإنترنت' : '✓ سُجل عدد العاملين بالوردية (التصحيح خلال 10 دقائق)') : 'لم تسجل عدد العاملين بالوردية';
+  $('mpsave').textContent = row ? 'تعديل عدد العاملين' : 'إرسال عدد العاملين';
   mpTimeKey = `mpt-${me.id}-${now.production_date}-${now.shift_code}`;
   if (row && !load(mpTimeKey, null)) keep(mpTimeKey, row.updated_at ? Date.parse(row.updated_at) : Date.now());
   if (mpExpired()) mpOpen = false;
@@ -888,11 +942,11 @@ $('mpsave').onclick = async () => { try {
   const v = [1, 2, 3, 4, 5].map(i => $('mp' + i).value);
   if (v.some(x => x === '' || !Number.isInteger(+x) || +x < 0)) throw new Error('اكتب الأعداد الخمسة أولًا (أو 0)');
   const now = shiftAt(Date.now()), [present, absent, on_leave, daily, office] = v.map(Number);
-  if (mpExpired()) { mpOpen = false; await mpSetup(); throw new Error('انتهت مهلة تعديل العمالة (10 دقائق)'); }
+  if (mpExpired()) { mpOpen = false; await mpSetup(); throw new Error('انتهت مهلة تعديل عدد العاملين (10 دقائق)'); }
   const row = {sub_department_id:ctx.sub_department_id, work_date:now.production_date, shift_code:now.shift_code, present, absent, on_leave, daily, office};
   keep(`mp-${me.id}-${now.production_date}-${now.shift_code}`, row);
   keep('mpq', [...mpQueue().filter(q => !(q.uid === me.id && q.row.work_date === row.work_date && q.row.shift_code === row.shift_code)), {uid:me.id, row}]);
-  mpOpen = false; await mpSetup(); say(mpMine(now) ? 'حُفظت على الهاتف وستُرفع عند توفر الإنترنت' : '✓ تم حفظ العمالة');
+  mpOpen = false; await mpSetup(); say(mpMine(now) ? 'حُفظت على الهاتف وستُرفع عند توفر الإنترنت' : '✓ تم إرسال عدد العاملين');
 } catch (e) { fail(e); } };
 $('mpedit').onclick = () => { mpOpen = true; mpSetup().catch(fail); };
 setInterval(() => { if (mpExpired()) { mpOpen = false; $('mpedit').classList.add('hide'); if ($('mpstate').textContent.startsWith('✓') || $('mpstate').textContent.startsWith('⏳')) $('mpentry').classList.add('hide'); } }, 30000);
@@ -1016,6 +1070,20 @@ async function showInfo(id, box) {
     box.replaceChildren(...(list.length ? list.map(r => el('div', r.read_at ? `👁️ ${r.user_name}: قرأها ${when(r.read_at)}` : `✓ ${r.user_name}: وصلته ${when(r.delivered_at)} ولم يقرأها`)) : [el('div', 'لم تصل لأحد بعد')]));
   } catch (e) { fail(e); }
 }
+// ===== حجم الخط والوضع الليلي =====
+const ui = {z:100, dark:false, ...load('ui', {})};
+function applyUI() {
+  ui.z = Math.min(200, Math.max(50, ui.z));
+  for (const e of [document.querySelector('main'), $('title'), $('sub'), $('net')]) e.style.zoom = ui.z / 100;
+  document.body.classList.toggle('dark', ui.dark);
+  $('zval').textContent = ui.z + '%'; $('dark').textContent = ui.dark ? '☀️' : '🌙';
+  keep('ui', ui);
+}
+$('zminus').onclick = () => { ui.z -= 10; applyUI(); };
+$('zplus').onclick = () => { ui.z += 10; applyUI(); };
+$('dark').onclick = () => { ui.dark = !ui.dark; applyUI(); };
+applyUI();
+
 async function chat() {
   let q = db.from('messages').select('*').order('created_at', {ascending:false}).limit(40);
   q = $('room').value ? q.eq('department_id', $('room').value) : q.is('department_id', null);
