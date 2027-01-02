@@ -109,7 +109,7 @@ body.mgr .bub{background:var(--bg);border:1px solid var(--border);color:var(--te
 body.mgr .bub button.del{background:var(--white);color:var(--red);border:1px solid var(--red)}
 body.mgr #msg{background:var(--navy)}
 /* مطابقة الصورة المرجعية */
-body.mgr header{min-height:150px;padding:28px 22px 44px;border-radius:0;overflow:hidden;box-shadow:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20100%27%20fill%3D%27none%27%20stroke%3D%27none%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2062C70%2030%20140%2092%20250%2070S370%2030%20400%2040V100H0z%27%20fill%3D%27%230755D9%27%20opacity%3D%27.55%27/%3E%3Cpath%20d%3D%27M0%2078C90%2056%20160%20100%20270%2086S370%2062%20400%2066V100H0z%27%20fill%3D%27%23EAF2FF%27/%3E%3C/svg%3E") bottom/100% 72px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2080%2072%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20%3E%3Cg%20fill%3D%27%23EAF2FF%27%20stroke%3D%27none%27%3E%3Cpath%20d%3D%27M6%2070V40l18%2010V40l18%2010V34h34v36z%27/%3E%3Cpath%20d%3D%27M12%2040l2-22h7l2%2026zM28%2044l1-20h7l1%2020z%27/%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2710%27%20r%3D%276%27/%3E%3Ccircle%20cx%3D%2729%27%20cy%3D%277%27%20r%3D%277%27/%3E%3Ccircle%20cx%3D%2739%27%20cy%3D%279%27%20r%3D%275%27/%3E%3C/g%3E%3Cg%20fill%3D%27%230755D9%27%20stroke%3D%27none%27%3E%3Cpath%20d%3D%27M14%2056h8v7h-8zM28%2056h8v7h-8zM42%2056h8v7h-8zM58%2054h11v16H58z%27/%3E%3C/g%3E%3C/svg%3E") left 28px top 24px/92px no-repeat,linear-gradient(135deg,var(--navy),var(--primary))}
+body.mgr header{min-height:150px;padding:28px 22px 44px;border-radius:0;overflow:hidden;box-shadow:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20100%27%20fill%3D%27none%27%20stroke%3D%27none%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2062C70%2030%20140%2092%20250%2070S370%2030%20400%2040V100H0z%27%20fill%3D%27%230755D9%27%20opacity%3D%27.55%27/%3E%3Cpath%20d%3D%27M0%2078C90%2056%20160%20100%20270%2086S370%2062%20400%2066V100H0z%27%20fill%3D%27%23EAF2FF%27/%3E%3C/svg%3E") bottom/100% 72px no-repeat,linear-gradient(135deg,var(--navy),var(--primary))}
 body.mgr header h1{font-size:28px}
 body.mgr main{margin-top:-14px;position:relative;z-index:3}
 body.mgr .card{border-radius:22px;box-shadow:0 8px 22px rgba(16,31,89,.10)}
@@ -174,7 +174,7 @@ body.op #sumcard,body.op .fold:has(#room){border:1.5px solid #c7d2fe}
 .tabs,.row{display:none!important}.tw{overflow:visible;border:0}table{font-size:11px}main{max-width:none}#mrep>b{display:block!important}#oprep.hide{display:none}
 header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><div id="ui" dir="ltr"><button type="button" id="aa" aria-label="حجم الخط">Aa</button><span id="zbox" class="hide"><button type="button" id="zminus">−</button><b id="zval"></b><button type="button" id="zplus">+</button></span></div><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 43</small> <small id="net"></small></header>
+<header><div id="ui" dir="ltr"><button type="button" id="aa" aria-label="حجم الخط">Aa</button><span id="zbox" class="hide"><button type="button" id="zminus">−</button><b id="zval"></b><button type="button" id="zplus">+</button></span></div><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 44</small> <small id="net"></small></header>
 <main>
 <div id="msg"></div>
 <section id="login" class="card hide">
@@ -1035,11 +1035,15 @@ async function markRead(id) {
 const seen = window.IntersectionObserver ? new IntersectionObserver(list => list.forEach(e => {
   if (e.isIntersecting && !document.hidden) { seen.unobserve(e.target); markRead(e.target.dataset.id); }
 }), {threshold:0.6}) : null;
+const EN = {'تحضير Solid':'Solid Preparation', 'الكبس':'Compression', 'الكسوة':'Coating', 'الشرائط':'Blistering', 'تغليف Solid':'Solid Packaging',
+  'تحضير Sterile':'Sterile Preparation', 'التعبئة':'Sterile Filling', 'الفحص النظري':'Visual Inspection', 'تغليف Sterile':'Sterile Packaging',
+  'مدير قسم Solid':'Solid Manager', 'مدير قسم Sterile':'Sterile Manager', 'مدير الإنتاج':'Production Manager'};
+const en = name => EN[name] || name;
 async function showInfo(id, box) {
   if (box.childElementCount) return box.replaceChildren();
   try {
     const list = await get(db.from('message_receipts').select('user_name,delivered_at,read_at').eq('message_id', id).order('delivered_at'));
-    box.replaceChildren(...(list.length ? list.map(r => el('div', r.read_at ? `👁️ ${r.user_name}: قرأها ${when(r.read_at)}` : `✓ ${r.user_name}: وصلته ${when(r.delivered_at)} ولم يقرأها`)) : [el('div', 'لم تصل لأحد بعد')]));
+    box.replaceChildren(...(list.length ? list.map(r => el('div', r.read_at ? `👁️ ${en(r.user_name)}: قرأها ${when(r.read_at)}` : `✓ ${en(r.user_name)}: وصلته ${when(r.delivered_at)} ولم يقرأها`)) : [el('div', 'لم تصل لأحد بعد')]));
   } catch (e) { fail(e); }
 }
 // ===== حجم الخط والوضع الليلي =====
@@ -1061,7 +1065,7 @@ async function chat() {
   const list = (await get(q)).reverse();
   $('chat').replaceChildren(...list.map(m => {
     const b = el('div', m.body, {className:'bub'}), info = el('div', '', {className:'info'});
-    b.append(el('small', `${m.sender} · ${when(m.created_at)}`), el('button', 'ℹ️ معلومات', {type:'button', className:'inf', onclick:() => showInfo(m.id, info)}));
+    b.append(el('small', `${en(m.sender)} · ${when(m.created_at)}`), el('button', 'ℹ️ معلومات', {type:'button', className:'inf', onclick:() => showInfo(m.id, info)}));
     if ((m.user_id === me.id || ctx.role === 'admin') && editable(m.created_at)) {
       const del = el('button', '🗑️ حذف', {className:'del', onclick:async () => {
         if (!confirm('حذف هذه الرسالة للجميع؟')) return;
@@ -1087,7 +1091,7 @@ document.addEventListener('click', () => {
 }, {once:true});
 function alertMessage(m) {
   try { const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = 880; g.gain.value = 0.15; o.connect(g); g.connect(audio.destination); o.start(); o.stop(audio.currentTime + 0.25); } catch {}
-  if (window.Notification && Notification.permission === 'granted') navigator.serviceWorker?.ready.then(r => r.showNotification('رسالة من ' + m.sender, {body:m.body.slice(0, 100), icon:'icon-192.png', tag:m.id})).catch(() => {});
+  if (window.Notification && Notification.permission === 'granted') navigator.serviceWorker?.ready.then(r => r.showNotification('رسالة من ' + en(m.sender), {body:m.body.slice(0, 100), icon:'icon-192.png', tag:m.id})).catch(() => {});
 }
 setInterval(() => refreshInbox().catch(() => {}), 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && me) { chat().catch(() => {}); refreshInbox().catch(() => {}); } });
@@ -1101,7 +1105,7 @@ function live() {
   if (channel) db.removeChannel(channel);
   channel = db.channel('live')
     .on('postgres_changes', {event:'INSERT', schema:'public', table:'messages'}, ({new:m}) => {
-      if (m.user_id !== me.id) { say('🔔 ' + m.sender + ': ' + m.body.slice(0, 60)); navigator.vibrate?.(200); alertMessage(m); }
+      if (m.user_id !== me.id) { say('🔔 ' + en(m.sender) + ': ' + m.body.slice(0, 60)); navigator.vibrate?.(200); alertMessage(m); }
       chat().catch(fail); refreshInbox().catch(() => {});
     })
     .on('postgres_changes', {event:'DELETE', schema:'public', table:'messages'}, () => chat().catch(() => {}))
