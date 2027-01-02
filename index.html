@@ -160,48 +160,21 @@ body.mgr .fold:not(.closed)>b{margin-bottom:8px}
 .nbadge{display:inline-block;background:#F3263D;color:#fff;border-radius:20px;min-width:24px;padding:0 7px;font-size:14px;text-align:center;margin-inline-start:6px}.nbadge:empty{display:none}
 .bub button.inf,body.mgr .bub button.inf{width:auto;min-height:0;margin:4px 0 0 6px;padding:2px 10px;font-size:13px;background:#fff;color:#0755D9;border:1px solid #D5E0FF;box-shadow:none}
 .bub .info{font-size:13px;font-weight:600;margin-top:4px}
-#ui{display:flex;gap:6px;align-items:center;justify-content:flex-start;margin-bottom:8px;position:relative;z-index:4}
-#ui button,body.mgr #ui button{width:auto;min-height:0;margin:0;padding:5px 11px;font-size:14px;border-radius:30px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.3);box-shadow:none}
-#ui b{font-size:13px;min-width:44px;text-align:center;color:#fff}
-/* صفحة المشغل */
-body.op{background:color-mix(in srgb,var(--c) 7%,#f6f7ff)}
-body.op header{background:radial-gradient(circle at 12% 110%,rgba(255,255,255,.22) 0 70px,transparent 71px),radial-gradient(circle at 30% -20%,rgba(255,255,255,.14) 0 90px,transparent 91px),linear-gradient(135deg,var(--c),#172554);padding-bottom:26px}
-body.op .card{border:1px solid color-mix(in srgb,var(--c) 20%,#fff);box-shadow:0 8px 22px color-mix(in srgb,var(--c) 12%,transparent)}
-body.op #entry,body.op #mpentry{border-top:7px solid var(--c)}
-body.op #entry input,body.op #entry select{border-color:color-mix(in srgb,var(--c) 28%,#fff)}
-body.op .total{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,#fff),#fff);border:1px solid color-mix(in srgb,var(--c) 25%,#fff)}
-body.op .card.fold{padding:10px;border-right:7px solid var(--c)}
-body.op .fold>b{display:flex;align-items:center;cursor:pointer;position:relative;padding:10px 10px 10px 40px;border-radius:16px;font-size:18px;color:#172554;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 18%,#fff),#fff)}
-body.op .fold>b .ic{width:46px;height:46px;padding:10px;margin:0 0 0 10px;border-radius:50%;background:var(--c);color:#fff}
-body.op .fold>b::after{content:'';position:absolute;left:16px;top:50%;width:10px;height:10px;border:solid #172554;border-width:0 2.5px 2.5px 0;transform:translateY(-30%) rotate(-135deg)}
-body.op .fold.closed>b::after{transform:translateY(-70%) rotate(45deg)}
+#ui{display:flex;gap:6px;align-items:center;justify-content:flex-start;margin-bottom:4px}
+#ui button,body.mgr #ui button{width:auto;min-height:0;margin:0;padding:4px 10px;font-size:14px;border-radius:30px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.3);box-shadow:none}
+#zbox{display:flex;gap:6px;align-items:center}#ui b{font-size:13px;min-width:44px;text-align:center;color:#fff}
+body.op .fold>b{display:block;cursor:pointer;position:relative;padding-left:32px}
+body.op .fold>b::after{content:'';position:absolute;left:10px;top:50%;width:9px;height:9px;border:solid #172554;border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg)}
+body.op .fold:not(.closed)>b::after{transform:translateY(-30%) rotate(-135deg)}
 body.op .fold.closed>:not(b){display:none!important}
-body.op .fold:not(.closed)>b{margin-bottom:8px}
-body.op th{background:var(--c)}
-/* الوضع الليلي */
-body.dark{background:#0b1120!important;color:#e2e8f0!important}
-body.dark.mgr header{background:linear-gradient(135deg,#0a1f5c,#0b3a8f)!important}
-body.dark :is(.card,details,.rec,.panel,.calbox){background:#1e293b!important;color:#e2e8f0!important;border-top-color:#334155;border-bottom-color:#334155;border-left-color:#334155}
-body.dark :is(input,select,.dt span,.col){background-color:#0f172a!important;color:#e2e8f0!important;border-color:#334155!important}
-body.dark :is(.card,.panel,.calbox) :is(label,b,small,p,strong):not(.wait):not(.badge){color:#e2e8f0!important}
-body.dark :is(.total,.bub,.tw>p,#mtitle,.dt b){background-color:#0f172a!important;background-image:none;color:#e2e8f0!important;border-color:#334155!important}
-body.dark .fold>b{background:#0f172a!important;color:#e2e8f0!important}body.dark .fold>b::after{border-color:#e2e8f0!important}
-body.dark :is(.tabs button:not(.on),.sug button,.bub button,#mpedit,#eye,.half button:not(.on),.panel .grid button:not(.on),#calgrid button:not(.on),.calhead button,#calcancel){background:#0f172a!important;color:#e2e8f0!important;border-color:#334155!important}
-body.dark .tabs button.on{background:#2563eb!important;color:#fff!important}
-body.dark td{background:color-mix(in srgb,var(--c,#334155) 20%,#1e293b)!important;color:#e2e8f0!important;border-color:#334155!important}
-body.dark td:first-child{background:var(--c,#334155)!important;color:#fff!important}
-body.dark #mptable tr.sum td{background:#0f172a!important}
-body.dark .tw{border-color:#334155!important}
-body.dark .dt span{background-image:none!important}body.dark .seg button:not(.on){background:#0f172a!important;color:#e2e8f0!important}body.dark #mpstate{color:#86efac}
-body.dark #contbox{background:#422006;color:#fde68a}
-body.dark td .wait{color:#92400e}
+body.op #sumcard,body.op .fold:has(#room){border:1.5px solid #c7d2fe}
 @media print{#ui{display:none}}
 @media print{body[data-print] #home>*{display:none!important}body[data-print="oprep"] #oprep,body[data-print="mrep"] #mrep,body[data-print="mpcard"] #mpcard,body[data-print="sumcard"] #sumcard{display:block!important;zoom:1!important}
 #mpcard>b,#sumcard>b{display:block!important}
 .tabs,.row{display:none!important}.tw{overflow:visible;border:0}table{font-size:11px}main{max-width:none}#mrep>b{display:block!important}#oprep.hide{display:none}
 header,#entry,#msg,button,select,input,.dt,#chat,.card>b{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header><div id="ui" dir="ltr"><button type="button" id="zminus" aria-label="تصغير الخط">A−</button><b id="zval"></b><button type="button" id="zplus" aria-label="تكبير الخط">A+</button><button type="button" id="dark" aria-label="الوضع الليلي">🌙</button></div><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 42</small> <small id="net"></small></header>
+<header><div id="ui" dir="ltr"><button type="button" id="aa" aria-label="حجم الخط">Aa</button><span id="zbox" class="hide"><button type="button" id="zminus">−</button><b id="zval"></b><button type="button" id="zplus">+</button></span></div><h1 id="title">إنتاج المصنع</h1><small id="sub">نسخة 43</small> <small id="net"></small></header>
 <main>
 <div id="msg"></div>
 <section id="login" class="card hide">
@@ -641,9 +614,8 @@ $('add').onclick = async () => { try {
 let ops = [];
 async function report() {
   if (ctx.role !== 'operator') return manager();
-  const today = shiftAt(Date.now()).production_date, year = today.slice(0,4), jan = year + '-01-01';
-  const back = new Date(Date.parse(today) - 60 * 864e5).toISOString().slice(0,10), start = back < jan ? back : jan;
-  try { // كل سجلات السنة على دفعات (60 يومًا على الأقل لاستكمال التشغيلات المعلقة)
+  const today = shiftAt(Date.now()).production_date, start = new Date(Date.parse(today) - 89 * 864e5).toISOString().slice(0,10);
+  try { // سجلات آخر 90 يومًا على دفعات
     const out = [];
     for (let from = 0; ; from += 1000) {
       const page = await get(db.from('shift_reports').select('*, production_records(*, batches(batch_no, products(name)))')
@@ -662,7 +634,7 @@ async function report() {
     el('strong', COUNT_ONLY.includes(mine.code) || !unit ? `${current.filter(x => x.is_finished).length} تشغيلة مكتملة`
       : Object.entries(current.reduce((t, x) => { t[x.unit] = (t[x.unit] || 0) + net(x, all); return t; }, {})).map(([u, n]) => `${n.toLocaleString('en')} ${u}`).join(' + ') || '0'));
   const time = x => x.ended_at || x.created_at;
-  ops = merged(all).filter(x => x.shift.production_date >= jan || !x.is_finished).sort((a, b) => time(a) < time(b) ? 1 : -1);
+  ops = merged(all).filter(x => x.shift.production_date >= start).sort((a, b) => time(a) < time(b) ? 1 : -1);
   if (!ops.length) return $('list').replaceChildren(el('p', 'لا توجد تشغيلات بعد'));
   const withMachine = machines(mine).length > 0, withRejects = REJECTS.includes(mine.code) || ops.some(x => x.rejected_qty != null);
   const who = mine.code === 'SHARED_WAREHOUSE' ? 'المسؤول عن التسليم' : TECH[mine.code] ? 'المشرف' : 'الفني';
@@ -691,7 +663,7 @@ async function report() {
     table.append(tr);
   }
   const box = el('div', '', {className:'tw'}); box.append(table);
-  $('list').replaceChildren(el('b', `${ops.length} تشغيلة منذ بداية ${year} (الأحدث أولًا)`), box);
+  $('list').replaceChildren(el('b', `${ops.length} تشغيلة في آخر 90 يومًا (الأحدث أولًا)`), box);
 }
 $('range').onchange = () => report().catch(fail);
 const move = n => { $('day').value = new Date(Date.parse($('day').value) + n * 864e5).toISOString().slice(0,10); paint(); report().catch(fail); };
@@ -1071,17 +1043,16 @@ async function showInfo(id, box) {
   } catch (e) { fail(e); }
 }
 // ===== حجم الخط والوضع الليلي =====
-const ui = {z:100, dark:false, ...load('ui', {})};
+const ui = {z:100, ...load('ui', {})};
 function applyUI() {
-  ui.z = Math.min(200, Math.max(50, ui.z));
+  ui.z = Math.min(150, Math.max(80, ui.z));
   for (const e of [document.querySelector('main'), $('title'), $('sub'), $('net')]) e.style.zoom = ui.z / 100;
-  document.body.classList.toggle('dark', ui.dark);
-  $('zval').textContent = ui.z + '%'; $('dark').textContent = ui.dark ? '☀️' : '🌙';
-  keep('ui', ui);
+  $('zval').textContent = ui.z + '%';
+  keep('ui', {z:ui.z});
 }
+$('aa').onclick = () => $('zbox').classList.toggle('hide');
 $('zminus').onclick = () => { ui.z -= 10; applyUI(); };
 $('zplus').onclick = () => { ui.z += 10; applyUI(); };
-$('dark').onclick = () => { ui.dark = !ui.dark; applyUI(); };
 applyUI();
 
 async function chat() {
